@@ -39,13 +39,15 @@ const verse = (tail: string[], action: string): SongLine[] => {
   ]
 }
 const NUMW = ['No', 'One', 'Two', 'Three', 'Four', 'Five']
+/* the tune most children know: C E E G E | F F E E D | B D F D | E D C … */
+const qn = (...m: number[]): [number | null, number][] => m.map((x) => [x, 1])
 const monkeys = (n: number): SongLine[] => [
-  { words: [NUMW[n], 'lit-tle', n === 1 ? 'mon-key' : 'mon-keys', 'jump-ing', 'on', 'the', 'bed,'], during: 'jump', count: n, chords: ['C', 'F', 'F', 'C'], notes: [...q(C5, C5, C5, G4, G4, A4, A4, A4, A4), [G4, 1], [null, 2.5]] },
-  { words: [n === 1 ? 'He' : 'One', 'fell', 'off', 'and', 'bumped', 'his', 'head.'], during: 'idle', count: n - 1, fallen: true, chords: ['F', 'C', 'C', 'G'], notes: [...q(A4, A4, A4, A4, G4, G4), [C5, 1], [null, 4]] },
-  { words: ['Ma-ma', 'called', 'the', 'doc-tor', 'and', 'the', 'doc-tor', 'said:'], during: 'talk', count: n - 1, fallen: true, chords: ['C', 'G', 'C', 'G'], notes: [...q(C5, C5, C5, C5, D5, D5, D5, D5, E5, E5), [D5, 1], [null, 2]] },
+  { words: [NUMW[n], 'lit-tle', n === 1 ? 'mon-key' : 'mon-keys', 'jump-ing', 'on', 'the', 'bed,'], during: 'jump', count: n, chords: ['C', 'C', 'G', 'G'], notes: [[C4, 1], ...q(E4, E4), [G4, 1], [E4, 1], ...q(F4, F4, E4, E4), [D4, 2]] },
+  { words: [n === 1 ? 'He' : 'One', 'fell', 'off', 'and', 'bumped', 'his', 'head.'], during: 'idle', count: n - 1, fallen: true, chords: ['G', 'G', 'C', 'C'], notes: [...qn(B3, D4, F4, D4, E4, D4), [C4, 2]] },
+  { words: ['Ma-ma', 'called', 'the', 'doc-tor', 'and', 'the', 'doc-tor', 'said:'], during: 'talk', count: n - 1, fallen: true, chords: ['C', 'C', 'F', 'F'], notes: [...q(C4, C4, E4, E4, G4, G4, E4, E4), ...qn(F4, G4), [A4, 2]] },
   n === 1
-    ? { words: ['Put', 'those', 'mon-keys', 'straight', 'to', 'bed!'], during: 'sleep', count: 5, chords: ['C', 'G', 'C', 'C'], notes: [...q(E5, E5, D5, D5, C5, B4), [C5, 1], [null, 4]] }
-    : { words: ['No', 'more', 'mon-keys', 'jump-ing', 'on', 'the', 'bed!'], during: 'shake', count: n - 1, fallen: true, chords: ['C', 'G', 'C', 'C'], notes: [...q(E5, E5, D5, D5, C5, C5, B4, B4), [C5, 1], [null, 3]] },
+    ? { words: ['Put', 'those', 'mon-keys', 'straight', 'to', 'bed!'], during: 'sleep', count: 5, chords: ['G', 'G', 'G', 'C'], notes: [...qn(G4, G4, G4, G4, E4, D4), [C4, 2]] }
+    : { words: ['No', 'more', 'mon-keys', 'jump-ing', 'on', 'the', 'bed!'], during: 'shake', count: n - 1, fallen: true, chords: ['G', 'G', 'G', 'C'], notes: [...qn(G4, G4, G4, G4), ...q(G4, F4, E4, D4), [C4, 2]] },
 ]
 /* "Head and shoulders, knees and toes" as it is sung to the tune of London Bridge */
 const touch = (...parts: string[]) => parts.map((p, i) => ({ beat: i * 2, action: `touch:${p}` }))

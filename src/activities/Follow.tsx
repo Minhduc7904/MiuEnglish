@@ -70,10 +70,10 @@ export function Follow({ items, onDone, miss }: StepProps) {
     <>
       <div className="move">
         <div className="scene-card wide">
-          <svg viewBox={`0 0 ${L.w} ${L.h}`} preserveAspectRatio="xMidYMid slice" className="stage pond-board" role="img" aria-label="Đường số trên ao">
+          <svg viewBox={`0 0 ${L.w} ${L.h}`} preserveAspectRatio="xMidYMid meet" className="stage pond-board" role="img" aria-label="Đường số trên ao">
             <defs><linearGradient id="pondw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8fdcf2" /><stop offset="1" stopColor="#3fa9dc" /></linearGradient></defs>
-            <rect x={-400} y={-200} width={L.w + 800} height={L.h + 400} fill="url(#pondw)" />
-            <path d="M-400 -200 h1600 v286 q-120 34 -260 10 t-270 6 t-270 -8 t-270 8 t-270 -6 t-260 -4z" fill="#8fdf74" /><path d="M-400 82 q130 26 260 4 t270 -8 t270 16 t270 -6 t270 -6 t260 -8" fill="none" stroke="#5cbf4f" strokeWidth={8} strokeLinecap="round" />
+            <rect x={-800} y={-400} width={L.w + 1600} height={L.h + 800} fill="url(#pondw)" />
+            <path d="M-800 -400 h2400 v486 h-400 q-120 34 -260 10 t-270 6 t-270 -8 t-270 8 t-270 -6 t-260 -4 h-400z" fill="#8fdf74" /><path d="M-800 80 h400 M-400 82 q130 26 260 4 t270 -8 t270 16 t270 -6 t270 -6 t260 -8 h400" fill="none" stroke="#5cbf4f" strokeWidth={8} strokeLinecap="round" />
             {[[60, 300], [470, 150], [L.w - 190, L.h - 30], [250, L.h - 40], [L.w - 60, 110], [40, L.h - 200]].map(([x, y], i) => <path key={i} className="ripple" d={`M${x - 26} ${y} q13 -7 26 0 t26 0`} fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.45} />)}
             <g transform={`translate(${START[0]} ${START[1]})`}><ellipse cy={8} rx={62} ry={24} fill="#6d7f94" /><ellipse rx={62} ry={24} fill="#aab8c8" stroke="#6d7f94" strokeWidth={4} /><ellipse cx={-18} cy={-8} rx={20} ry={6} fill="#fff" opacity={0.4} /></g>
             {seq.map((it, k) => {
