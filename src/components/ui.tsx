@@ -65,19 +65,24 @@ export function Btn({ tone = 'sun', size = 'md', icon, pulse, className = '', ch
 }
 
 /* ───────────── top bar ───────────── */
-export function TopBar({ onHome, back, steps, step, title }: { onHome?: () => void; back?: boolean; steps?: string[]; step?: number; title?: string }) {
+/** `done` lists the finished steps and `onStep` lets the child jump to any step; without them the bar is a plain progress line */
+export function TopBar({ onHome, back, steps, step, title, done, onStep, locked }: { onHome?: () => void; back?: boolean; steps?: string[]; step?: number; title?: string; done?: number[]; onStep?: (i: number) => void; locked?: number[] }) {
   const { stars, musicOn } = useStore()
   return (
     <header className="topbar">
       {onHome ? <Btn tone="paper" size="icon" icon={back ? 'left' : 'home'} aria-label={back ? 'Quay lại' : 'Về bản đồ'} onClick={onHome} /> : <span className="brand">Foxy English</span>}
       {steps ? (
         <ol className="steps" aria-label="Tiến độ bài học">
-          {steps.map((s, i) => (
-            <li key={i} className={i < step! ? 'done' : i === step ? 'on' : ''} aria-current={i === step ? 'step' : undefined}>
-              <span className="dot">{i < step! ? <Icon name="check" size={14} /> : i + 1}</span>
-              <span className="lbl">{s}</span>
-            </li>
-          ))}
+          {steps.map((s, i) => {
+            const fin = i !== step && (done ? done.includes(i) : i < step!)
+            const inner = <><span className="dot">{fin ? <Icon name="check" size={14} /> : i + 1}</span><span className="lbl">{s}</span></>
+            const shut = locked?.includes(i)
+            return (
+              <li key={i} className={`${fin ? 'done' : i === step ? 'on' : ''} ${shut ? 'shut' : ''}`} aria-current={i === step ? 'step' : undefined}>
+                {onStep ? <button type="button" disabled={shut || i === step} onClick={() => onStep(i)} aria-label={`${s}${fin ? ', đã xong' : ''}`}>{inner}</button> : inner}
+              </li>
+            )
+          })}
         </ol>
       ) : (
         <h1 className="bar-title">{title}</h1>

@@ -55,6 +55,7 @@ export function LevelScreen({ id, onExit, onAlbum, startAt }: { id: string; onEx
     return startAt === 'reward' ? steps.length : Number.isInteger(n) && startAt ? Math.min(n, steps.length) : Math.max(0, steps.findIndex((s) => s.type === startAt))
   })
   const [run, setRun] = useState(0)
+  const [fin, setFin] = useState<number[]>(() => steps.map((_, i) => i).filter((i) => i < step)) // steps already played, in any order
   const before = useRef(getState().stickers)
   const misses = useRef(0)
   const miss = useCallback(() => { misses.current++ }, [])
@@ -71,15 +72,22 @@ export function LevelScreen({ id, onExit, onAlbum, startAt }: { id: string; onEx
     return stop
   }, [step]) // eslint-disable-line
 
-  const again = () => { misses.current = 0; before.current = getState().stickers; setStep(0); setRun(run + 1) }
+  const again = () => { misses.current = 0; before.current = getState().stickers; setFin([]); setStep(0); setRun(run + 1) }
+  // a finished step leads to the next one not played yet; the star comes when every step has been played
+  const stepDone = () => {
+    const now = fin.includes(step) ? fin : [...fin, step]
+    setFin(now)
+    const order = [...steps.keys()].map((i) => (step + 1 + i) % steps.length)
+    setStep(order.find((i) => !now.includes(i)) ?? steps.length)
+  }
   const act = steps[step]
   const Game = act && GAMES[act.type]
   const items = act?.type === 'whatDoing' ? set.all : act?.from === 'mix' ? set.mix : set.base
   return (
     <div className={`screen lesson step-${atReward ? 'reward' : act.type}`} key={run}>
-      <TopBar onHome={onExit} back steps={[...steps.map((s) => GAME[s.type].vi), 'Ngôi sao']} step={step} />
+      <TopBar onHome={onExit} back steps={[...steps.map((s) => GAME[s.type].vi), 'Ngôi sao']} step={step} done={atReward ? steps.map((_, i) => i) : fin} onStep={atReward ? undefined : setStep} locked={fin.length < steps.length ? [steps.length] : []} />
       <main className="content">
-        {Game && <Game key={step} items={items} pool={set.pool} act={act} level={lvl} onDone={() => setStep((s) => s + 1)} miss={miss} />}
+        {Game && <Game key={step} items={items} pool={set.pool} act={act} level={lvl} onDone={stepDone} miss={miss} />}
         {atReward && <Reward island={island} level={lvl} items={set.base} fresh={set.base.filter((i) => !before.current.includes(i.id))} perfect={perfect} onNext={onExit} onAlbum={onAlbum} onAgain={again} />}
       </main>
     </div>
