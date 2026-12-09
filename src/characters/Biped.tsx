@@ -1,0 +1,150 @@
+import type { ReactNode } from 'react'
+import { B } from '../rig/Rig'
+import { Blush, CapF, CapO, Eyes, INK, Mir, Mouth, Shadow, Shine, Tube, blob, stroke } from './parts'
+
+/* Front-facing standing character (mascot fox, monkey). Ground is y = 0. */
+export type BSpec = {
+  line: string
+  body: { w: number; h: number; fill: string; belly: string }
+  arm: { len: number; w: number; fill: string; hand: string }
+  leg: { len: number; w: number; fill: string; foot: string }
+  headUp: number
+  Head: () => ReactNode
+  Tail: () => ReactNode
+  Deco?: (p: { top: number }) => ReactNode
+}
+
+function Limb({ id, x, y, r, len, w, fill, end, line, foot }: { id: string; x: number; y: number; r: number; len: number; w: number; fill: string; end: string; line: string; foot?: boolean }) {
+  const u = len / 2
+  return (
+    <B id={id} x={x} y={y} r={r}>
+      <CapO len={u} w={w} line={line} />
+      <B id={`${id}_low`} y={u}>
+        <CapO len={u} w={w} line={line} />
+        <CapF len={u} w={w} fill={fill} />
+        {foot ? (
+          <ellipse cy={u + w * 0.2} rx={w * 0.78} ry={w * 0.44} fill={end} {...stroke(line)} />
+        ) : (
+          <circle cy={u + w * 0.1} r={w * 0.62} fill={end} {...stroke(line)} />
+        )}
+      </B>
+      <CapF len={u} w={w} fill={fill} />
+    </B>
+  )
+}
+
+export function Biped({ s }: { s: BSpec }) {
+  const hipY = -(s.leg.len + s.leg.w / 2)
+  const cy = hipY - s.body.h * 0.36
+  const top = cy - s.body.h / 2
+  const hx = s.body.w * 0.24
+  return (
+    <>
+      <Shadow rx={s.body.w * 0.8} />
+      <B id="root">
+        <B id="tail" x={s.body.w * 0.3} y={hipY - 4}>
+          <s.Tail />
+        </B>
+        <Limb id="legL" x={-hx} y={hipY} r={0} {...s.leg} end={s.leg.foot} line={s.line} foot />
+        <Limb id="legR" x={hx} y={hipY} r={0} {...s.leg} end={s.leg.foot} line={s.line} foot />
+        <B id="body" y={cy}>
+          <ellipse rx={s.body.w / 2} ry={s.body.h / 2} fill={s.body.fill} {...stroke(s.line)} />
+          <ellipse cy={s.body.h * 0.1} rx={s.body.w * 0.3} ry={s.body.h * 0.33} fill={s.body.belly} />
+        </B>
+        {s.Deco && <s.Deco top={top} />}
+        <B id="head" y={top - s.headUp}>
+          <s.Head />
+        </B>
+        <Limb id="armL" x={-s.body.w * 0.4} y={top + 16} r={18} {...s.arm} end={s.arm.hand} line={s.line} />
+        <Limb id="armR" x={s.body.w * 0.4} y={top + 16} r={-18} {...s.arm} end={s.arm.hand} line={s.line} />
+      </B>
+    </>
+  )
+}
+
+/* ───────────── Foxy (mascot) ───────────── */
+const F = { f: '#ff8f3d', l: '#b84a14', d: '#5a2f1c', c: '#fff6e9' }
+const foxEar = (
+  <>
+    <path d="M-17 12 L-9 -40 L22 -4Z" fill={F.f} {...stroke(F.l)} />
+    <path d="M-12.6 -16 L-9 -40 L6.6 -22Z" fill={F.d} />
+    <path d="M-8 5 L-5.5 -14 L10 -2Z" fill={F.c} />
+  </>
+)
+export const fox: BSpec = {
+  line: F.l,
+  body: { w: 60, h: 62, fill: F.f, belly: F.c },
+  arm: { len: 32, w: 15, fill: F.f, hand: F.d },
+  leg: { len: 20, w: 18, fill: F.f, foot: F.d },
+  headUp: 26,
+  Tail: () => (
+    <>
+      <path d={blob([[0, 4], [22, 6], [44, -12], [50, -40], [36, -52], [26, -30], [8, -10]])} fill={F.f} {...stroke(F.l)} />
+      <B id="tail2" x={40} y={-36}>
+        <path d={blob([[-12, 8], [8, 6], [10, -10], [-2, -18], [-8, -4]])} fill={F.c} {...stroke(F.l, 3)} />
+      </B>
+    </>
+  ),
+  Deco: ({ top }) => (
+    <g transform={`translate(0 ${top + 12})`}>
+      <path d="M-26 -4 q26 14 52 0 l-2 10 q-24 12 -48 0z" fill="#2f7bff" {...stroke('#1c4fc0', 3)} />
+      <path d="M10 6 l12 20 l-16 -6z" fill="#2f7bff" {...stroke('#1c4fc0', 3)} />
+    </g>
+  ),
+  Head: () => (
+    <>
+      <B id="earL" x={-31} y={-28}>{foxEar}</B>
+      <B id="earR" x={31} y={-28}><Mir>{foxEar}</Mir></B>
+      <path d={blob([[0, -43], [36, -35], [56, -4], [40, 25], [0, 38], [-40, 25], [-56, -4], [-36, -35]])} fill={F.f} {...stroke(F.l)} />
+      <path d={blob([[0, 1], [20, -3], [50, 3], [38, 23], [0, 35.5], [-38, 23], [-50, 3], [-20, -3]])} fill={F.c} />
+      <Shine cx={-20} cy={-29} rx={14} ry={6} />
+      <Eyes dx={21} y={-7} r={9} />
+      <Blush dx={35} y={13} />
+      <path d="M0 16 v4 M-9 20 q4.5 6 9 0 q4.5 6 9 0" fill="none" {...stroke(F.l, 2.6)} />
+      <Mouth y={22} w={8} h={7} line={F.l} />
+      <ellipse cy={12} rx={7.5} ry={5.5} fill={INK} />
+      <ellipse cx={-2.5} cy={10} rx={2.6} ry={1.5} fill="#fff" opacity={0.7} />
+    </>
+  ),
+}
+
+/* ───────────── monkey ───────────── */
+const M = { f: '#b0764c', l: '#6e4223', c: '#f8d7ae' }
+const monkEar = (
+  <>
+    <circle r={17} fill={M.f} {...stroke(M.l)} />
+    <circle r={10} fill={M.c} />
+  </>
+)
+export const monkey: BSpec = {
+  line: M.l,
+  body: { w: 56, h: 60, fill: M.f, belly: M.c },
+  arm: { len: 44, w: 14, fill: M.f, hand: M.c },
+  leg: { len: 24, w: 16, fill: M.f, foot: M.c },
+  headUp: 26,
+  Tail: () => (
+    <>
+      <Tube d="M0 0 q30 4 34 -26" w={8} fill={M.f} line={M.l} sw={3} />
+      <B id="tail2" x={34} y={-26}>
+        <path d="M0 0 c2 -22 -22 -24 -22 -8 c0 10 12 10 12 2" fill="none" {...stroke(M.l, 14)} />
+        <path d="M0 0 c2 -22 -22 -24 -22 -8 c0 10 12 10 12 2" fill="none" {...stroke(M.f, 8)} />
+      </B>
+    </>
+  ),
+  Head: () => (
+    <>
+      <B id="earL" x={-45} y={-4}>{monkEar}</B>
+      <B id="earR" x={45} y={-4}>{monkEar}</B>
+      <path d="M-6 -42 q-2 -12 8 -14 q-2 8 6 12z" fill={M.f} {...stroke(M.l)} />
+      <ellipse rx={46} ry={43} fill={M.f} {...stroke(M.l)} />
+      <path d="M-33 -8 a18 19 0 0 1 33 -9 a18 19 0 0 1 33 9 c2 12 -6 16 -4 24 a30 21 0 0 1 -58 0 c2 -8 -6 -12 -4 -24z" fill={M.c} />
+      <Shine cx={-20} cy={-30} rx={12} ry={5} />
+      <Eyes dx={15} y={-8} r={8.5} />
+      <Blush dx={27} y={9} rx={5} />
+      <ellipse cx={-3.5} cy={7} rx={1.8} ry={2.4} fill={M.l} />
+      <ellipse cx={3.5} cy={7} rx={1.8} ry={2.4} fill={M.l} />
+      <path d="M-14 18 q14 12 28 0" fill="none" {...stroke(M.l, 2.6)} />
+      <Mouth y={20} w={11} h={8} line={M.l} />
+    </>
+  ),
+}
