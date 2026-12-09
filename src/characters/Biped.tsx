@@ -1,29 +1,44 @@
 import type { ReactNode } from 'react'
 import { B } from '../rig/Rig'
-import { Blush, CapF, CapO, Eyes, INK, Mir, Mouth, Shadow, Shine, Tube, blob, stroke } from './parts'
+import { Blush, CapF, CapO, Dust, Eyes, INK, Mir, Mouth, Shadow, Shine, Tube, blob, stroke } from './parts'
 
-/* Front-facing standing character (mascot fox, monkey). Ground is y = 0. */
+/* Front-facing standing character (mascot fox, monkey, the child's companion). Ground is y = 0. */
 export type BSpec = {
   line: string
-  body: { w: number; h: number; fill: string; belly: string }
-  arm: { len: number; w: number; fill: string; hand: string }
-  leg: { len: number; w: number; fill: string; foot: string }
+  body: { w: number; h: number; fill: string; belly?: string; line?: string }
+  arm: { len: number; w: number; fill: string; hand: string; low?: string; upLine?: string }
+  leg: { len: number; w: number; fill: string; foot: string; low?: string; footLine?: string; upLine?: string }
   headUp: number
   Head: () => ReactNode
-  Tail: () => ReactNode
+  Tail?: () => ReactNode
+  /** drawn over the torso in root space (scarf) */
   Deco?: (p: { top: number }) => ReactNode
+  /** drawn inside the torso bone, origin at its centre (clothes) */
+  BodyDeco?: () => ReactNode
 }
 
-function Limb({ id, x, y, r, len, w, fill, end, line, foot }: { id: string; x: number; y: number; r: number; len: number; w: number; fill: string; end: string; line: string; foot?: boolean }) {
+/** Joint positions, shared by the drawing and by the animator's arm IK. */
+export function bipedGeo(s: BSpec) {
+  const hipY = -(s.leg.len + s.leg.w / 2)
+  const cy = hipY - s.body.h * 0.36
+  const top = cy - s.body.h / 2
+  return { hipY, cy, top, hx: s.body.w * 0.24, sx: s.body.w * 0.4, sy: top + 16, headY: top - s.headUp, u: s.arm.len / 2, l2: s.arm.len / 2 + s.arm.w * 0.1 }
+}
+export const bipedOpt = (s: BSpec, seed: number, H: number, up = 146) => {
+  const g = bipedGeo(s)
+  return { seed, H, len: s.leg.len, sx: g.sx, sy: g.sy, u: g.u, l2: g.l2, hx: g.hx, hipY: g.hipY, headY: g.headY, up }
+}
+
+function Limb({ id, x, y, r, len, w, fill, low, end, line, upLine, endLine, foot }: { id: string; x: number; y: number; r: number; len: number; w: number; fill: string; low?: string; end: string; line: string; upLine?: string; endLine?: string; foot?: boolean }) {
   const u = len / 2
   return (
     <B id={id} x={x} y={y} r={r}>
-      <CapO len={u} w={w} line={line} />
+      <CapO len={u} w={w} line={upLine ?? line} />
       <B id={`${id}_low`} y={u}>
         <CapO len={u} w={w} line={line} />
-        <CapF len={u} w={w} fill={fill} />
+        <CapF len={u} w={w} fill={low ?? fill} />
         {foot ? (
-          <ellipse cy={u + w * 0.2} rx={w * 0.78} ry={w * 0.44} fill={end} {...stroke(line)} />
+          <ellipse cy={u + w * 0.2} rx={w * 0.78} ry={w * 0.44} fill={end} {...stroke(endLine ?? line)} />
         ) : (
           <circle cy={u + w * 0.1} r={w * 0.62} fill={end} {...stroke(line)} />
         )}
@@ -33,31 +48,45 @@ function Limb({ id, x, y, r, len, w, fill, end, line, foot }: { id: string; x: n
   )
 }
 
+const ZED = 'M-7 -7 h14 l-14 14 h14'
 export function Biped({ s }: { s: BSpec }) {
-  const hipY = -(s.leg.len + s.leg.w / 2)
-  const cy = hipY - s.body.h * 0.36
-  const top = cy - s.body.h / 2
-  const hx = s.body.w * 0.24
+  const { hipY, cy, top, hx, sx, sy, headY } = bipedGeo(s)
   return (
     <>
       <Shadow rx={s.body.w * 0.8} />
       <B id="root">
-        <B id="tail" x={s.body.w * 0.3} y={hipY - 4}>
-          <s.Tail />
-        </B>
-        <Limb id="legL" x={-hx} y={hipY} r={0} {...s.leg} end={s.leg.foot} line={s.line} foot />
-        <Limb id="legR" x={hx} y={hipY} r={0} {...s.leg} end={s.leg.foot} line={s.line} foot />
+        {s.Tail && (
+          <B id="tail" x={s.body.w * 0.3} y={hipY - 4}>
+            <s.Tail />
+          </B>
+        )}
+        <Limb id="legL" x={-hx} y={hipY} r={0} {...s.leg} end={s.leg.foot} endLine={s.leg.footLine} line={s.line} foot />
+        <Limb id="legR" x={hx} y={hipY} r={0} {...s.leg} end={s.leg.foot} endLine={s.leg.footLine} line={s.line} foot />
         <B id="body" y={cy}>
-          <ellipse rx={s.body.w / 2} ry={s.body.h / 2} fill={s.body.fill} {...stroke(s.line)} />
-          <ellipse cy={s.body.h * 0.1} rx={s.body.w * 0.3} ry={s.body.h * 0.33} fill={s.body.belly} />
+          <ellipse rx={s.body.w / 2} ry={s.body.h / 2} fill={s.body.fill} {...stroke(s.body.line ?? s.line)} />
+          {s.body.belly && <ellipse cy={s.body.h * 0.1} rx={s.body.w * 0.3} ry={s.body.h * 0.33} fill={s.body.belly} />}
+          {s.BodyDeco && <s.BodyDeco />}
         </B>
         {s.Deco && <s.Deco top={top} />}
-        <B id="head" y={top - s.headUp}>
+        <B id="head" y={headY}>
           <s.Head />
         </B>
-        <Limb id="armL" x={-s.body.w * 0.4} y={top + 16} r={18} {...s.arm} end={s.arm.hand} line={s.line} />
-        <Limb id="armR" x={s.body.w * 0.4} y={top + 16} r={-18} {...s.arm} end={s.arm.hand} line={s.line} />
+        <Limb id="armL" x={-sx} y={sy} r={18} {...s.arm} end={s.arm.hand} line={s.line} />
+        <Limb id="armR" x={sx} y={sy} r={-18} {...s.arm} end={s.arm.hand} line={s.line} />
+        {/* clap spark, at the chest */}
+        <B id="spark" y={sy + 17}>
+          <path d="M0 -17 v-9 M12 -12 l7 -7 M-12 -12 l-7 -7 M17 0 h8 M-17 0 h-8" stroke="#ffc83a" strokeWidth={4.5} strokeLinecap="round" />
+        </B>
+        {/* sleepy Zs floating up from the head */}
+        {[1, 2, 3].map((i) => (
+          <B key={i} id={`z${i}`} y={headY}>
+            <path d={ZED} fill="none" stroke="#fff" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+            <path d={ZED} fill="none" stroke="#6c7ae0" strokeWidth={3.6} strokeLinecap="round" strokeLinejoin="round" />
+          </B>
+        ))}
       </B>
+      <Dust id="dustL" x={-hx - 10} />
+      <Dust id="dustR" x={hx + 10} />
     </>
   )
 }

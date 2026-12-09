@@ -1,0 +1,1000 @@
+[
+ {
+  "file": "act_stand",
+  "text": "Stand up!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_stand",
+  "text": "Simon says: stand up!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_stand",
+  "text": "Đứng lên nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_stand_he",
+  "text": "He is standing up.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_stand_she",
+  "text": "She is standing up.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "act_sit",
+  "text": "Sit down!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_sit",
+  "text": "Simon says: sit down!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_sit",
+  "text": "Ngồi xuống nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_sit_he",
+  "text": "He is sitting down.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_sit_she",
+  "text": "She is sitting down.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "act_jump",
+  "text": "Jump!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_jump",
+  "text": "Simon says: jump!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_jump",
+  "text": "Nhảy lên thật cao nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_jump_he",
+  "text": "He is jumping.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_jump_she",
+  "text": "She is jumping.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "act_clap",
+  "text": "Clap your hands!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_clap",
+  "text": "Simon says: clap your hands!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_clap",
+  "text": "Vỗ tay nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_clap_he",
+  "text": "He is clapping.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_clap_she",
+  "text": "She is clapping.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "act_wave",
+  "text": "Wave your hand!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_wave",
+  "text": "Simon says: wave your hand!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_wave",
+  "text": "Vẫy tay chào nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_wave_he",
+  "text": "He is waving.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_wave_she",
+  "text": "She is waving.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "act_up",
+  "text": "Hands up!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_up",
+  "text": "Simon says: hands up!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_up",
+  "text": "Giơ hai tay lên cao nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "act_down",
+  "text": "Hands down!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_down",
+  "text": "Simon says: hands down!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_down",
+  "text": "Bỏ hai tay xuống nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "act_turn",
+  "text": "Turn around!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_turn",
+  "text": "Simon says: turn around!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_turn",
+  "text": "Xoay một vòng nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_turn_he",
+  "text": "He is turning around.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_turn_she",
+  "text": "She is turning around.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "act_toes",
+  "text": "Touch your toes!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_toes",
+  "text": "Simon says: touch your toes!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_toes",
+  "text": "Cúi xuống chạm ngón chân nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "act_stomp",
+  "text": "Stomp your feet!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_stomp",
+  "text": "Simon says: stomp your feet!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_stomp",
+  "text": "Dậm chân thật mạnh nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_stomp_he",
+  "text": "He is stomping.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_stomp_she",
+  "text": "She is stomping.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "act_nod",
+  "text": "Nod your head!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_nod",
+  "text": "Simon says: nod your head!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_nod",
+  "text": "Gật đầu nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_nod_he",
+  "text": "He is nodding.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_nod_she",
+  "text": "She is nodding.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "act_shake",
+  "text": "Shake your head!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_shake",
+  "text": "Simon says: shake your head!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_shake",
+  "text": "Lắc đầu nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "act_run",
+  "text": "Run!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_run",
+  "text": "Simon says: run!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_run",
+  "text": "Chạy tại chỗ thật nhanh nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_run_he",
+  "text": "He is running.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_run_she",
+  "text": "She is running.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "act_walk",
+  "text": "Walk!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_walk",
+  "text": "Simon says: walk!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_walk",
+  "text": "Đi bộ tại chỗ nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_walk_he",
+  "text": "He is walking.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_walk_she",
+  "text": "She is walking.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "act_hop",
+  "text": "Hop on one foot!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_hop",
+  "text": "Simon says: hop on one foot!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_hop",
+  "text": "Nhảy lò cò một chân nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_hop_he",
+  "text": "He is hopping.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_hop_she",
+  "text": "She is hopping.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "act_dance",
+  "text": "Dance!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_dance",
+  "text": "Simon says: dance!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_dance",
+  "text": "Nhảy múa thật vui nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_dance_he",
+  "text": "He is dancing.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_dance_she",
+  "text": "She is dancing.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "act_stretch",
+  "text": "Stretch!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_stretch",
+  "text": "Simon says: stretch!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_stretch",
+  "text": "Vươn vai thật cao nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_stretch_he",
+  "text": "He is stretching.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_stretch_she",
+  "text": "She is stretching.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "act_sleep",
+  "text": "Go to sleep!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_sleep",
+  "text": "Simon says: go to sleep!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_sleep",
+  "text": "Nhắm mắt ngủ nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_sleep_he",
+  "text": "He is sleeping.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_sleep_she",
+  "text": "She is sleeping.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "act_wake",
+  "text": "Wake up!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_wake",
+  "text": "Simon says: wake up!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_wake",
+  "text": "Thức dậy thôi nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "act_march",
+  "text": "March!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_march",
+  "text": "Simon says: march!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_march",
+  "text": "Đi đều bước nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_march_he",
+  "text": "He is marching.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_march_she",
+  "text": "She is marching.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "act_wiggle",
+  "text": "Wiggle!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_wiggle",
+  "text": "Simon says: wiggle!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_wiggle",
+  "text": "Lắc lư cả người nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_wiggle_he",
+  "text": "He is wiggling.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_wiggle_she",
+  "text": "She is wiggling.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "act_freeze",
+  "text": "Freeze!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ss_freeze",
+  "text": "Simon says: freeze!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_act_freeze",
+  "text": "Đứng im như tượng nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "num_1",
+  "text": "One!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "num_2",
+  "text": "Two!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "num_3",
+  "text": "Three!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "num_4",
+  "text": "Four!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "num_5",
+  "text": "Five!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "num_6",
+  "text": "Six!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "num_7",
+  "text": "Seven!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "num_8",
+  "text": "Eight!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "num_9",
+  "text": "Nine!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "num_10",
+  "text": "Ten!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "x_clap_2",
+  "text": "Clap two times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "x_clap_3",
+  "text": "Clap three times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "x_clap_4",
+  "text": "Clap four times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "x_clap_5",
+  "text": "Clap five times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "x_stomp_2",
+  "text": "Stomp two times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "x_stomp_3",
+  "text": "Stomp three times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "x_stomp_4",
+  "text": "Stomp four times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "x_jump_2",
+  "text": "Jump two times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "x_jump_3",
+  "text": "Jump three times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "x_nod_2",
+  "text": "Nod two times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "x_nod_3",
+  "text": "Nod three times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "q_doing_he",
+  "text": "What is he doing?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "q_doing_she",
+  "text": "What is she doing?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "e_simon",
+  "text": "Let's play Simon says!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "e_nosimon",
+  "text": "Oops! Simon didn't say!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "e_listen",
+  "text": "Good listening!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "e_dance",
+  "text": "Let's dance!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "e_count",
+  "text": "Count with me!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "e_sing",
+  "text": "Let's sing!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "e_yes",
+  "text": "Yes!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "song_happy_clap",
+  "text": "If you're happy and you know it, clap your hands!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "+8%"
+ },
+ {
+  "file": "song_happy_mid",
+  "text": "If you're happy and you know it, then your face will surely show it!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "+8%"
+ },
+ {
+  "file": "song_happy_stomp",
+  "text": "If you're happy and you know it, stomp your feet!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "+8%"
+ },
+ {
+  "file": "song_happy_nod",
+  "text": "If you're happy and you know it, nod your head!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "+8%"
+ },
+ {
+  "file": "vi_learn_act",
+  "text": "Bé xem bạn nhỏ làm động tác, rồi nói theo nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_find_act",
+  "text": "Nghe Foxy nói, rồi chạm vào bạn đang làm đúng nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_copy",
+  "text": "Bé đứng dậy, xem bạn làm mẫu rồi làm theo nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_simon",
+  "text": "Khi nghe Simon says thì bé làm theo. Không nghe Simon says thì bé đứng im nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_simon_no",
+  "text": "Foxy chưa nói Simon says, nên mình đứng im nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_simon_yes",
+  "text": "Có Simon says rồi, bé làm theo nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_rhythm",
+  "text": "Bé gõ vào trống đúng số lần Foxy nói nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_rhythm_no",
+  "text": "Chưa đúng số lần rồi. Bé đếm lại nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_doing",
+  "text": "Bạn nhỏ đang làm gì nhỉ? Bé chọn câu đúng nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_freeze",
+  "text": "Nhạc bật thì bé nhảy. Nhạc tắt thì bé đứng im như tượng, rồi chạm vào bông tuyết nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_song",
+  "text": "Mình cùng hát và làm động tác theo bạn nhỏ nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_star",
+  "text": "Bé vừa nhận thêm một ngôi sao của đảo rồi!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_perfect",
+  "text": "Bé không sai lần nào. Hoàn hảo!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_island",
+  "text": "Mỗi ngôi sao là một chặng khó hơn. Bé chọn một chặng để chơi nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_soon",
+  "text": "Chỗ này sắp mở rồi. Bé chờ thêm một chút nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_lock_level",
+  "text": "Bé chơi xong chặng trước để mở chặng này nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ }
+]

@@ -290,4 +290,50 @@ const sea: SceneDef = {
   ),
 }
 
-export const SCENES: Record<SceneId, SceneDef> = { meadow, farm, savanna, jungle, pond, sea }
+/* ───────────── playground (Move Your Body) ───────────── */
+const playground: SceneDef = {
+  sky: ['#7fd0ff', '#eafaff'], ground: ['#8ddc73', '#5cba52'], groundY: 420, clouds: true,
+  Static: () => <Sun x={120} y={86} />,
+  Far: () => (
+    <>
+      {hills(336, 46, '#c3efab')}
+      <Tree x={70} y={352} s={0.7} leaf="#7fd07a" dark="#63bb63" />
+      <Tree x={650} y={356} s={0.8} leaf="#7fd07a" dark="#63bb63" />
+    </>
+  ),
+  Mid: () => (
+    <>
+      {hills(378, 22, '#a3e389')}
+      {/* slide */}
+      <g transform="translate(150 398)">
+        <rect x={-8} y={-118} width={10} height={120} rx={5} fill="#f29a3a" />
+        <rect x={34} y={-118} width={10} height={120} rx={5} fill="#f29a3a" />
+        {[-92, -66, -40, -14].map((y) => <rect key={y} x={-6} y={y} width={48} height={7} rx={3.5} fill="#ffc46b" />)}
+        <path d="M40 -112 q70 14 96 104 l22 6" fill="none" stroke="#ff6b8b" strokeWidth={22} strokeLinecap="round" />
+        <path d="M40 -116 q70 14 96 104" fill="none" stroke="#ff9db3" strokeWidth={7} strokeLinecap="round" />
+        <rect x={-14} y={-128} width={64} height={14} rx={7} fill="#3b9eff" />
+      </g>
+      {/* swing */}
+      <g transform="translate(590 398)">
+        <path d="M-78 0 L-52 -138 M78 0 L52 -138 M-26 0 L-52 -138 M26 0 L52 -138" stroke="#5aa9f0" strokeWidth={10} strokeLinecap="round" />
+        <rect x={-62} y={-146} width={124} height={12} rx={6} fill="#3b82f6" />
+        <path d="M-18 -136 v86 M18 -136 v86" stroke="#fff" strokeWidth={3.5} opacity={0.9} />
+        <rect x={-26} y={-54} width={52} height={11} rx={5.5} fill="#ffc83a" />
+      </g>
+      <Bush x={370} y={394} c="#58bd63" />
+      <Bush x={770} y={392} s={0.9} c="#58bd63" />
+    </>
+  ),
+  Near: () => (
+    <>
+      {nearMeadow('#49a84a', ['#ff7aa8', '#fff', '#ffd34d'])}
+      <g transform="translate(646 478)">
+        <circle r={20} fill="#fff" stroke="#2f7bff" strokeWidth={3.5} />
+        <path d="M-20 0 a20 20 0 0 1 20 -20 q-7 20 -20 20z" fill="#ff6b6b" />
+        <path d="M20 0 a20 20 0 0 1 -20 20 q7 -20 20 -20z" fill="#ffc83a" />
+      </g>
+    </>
+  ),
+}
+
+export const SCENES: Record<SceneId, SceneDef> = { meadow, farm, savanna, jungle, pond, sea, playground }

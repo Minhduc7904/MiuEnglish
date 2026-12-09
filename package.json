@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "audio:lines": "tsx tools/lines.ts",
+    "audio:gen": "tsx tools/lines.ts && python tools/gen_audio.py",
+    "audio:check": "tsx tools/lines.ts --check"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^5.3.1",
@@ -22,6 +25,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
     "playwright-core": "^1.65.2",
+    "tsx": "^4.23.15",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vite-plugin-pwa": "^2.0.0"

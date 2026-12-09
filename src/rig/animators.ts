@@ -1,4 +1,5 @@
-import { type Animator, type Pose, arc, bell, blink, clamp, ease, legCycle, seg, strideSpeed, wave } from './core'
+import { type Animator, type Pose, arc, bell, blink, clamp, ease, legCycle, lerp, seg, strideSpeed, wave } from './core'
+import { reach } from './ik'
 
 /* Every motion below is produced by rotating real joints (hips, knees, wings, tails, jaws),
    never by sliding or bouncing a flat picture. */
@@ -168,8 +169,28 @@ export const quadAnim = (o: QOpt): Animator => (t, at, action) => {
 export const quadSpeed = (o: QOpt) => (action: string) =>
   action === 'walk' ? strideSpeed(o.len, o.walk[1], o.walk[2], o.walk[0]) : action === 'run' ? strideSpeed(o.len, o.run[1], o.run[2], o.run[0]) * 1.15 : 0
 
-/* ───────────── two-legged, front-facing (Foxy, monkey) ───────────── */
-export const bipedAnim = (o: { seed: number; len: number; H: number }): Animator => (t, at, action) => {
+/* ───────────── two-legged, front-facing (Foxy, monkey, the child's companion) ───────────── */
+/** Skeleton measurements the animator needs to place hands with IK. */
+export type BOpt = {
+  seed: number
+  /** leg length hip → ankle */
+  len: number
+  /** jump height */
+  H: number
+  /** shoulder (±sx, sy), upper-arm and forearm lengths */
+  sx: number; sy: number; u: number; l2: number
+  /** hips (±hx, hipY) and head centre */
+  hx: number; hipY: number; headY: number
+  /** how far the arms swing up (deg): less for characters with a big head */
+  up: number
+}
+const ARM0 = 18 // arms hang 18° out from the body
+/** how long one repetition lasts, for one-shot actions written as "clap!" */
+const ONCE: Record<string, number> = { clap: 0.5, stomp: 0.75, jump: 1.25, nod: 0.6, wave: 1.4 }
+type P2 = [number, number]
+const mix2 = (a: P2, b: P2, s: number): P2 => [lerp(a[0], b[0], s), lerp(a[1], b[1], s)]
+
+export const bipedAnim = (o: BOpt): Animator => (t, at, action) => {
   const br = wave(t, 0.3, o.seed * 0.2)
   const p: Pose = {
     root: {}, shadow: {},
@@ -181,9 +202,40 @@ export const bipedAnim = (o: { seed: number; len: number; H: number }): Animator
     earL: { r: earTwitch(t, o.seed) }, earR: { r: -earTwitch(t, o.seed + 1.3) },
     armL: { r: br * 2 }, armR: { r: -br * 2 }, armL_low: {}, armR_low: {},
     legL: {}, legR: {}, legL_low: {}, legR_low: {},
+    backHead: { o: 0 }, front: { o: 1 }, spark: { o: 0 }, dustL: { o: 0 }, dustR: { o: 0 },
+    z1: { o: 0 }, z2: { o: 0 }, z3: { o: 0 },
   }
-  const jump = (T: number, H: number, armsUp: number) => {
-    const c = (at % T) / T
+  const L = o.u + o.l2
+  const rad = (ARM0 * Math.PI) / 180
+  const restL: P2 = [-o.sx - L * Math.sin(rad), o.sy + L * Math.cos(rad)]
+  const restR: P2 = [-restL[0], restL[1]]
+  /** put a hand at (x, y); dy lowers the shoulder with the torso */
+  const armTo = (side: -1 | 1, [x, y]: P2, dy = 0) => {
+    const k = reach(side * o.sx, o.sy + dy, o.u, o.l2, x, y, side < 0 ? 1 : -1)
+    const id = side < 0 ? 'armL' : 'armR'
+    p[id] = { r: k.up + side * ARM0, y: dy }
+    p[`${id}_low`] = { r: k.low }
+  }
+  const hands = (l: P2, r: P2, s = 1, dy = 0) => { armTo(-1, mix2(restL, l, s), dy); armTo(1, mix2(restR, r, s), dy) }
+  const armsUp = (k: number, lo = 0) => {
+    p.armL = { r: o.up * k }; p.armR = { r: -o.up * k }
+    p.armL_low = { r: lo }; p.armR_low = { r: -lo }
+  }
+  /** lower the hips by d: thighs open, shins fold back, feet stay planted */
+  const squat = (d: number) => {
+    const a = crouchAngle(d, o.len)
+    p.legL = { r: a }; p.legL_low = { r: -2 * a }
+    p.legR = { r: -a }; p.legR_low = { r: 2 * a }
+    p.root = { ...p.root, y: d }
+    return a
+  }
+  /** raise one knee towards the viewer (the shin foreshortens) */
+  const knee = (side: -1 | 1, lift: number) => {
+    const id = side < 0 ? 'legL' : 'legR'
+    p[id] = { r: -side * 24 * lift }
+    p[`${id}_low`] = { r: side * 78 * lift, sy: 1 - 0.3 * clamp(lift) }
+  }
+  const jump = (c: number, H: number, up: number) => {
     const { cr, air } = hopCurve(c)
     const d = o.len * 0.42 * cr, a = crouchAngle(d, o.len)
     p.legL = { r: a + 20 * air }; p.legL_low = { r: -2 * a - 38 * air }
@@ -191,7 +243,7 @@ export const bipedAnim = (o: { seed: number; len: number; H: number }): Animator
     p.root = { y: d - H * air }
     p.body = { sy: 1 - cr * 0.08 + air * 0.04, sx: 1 + cr * 0.05 }
     const s = c < 0.3 ? -cr * 0.18 : c < 0.9 ? ease.out(seg(c, 0.3, 0.45)) : 1 - seg(c, 0.9, 1)
-    p.armL = { r: armsUp * s }; p.armR = { r: -armsUp * s }
+    p.armL = { r: up * s }; p.armR = { r: -up * s }
     p.armL_low = { r: wave(at, 5) * 12 * Math.max(s, 0) }; p.armR_low = { r: -wave(at, 5) * 12 * Math.max(s, 0) }
     p.head = { y: cr * 2 - air * 3 }
     p.tail = { r: -18 * air + wave(at, 3) * 8 }
@@ -199,7 +251,33 @@ export const bipedAnim = (o: { seed: number; len: number; H: number }): Animator
     p.shadow = { sx: 1 - air * 0.3, o: 1 - air * 0.4 }
     p.mouth = { sx: 1, sy: 0.25 + 0.75 * air }
   }
-  switch (action) {
+  /** k = 1 sitting on the ground, 0 standing */
+  const sitPose = (k: number) => {
+    const kk = clamp(k)
+    const a = (squat(o.len * 0.86 * kk) * Math.PI) / 180
+    if (k < 0) p.root = { y: k * 12 }
+    const kx = o.hx + (o.len / 2) * Math.sin(a), ky = o.hipY + (o.len / 2) * Math.cos(a)
+    hands([-kx - 2, ky - 5], [kx + 2, ky - 5], kk)
+    p.body = { sy: 1 - 0.05 * kk, sx: 1 + 0.04 * kk }
+    p.head = { y: 2 * kk, r: p.head.r }
+    p.shadow = { sx: 1 + 0.12 * kk }
+  }
+  const sleepPose = (k: number) => {
+    hands([-27, o.headY + 17], [-15, o.headY + 22], k)
+    p.head = { r: -14 * k, y: 3 * k }
+    p.eyes = { sy: lerp(p.eyes.sy ?? 1, 0.1, k) }
+    p.body = { sy: 1 + wave(t, 0.22) * 0.03 * k + br * 0.015 * (1 - k), r: -2 * k }
+    if (k > 0.9) for (let i = 0; i < 3; i++) {
+      const s = (at / 2.4 + i / 3) % 1
+      p[`z${i + 1}`] = { x: 34 + s * 30 + wave(at + i, 0.4) * 4, y: -24 - s * 46, sx: 0.5 + s * 0.8, sy: 0.5 + s * 0.8, o: Math.sin(Math.PI * s) }
+    }
+  }
+
+  const once = action.endsWith('!')
+  let act = once ? action.slice(0, -1) : action
+  if (once && at >= (ONCE[act] ?? 1)) act = 'idle'
+
+  switch (act) {
     case 'talk':
       p.mouth = talkMouth(at)
       p.head = { r: wave(at, 1.6) * 3.5, y: -Math.abs(wave(at, 1.6)) * 2 }
@@ -207,7 +285,7 @@ export const bipedAnim = (o: { seed: number; len: number; H: number }): Animator
       p.armR_low = { r: -34 }
       break
     case 'wave': {
-      const k = ease.out(seg(at, 0, 0.3))
+      const k = once ? Math.min(ease.out(seg(at, 0, 0.3)), 1 - seg(at, 1.1, 1.4)) : ease.out(seg(at, 0, 0.3))
       p.armR = { r: -128 * k }
       p.armR_low = { r: (-10 + wave(at, 2.6) * 28) * k }
       p.head = { r: 5 * k }
@@ -215,8 +293,8 @@ export const bipedAnim = (o: { seed: number; len: number; H: number }): Animator
       p.mouth = { sx: 1, sy: 0.7 * k }
       break
     }
-    case 'cheer': jump(0.78, o.H * 0.35, 128); break
-    case 'jump': jump(1.25, o.H, 142); break
+    case 'cheer': jump((at % 0.78) / 0.78, o.H * 0.35, o.up * 0.88); break
+    case 'jump': jump((at % 1.25) / 1.25, o.H, o.up * 0.97); break
     case 'oops': {
       const k = ease.out(seg(at, 0, 0.25))
       p.head = { r: 9 * k, y: 4 * k }
@@ -224,6 +302,199 @@ export const bipedAnim = (o: { seed: number; len: number; H: number }): Animator
       p.eyes = { sy: 0.55 }
       p.tail = { r: 14 * k }
       p.armL = { r: -8 * k }; p.armR = { r: 8 * k }
+      break
+    }
+    case 'sit': {
+      const c = (at % 3.4) / 3.4
+      sitPose(c < 0.16 ? 0 : c < 0.34 ? ease.inOut(seg(c, 0.16, 0.34)) : c < 0.88 ? 1 : 1 - ease.inOut(seg(c, 0.88, 1)))
+      break
+    }
+    case 'stand': {
+      const c = (at % 3.4) / 3.4
+      sitPose(c < 0.2 ? 1 : c < 0.38 ? 1 - ease.outBack(seg(c, 0.2, 0.38)) : c < 0.86 ? 0 : ease.inOut(seg(c, 0.86, 1)))
+      const up = bell(c, 0.34, 0.62)
+      if (up > 0) { armsUp(up * 0.34); p.mouth = { sx: 1, sy: 0.6 * up } }
+      break
+    }
+    case 'handsUp': case 'handsDown': {
+      const c = (at % 3) / 3
+      const k = act === 'handsUp'
+        ? (c < 0.14 ? ease.outBack(seg(c, 0, 0.14)) : c < 0.72 ? 1 : 1 - ease.inOut(seg(c, 0.72, 0.9)))
+        : (c < 0.22 ? 1 : c < 0.4 ? 1 - ease.inOut(seg(c, 0.22, 0.4)) : c < 0.86 ? 0 : ease.inOut(seg(c, 0.86, 1)))
+      armsUp(k, wave(at, 1.3) * 5 * k)
+      p.body = { sy: 1 + 0.035 * k }
+      p.head = { y: -2 * k, r: p.head.r }
+      p.mouth = { sx: 1, sy: 0.55 * clamp(k) }
+      break
+    }
+    case 'clap': {
+      const inn = once ? Math.min(seg(at, 0, 0.12), 1 - seg(at, 0.36, 0.5)) : ease.out(seg(at, 0, 0.2))
+      const open = Math.abs(Math.cos(Math.PI * (once ? seg(at, 0.04, 0.44) : at * 2.4)))
+      const gap = 2.5 + 15 * open, y = o.sy + 17
+      hands([-gap, y], [gap, y], inn)
+      const hit = (1 - clamp(open * 3.5)) * inn
+      p.spark = { o: hit, sx: 0.6 + hit * 0.6, sy: 0.6 + hit * 0.6 }
+      p.root = { y: hit * 1.5 }
+      p.head = { r: wave(at, 1.2) * 4, y: hit }
+      p.mouth = { sx: 1, sy: 0.5 * inn }
+      break
+    }
+    case 'turn': {
+      const c = (at % 2.8) / 2.8
+      const th = Math.PI * 2 * ease.inOut(seg(c, 0.08, 0.8))
+      const cs = Math.cos(th)
+      p.root = { sx: Math.abs(cs) < 0.07 ? (cs < 0 ? -0.07 : 0.07) : cs, y: -3 * Math.abs(Math.sin(th * 2)) }
+      p.backHead = { o: cs < 0 ? 1 : 0 }
+      p.front = { o: cs < 0 ? 0 : 1 }
+      const st = Math.sin(th * 3)
+      knee(-1, Math.max(0, st) * 0.5); knee(1, Math.max(0, -st) * 0.5)
+      const sw = Math.sin(th) * 14
+      p.armL = { r: 16 + sw }; p.armR = { r: -16 + sw }
+      p.mouth = { sx: 1, sy: 0.5 * Math.sin(Math.PI * seg(c, 0.08, 0.8)) }
+      break
+    }
+    case 'toes': {
+      const c = (at % 3.2) / 3.2
+      const k = c < 0.12 ? 0 : c < 0.36 ? ease.inOut(seg(c, 0.12, 0.36)) : c < 0.72 ? 1 : 1 - ease.inOut(seg(c, 0.72, 0.92))
+      const d = (o.hipY - o.sy) * 0.82 * k // how far the shoulders come down
+      p.body = { y: d * 0.5, sy: 1 - 0.34 * k, sx: 1 + 0.05 * k }
+      p.head = { y: d + 3 * k, r: wave(at, 0.9) * 2 * k }
+      hands([-o.hx - 2, -7], [o.hx + 2, -7], k, d)
+      p.eyes = { sy: (p.eyes.sy ?? 1) * (1 - 0.3 * k) }
+      p.tail = { r: -16 * k }
+      break
+    }
+    case 'stomp': {
+      const side = Math.floor(at / 0.75) % 2 ? 1 : -1
+      const k = at % 0.75
+      const lift = k < 0.3 ? ease.out(k / 0.3) : k < 0.4 ? 1 - ease.in(seg(k, 0.3, 0.4)) : 0
+      const imp = bell(k, 0.4, 0.62)
+      knee(side, lift)
+      const inn = once ? Math.min(seg(at, 0, 0.15), 1 - seg(at, 0.6, 0.75)) : ease.out(seg(at, 0, 0.25))
+      hands([-o.hx - 13, o.hipY - 12], [o.hx + 13, o.hipY - 12], inn)
+      p.root = { y: imp * 2.5, r: -side * 3 * lift }
+      p.body = { sy: 1 - imp * 0.06, sx: 1 + imp * 0.04 }
+      p.head = { r: side * 4 * lift, y: imp * 3 }
+      dust(p, side < 0 ? 'dustL' : 'dustR', seg(k, 0.4, 0.72))
+      break
+    }
+    case 'nod': {
+      const n = once ? bell(at, 0.05, 0.55) : 0.5 - 0.5 * Math.cos(Math.PI * 2 * 1.5 * at)
+      p.head = { y: 7 * n, sy: 1 - 0.07 * n }
+      p.eyes = { sy: (p.eyes.sy ?? 1) * (1 - 0.3 * n), y: 2 * n }
+      p.mouth = { sx: 1, sy: 0.4 }
+      break
+    }
+    case 'shake': {
+      const s = wave(at, 1.5) * ease.out(seg(at, 0, 0.3))
+      p.head = { x: 6 * s, r: 5 * s }
+      p.eyes = { sy: p.eyes.sy, x: 3 * s }
+      p.body.r = -1.5 * s
+      p.earL = { r: -8 * s }; p.earR = { r: -8 * s }
+      break
+    }
+    case 'run': case 'walk': case 'march': {
+      const [f, amp, bob] = act === 'run' ? [2.7, 1, 5] : act === 'walk' ? [1.3, 0.55, 2] : [1.7, 1.2, 3]
+      const s = wave(at, f), lL = Math.max(0, s), lR = Math.max(0, -s)
+      knee(-1, lL * amp); knee(1, lR * amp)
+      p.root = { y: -bob * Math.abs(s), r: s * 1.5 }
+      if (act === 'march') {
+        p.armL = { r: 78 * lR }; p.armR = { r: -78 * lL }
+      } else {
+        const k = act === 'run' ? 1 : 0.55
+        armTo(-1, mix2([-o.sx - 7, o.sy + L * 0.72], [-o.sx + 5, o.sy + 8], lR * k))
+        armTo(1, mix2([o.sx + 7, o.sy + L * 0.72], [o.sx - 5, o.sy + 8], lL * k))
+      }
+      p.body.r = -s * 2
+      p.head = { r: s * 2.5, y: -Math.abs(s) * 1.5 }
+      p.tail = { r: s * 14 }
+      p.earL = { r: -Math.abs(s) * 8 * amp }; p.earR = { r: Math.abs(s) * 8 * amp }
+      p.mouth = { sx: 1, sy: act === 'walk' ? 0.3 : 0.6 }
+      break
+    }
+    case 'hop': {
+      const { cr, air } = hopCurve((at % 0.72) / 0.72)
+      const inn = ease.out(seg(at, 0, 0.25))
+      const d = o.len * 0.3 * cr, a = crouchAngle(d, o.len)
+      p.legL = { r: a }; p.legL_low = { r: -2 * a }
+      p.legR = { r: -16 * inn }; p.legR_low = { r: 112 * inn, sy: 1 - 0.2 * inn }
+      p.root = { y: d - 22 * air, x: -5 * inn, r: 3 * inn }
+      p.body = { sy: 1 - cr * 0.06 + air * 0.03 }
+      p.armL = { r: 52 * inn + wave(at, 2.8) * 10 }; p.armR = { r: -52 * inn + wave(at, 2.8) * 10 }
+      p.head = { r: -3 * inn, y: cr * 2 - air * 2 }
+      p.earL = { r: -air * 12 }; p.earR = { r: air * 12 }
+      p.shadow = { sx: 1 - air * 0.2, o: 1 - air * 0.3 }
+      p.mouth = { sx: 1, sy: 0.3 + 0.5 * air }
+      break
+    }
+    case 'dance': {
+      const f = 1.15, s = wave(at, f), s2 = wave(at, f * 2)
+      squat(3 + 3 * s2)
+      p.root = { ...p.root, x: 8 * s, r: 4 * s }
+      p.body = { r: -3 * s, sy: 1 }
+      p.head = { r: 7 * wave(at, f, -0.08), y: s2 }
+      p.armL = { r: 78 + 52 * s }; p.armL_low = { r: -34 + 26 * s2 }
+      p.armR = { r: -78 + 52 * s }; p.armR_low = { r: 34 + 26 * s2 }
+      p.tail = { r: 18 * s }
+      p.earL = { r: -9 * s }; p.earR = { r: -9 * s }
+      p.mouth = { sx: 1, sy: 0.7 }
+      break
+    }
+    case 'stretch': {
+      const c = (at % 4.2) / 4.2
+      const k = c < 0.18 ? ease.inOut(seg(c, 0, 0.18)) : c < 0.82 ? 1 : 1 - ease.inOut(seg(c, 0.82, 1))
+      const lean = (bell(c, 0.26, 0.52) - bell(c, 0.52, 0.78)) * 9
+      armsUp(k * 1.1, -6 * k)
+      p.root = { y: -3 * k, r: lean }
+      p.body = { sy: 1 + 0.06 * k }
+      p.head = { y: -3 * k, r: lean * 0.5 }
+      p.eyes = { sy: lerp(p.eyes.sy ?? 1, 0.22, k) }
+      p.mouth = { sx: 0.8, sy: 0.5 * k }
+      break
+    }
+    case 'sleep': sleepPose(ease.inOut(seg(at, 0, 0.7))); break
+    case 'wake': {
+      const c = (at % 4.2) / 4.2
+      const sl = c < 0.24 ? 1 : 1 - seg(c, 0.24, 0.31)
+      const st = Math.min(ease.inOut(seg(c, 0.31, 0.42)), 1 - ease.inOut(seg(c, 0.62, 0.76)))
+      sleepPose(sl)
+      if (sl === 0) {
+        armsUp(st * 1.08, -5 * st)
+        p.root = { y: -3 * st }
+        p.body = { sy: 1 + 0.05 * st }
+        p.mouth = { sx: 0.9, sy: st > 0 ? st : 0.5 }
+        p.eyes = { sy: st > 0.5 ? 0.3 : 1.08 }
+        const hop = arc(c, 0.8, 0.97)
+        p.root.y = -3 * st - 10 * hop
+      }
+      break
+    }
+    case 'wiggle': {
+      const f = 3, s = wave(at, f), inn = ease.out(seg(at, 0, 0.25))
+      squat(4 + 2 * wave(at, f * 2))
+      p.root = { ...p.root, x: 4 * s, r: 5 * s }
+      p.body = { sx: 1 + 0.05 * s, r: -4 * s }
+      p.head = { r: -7 * wave(at, f, 0.08), x: -2 * s }
+      p.armL = { r: 44 * inn + 14 * s }; p.armL_low = { r: (-62 + 20 * wave(at, f, 0.2)) * inn }
+      p.armR = { r: -44 * inn + 14 * s }; p.armR_low = { r: (62 + 20 * wave(at, f, 0.2)) * inn }
+      p.tail = { r: 22 * s }
+      p.earL = { r: 10 * s }; p.earR = { r: 10 * s }
+      p.mouth = { sx: 1, sy: 0.6 }
+      break
+    }
+    case 'freeze': {
+      const k = ease.outBack(seg(at, 0, 0.22))
+      p.armL = { r: 118 * k }; p.armL_low = { r: -34 * k }
+      p.armR = { r: -38 * k }; p.armR_low = { r: 74 * k }
+      p.legL = {}; p.legL_low = {}
+      p.legR = { r: -22 * k }; p.legR_low = { r: 62 * k, sy: 1 - 0.15 * k }
+      p.root = { r: -3 * k }
+      p.body = { sy: 1 }
+      p.head = { r: -8 * k }
+      p.eyes = { sy: 1.12 }
+      p.mouth = { sx: 0.55, sy: 0.6 }
+      p.tail = { r: -10 }; p.tail2 = {}
+      p.earL = { r: -8 }; p.earR = { r: 8 }
       break
     }
   }

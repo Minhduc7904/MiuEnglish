@@ -2,12 +2,13 @@ import type { FC } from 'react'
 import { Rig } from '../rig/Rig'
 import type { Animator } from '../rig/core'
 import { type QOpt, bipedAnim, birdAnim, birdSpeed, duckAnim, duckSpeed, fishAnim, fishSpeed, frogAnim, frogSpeed, quadAnim, quadSpeed } from '../rig/animators'
-import { Biped, fox, monkey } from './Biped'
+import { Biped, bipedOpt, fox, monkey } from './Biped'
+import { boy, girl } from './Kid'
 import { Bird, Duck, Fish, Frog } from './Others'
 import { type QSpec, Quadruped, cat, cow, dog, elephant, lion, pig } from './Quadruped'
 
-export type AnimalId = 'cat' | 'dog' | 'bird' | 'fish' | 'duck' | 'cow' | 'pig' | 'lion' | 'monkey' | 'elephant' | 'frog' | 'fox'
-export type SceneId = 'meadow' | 'farm' | 'savanna' | 'jungle' | 'pond' | 'sea'
+export type AnimalId = 'cat' | 'dog' | 'bird' | 'fish' | 'duck' | 'cow' | 'pig' | 'lion' | 'monkey' | 'elephant' | 'frog' | 'fox' | 'boy' | 'girl'
+export type SceneId = 'meadow' | 'farm' | 'savanna' | 'jungle' | 'pond' | 'sea' | 'playground'
 
 export type CharDef = {
   Art: FC
@@ -34,8 +35,10 @@ export const CHARS: Record<AnimalId, CharDef> = {
   pig: quad(pig, { seed: 4, len: 26, walk: [1.5, 22, 0.62], run: [3, 30, 0.45], gait: 'trot', wag: 0.5 }, 'farm', 'run'),
   lion: quad(lion, { seed: 5, len: 36, walk: [1.15, 24, 0.62], run: [2.4, 38, 0.32], gait: 'gallop', wag: 0.8 }, 'savanna', 'roar'),
   elephant: quad(elephant, { seed: 6, len: 34, walk: [0.8, 18, 0.68], run: [1.6, 24, 0.5], gait: 'trot', wag: 0.5 }, 'savanna', 'stomp'),
-  monkey: { Art: () => <Biped s={monkey} />, animate: bipedAnim({ seed: 7, len: 24, H: 78 }), speed: still, scene: 'jungle', move: 'jump' },
-  fox: { Art: () => <Biped s={fox} />, animate: bipedAnim({ seed: 8, len: 20, H: 60 }), speed: still, scene: 'meadow', move: 'jump' },
+  monkey: { Art: () => <Biped s={monkey} />, animate: bipedAnim(bipedOpt(monkey, 7, 78)), speed: still, scene: 'jungle', move: 'jump' },
+  fox: { Art: () => <Biped s={fox} />, animate: bipedAnim(bipedOpt(fox, 8, 60)), speed: still, scene: 'meadow', move: 'jump' },
+  boy: { Art: () => <Biped s={boy} />, animate: bipedAnim(bipedOpt(boy, 9, 62, 128)), speed: still, scene: 'playground', move: 'jump' },
+  girl: { Art: () => <Biped s={girl} />, animate: bipedAnim(bipedOpt(girl, 10, 62, 128)), speed: still, scene: 'playground', move: 'jump' },
   frog: { Art: Frog, animate: frogAnim, speed: frogSpeed, scene: 'pond', move: 'jump' },
   bird: { Art: Bird, animate: birdAnim, speed: birdSpeed, scene: 'meadow', move: 'fly' },
   duck: { Art: Duck, animate: duckAnim, speed: duckSpeed, scene: 'pond', move: 'walk' },

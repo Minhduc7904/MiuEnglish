@@ -1,8 +1,10 @@
 import { useSyncExternalStore } from 'react'
+import { music } from './music'
 import { getState } from './store'
 
 /* Pre-recorded voice clips in /audio:
-   w_ word · s_ sentence · n_ animal noise · f_ "Find the…" · y_ praise · m_ movement · e_ Foxy (English) · vi_ Foxy (Vietnamese) */
+   w_ word · s_ sentence · n_ animal noise · f_ "Find the…" · y_ praise · m_ movement · act_ command · ss_ "Simon says…"
+   x_ "…three times!" · ing_ "He is jumping." · num_ numbers · song_ chant · e_/q_ Foxy (English) · vi_ Foxy (Vietnamese) */
 const cache = new Map<string, HTMLAudioElement>()
 const subs = new Set<() => void>()
 let token = 0
@@ -31,6 +33,7 @@ type Clip = string | false | null | undefined
 export async function play(...names: Clip[]) {
   const t = ++token
   cur?.pause()
+  music.duck(true)
   for (const n of names) {
     if (!n) continue
     if (t !== token) return false
@@ -39,39 +42,13 @@ export async function play(...names: Clip[]) {
     setClip(null)
     await wait(140)
   }
+  if (t === token) music.duck(false)
   return t === token
 }
-export function stop() { token++; cur?.pause(); setClip(null) }
+export function stop() { token++; cur?.pause(); setClip(null); music.duck(false) }
 /** Vietnamese guidance clip, or nothing when parents switched it off. */
 export const vi = (name: string): Clip => (getState().viVoice ? `vi_${name}` : null)
 export const useClip = () => useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => clip)
-export const isFoxy = (c: string | null) => !!c && /^(vi|e|f|y|m)_/.test(c)
+export const isFoxy = (c: string | null) => !!c && /^(vi|e|f|y|m|ss|x|q|song)_/.test(c)
 
-/* Tiny synthesised sound effects (no files needed). */
-let ac: AudioContext | null = null
-function tone(freqs: number[], dur = 0.12, type: OscillatorType = 'sine', vol = 0.16) {
-  try {
-    ac ??= new AudioContext()
-    const ctx = ac
-    freqs.forEach((f, i) => {
-      const o = ctx.createOscillator(), g = ctx.createGain()
-      o.type = type
-      o.frequency.value = f
-      const t = ctx.currentTime + i * dur
-      g.gain.setValueAtTime(vol, t)
-      g.gain.exponentialRampToValueAtTime(0.001, t + dur * 1.6)
-      o.connect(g).connect(ctx.destination)
-      o.start(t)
-      o.stop(t + dur * 1.7)
-    })
-  } catch { /* no audio */ }
-}
-export const sfx = {
-  tap: () => tone([520], 0.05, 'triangle', 0.08),
-  ok: () => tone([660, 880, 1320]),
-  bad: () => tone([300, 220], 0.16, 'triangle'),
-  pop: () => tone([1200, 500], 0.05, 'square', 0.07),
-  flip: () => tone([700], 0.05, 'triangle', 0.08),
-  win: () => tone([523, 659, 784, 1047, 1319], 0.13),
-  tick: (i: number) => tone([420 + i * 50], 0.07, 'triangle', 0.07),
-}
+export { sfx } from './music'

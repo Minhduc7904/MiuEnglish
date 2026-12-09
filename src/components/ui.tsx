@@ -1,7 +1,8 @@
 import { type ButtonHTMLAttributes, type ReactNode, useMemo } from 'react'
 import { Animal } from '../characters'
 import { isFoxy, sfx, useClip } from '../lib/audio'
-import { useStore } from '../lib/store'
+import { music } from '../lib/music'
+import { actions, useStore } from '../lib/store'
 
 /* ───────────── icons (inline SVG, no emoji) ───────────── */
 const PATHS: Record<string, ReactNode> = {
@@ -17,6 +18,17 @@ const PATHS: Record<string, ReactNode> = {
   lock: <><rect x="5.5" y="11" width="13" height="9.5" rx="2.5" fill="currentColor" /><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" /></>,
   camera: <><path d="M4 8.5h3l1.8-3h6.4l1.8 3h3V19H4z" /><circle cx="12" cy="13.5" r="3.2" /></>,
   star: <path d="M12 2.8l2.8 5.9 6.5.9-4.7 4.5 1.1 6.4L12 17.4l-5.7 3.1 1.1-6.4-4.7-4.5 6.5-.9z" fill="currentColor" />,
+  eye: <><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.8" fill="currentColor" /></>,
+  ear: <path d="M7 9.5a5.5 5.5 0 0 1 11 0c0 3.5-3 4-3 7a3 3 0 0 1-5.6 1.4M10.2 9.8a2.4 2.4 0 0 1 4.5-1.2" />,
+  run: <><circle cx="14.5" cy="4.5" r="2" fill="currentColor" /><path d="M8.5 21l3.5-5.5-3-3 2.5-4.5 4 1 2.5 3M5 13.5l3.5-1.5M12.5 15.5l4 1.5.8 4" /></>,
+  cards: <><rect x="3.5" y="7" width="10" height="13.5" rx="2.2" transform="rotate(-8 8.5 13.7)" /><rect x="10.5" y="4" width="10" height="13.5" rx="2.2" transform="rotate(8 15.5 10.7)" /></>,
+  hand: <path d="M7.5 12.5V6.3a1.5 1.5 0 0 1 3 0V11m0-.5V4.5a1.5 1.5 0 0 1 3 0v6m0 0V5.8a1.5 1.5 0 0 1 3 0V12m0-.5V8.8a1.5 1.5 0 0 1 3 0V14c0 4.2-2.6 7-6.6 7-2.9 0-4.6-1.400-6-3.900l-2.300-4.300a1.500 1.500 0 0 1 2.600-1.500l1.300 2.200" />,
+  drum: <><ellipse cx="12" cy="9.5" rx="8" ry="3.4" /><path d="M4 9.5V16c0 1.900 3.600 3.400 8 3.400s8-1.500 8-3.400V9.500M8 12.600v6.200M16 12.600v6.200M17.500 3l-3.500 4.500M6.500 3l3.500 4.500" /></>,
+  ask: <><path d="M8.500 9a3.500 3.500 0 1 1 5.200 3.100c-1.100.600-1.700 1.400-1.700 2.900" /><circle cx="12" cy="19.300" r="1.300" fill="currentColor" /></>,
+  snow: <path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500" />,
+  note: <><path d="M9 17.500V6l10-2.200v11.700" /><ellipse cx="6.500" cy="17.800" rx="2.600" ry="2.200" fill="currentColor" /><ellipse cx="16.500" cy="15.800" rx="2.600" ry="2.200" fill="currentColor" /></>,
+  mute: <><path d="M9 17.500V6l10-2.200v11.700" opacity=".45" /><ellipse cx="6.500" cy="17.800" rx="2.600" ry="2.200" fill="currentColor" opacity=".45" /><ellipse cx="16.500" cy="15.800" rx="2.600" ry="2.200" fill="currentColor" opacity=".45" /><path d="M4 4l16 16" /></>,
+  sparkle: <path d="M12 2.500l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor" />,
   users: <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5" /></>,
 }
 export function Icon({ name, size = 24 }: { name: keyof typeof PATHS | string; size?: number }) {
@@ -44,15 +56,15 @@ export function Btn({ tone = 'sun', size = 'md', icon, pulse, className = '', ch
 }
 
 /* ───────────── top bar ───────────── */
-export function TopBar({ onHome, steps, step, title }: { onHome?: () => void; steps?: string[]; step?: number; title?: string }) {
-  const { stars } = useStore()
+export function TopBar({ onHome, back, steps, step, title }: { onHome?: () => void; back?: boolean; steps?: string[]; step?: number; title?: string }) {
+  const { stars, musicOn } = useStore()
   return (
     <header className="topbar">
-      {onHome ? <Btn tone="paper" size="icon" icon="home" aria-label="Về bản đồ" onClick={onHome} /> : <span className="brand">Foxy English</span>}
+      {onHome ? <Btn tone="paper" size="icon" icon={back ? 'left' : 'home'} aria-label={back ? 'Quay lại' : 'Về bản đồ'} onClick={onHome} /> : <span className="brand">Foxy English</span>}
       {steps ? (
         <ol className="steps" aria-label="Tiến độ bài học">
           {steps.map((s, i) => (
-            <li key={s} className={i < step! ? 'done' : i === step ? 'on' : ''} aria-current={i === step ? 'step' : undefined}>
+            <li key={i} className={i < step! ? 'done' : i === step ? 'on' : ''} aria-current={i === step ? 'step' : undefined}>
               <span className="dot">{i < step! ? <Icon name="check" size={14} /> : i + 1}</span>
               <span className="lbl">{s}</span>
             </li>
@@ -61,6 +73,7 @@ export function TopBar({ onHome, steps, step, title }: { onHome?: () => void; st
       ) : (
         <h1 className="bar-title">{title}</h1>
       )}
+      <Btn tone="paper" size="icon" icon={musicOn ? 'note' : 'mute'} className="music-btn" aria-label={musicOn ? 'Tắt nhạc nền' : 'Bật nhạc nền'} aria-pressed={musicOn} onClick={() => { actions.setMusic(!musicOn); music.refresh() }} />
       <div className="starcount" aria-label={`${stars} ngôi sao`}>
         <Icon name="star" size={22} />
         <b>{stars}</b>

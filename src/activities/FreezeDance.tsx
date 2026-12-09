@@ -1,0 +1,75 @@
+import { useEffect, useRef, useState } from 'react'
+import { useKid } from '../components/Art'
+import { Btn, Coach, Icon } from '../components/ui'
+import { play, sfx, vi } from '../lib/audio'
+import { music } from '../lib/music'
+import { actions } from '../lib/store'
+import { Stage } from '../scenes/Stage'
+import { E, RoundDots, type StepProps, shuffle } from './shared'
+
+/* Freeze dance: dance while the music plays; when it stops, freeze like a statue and tap the snowflake. */
+const ROUNDS = 3
+const FREEZE_MS = 4500
+export function FreezeDance({ onDone }: StepProps) {
+  const kid = useKid()
+  const moves = useRef(shuffle(['dance', 'wiggle', 'jump', 'march', 'hop'])).current
+  const [r, setR] = useState(0)
+  const [phase, setPhase] = useState<'ready' | 'dance' | 'freeze' | 'ok' | 'late'>('ready')
+  const timer = useRef(0)
+  useEffect(() => { play(vi('freeze')); return () => { clearTimeout(timer.current); music.hold(false) } }, [])
+
+  const dance = () => {
+    music.hold(false)
+    setPhase('dance')
+    play('e_dance')
+    timer.current = window.setTimeout(() => {
+      music.hold(true); sfx.freeze()
+      setPhase('freeze')
+      play('act_freeze')
+      timer.current = window.setTimeout(() => setPhase('late'), FREEZE_MS)
+    }, import.meta.env.DEV && location.hash.includes('fast') ? 900 : 5200 + Math.random() * 3200)
+  }
+  const froze = () => {
+    if (phase !== 'freeze') return
+    clearTimeout(timer.current)
+    setPhase('ok'); sfx.star(); actions.addStars(2)
+    play('e_great')
+  }
+  const next = () => {
+    if (r + 1 < ROUNDS) { setR(r + 1); dance() }
+    else { music.hold(false); onDone() }
+  }
+  const frozen = phase === 'freeze' || phase === 'ok' || phase === 'late'
+
+  return (
+    <>
+      <div className="move">
+        <div className={`scene-card wide ${frozen ? 'frozen' : ''}`}>
+          <Stage animal={kid} scene="playground" action={phase === 'dance' ? moves[r] : frozen ? 'freeze' : 'idle'} actionKey={r} k={1.3} className="stage" label="Freeze dance" />
+          <div className={`prompt on-stage ${frozen ? 'ice' : ''}`}>
+            <span className="say"><Icon name={frozen ? 'snow' : 'note'} size={28} /></span>
+            <span>{frozen ? 'Freeze!' : phase === 'dance' ? 'Dance!' : 'Freeze dance'}</span>
+          </div>
+          <div className="move-ctl two">
+            {phase === 'ready' && <Btn size="lg" icon="play" pulse onClick={dance}>Go!</Btn>}
+            {phase === 'freeze' && (
+              <button type="button" className="snowflake" data-correct={import.meta.env.DEV ? '' : undefined} onClick={froze} aria-label="Bé đã đứng im">
+                <svg viewBox="0 0 80 80" aria-hidden><circle cx={40} cy={40} r={36} className="ring-bg" /><circle cx={40} cy={40} r={36} className="ring melt" style={{ animationDuration: `${FREEZE_MS}ms` }} /></svg>
+                <Icon name="snow" size={54} />
+              </button>
+            )}
+            {(phase === 'ok' || phase === 'late') && <Btn tone="leaf" size="lg" icon={r + 1 < ROUNDS ? 'note' : 'check'} pulse onClick={next}>{r + 1 < ROUNDS ? 'Nhảy tiếp!' : 'Xong rồi!'}</Btn>}
+          </div>
+          <RoundDots n={ROUNDS} at={r} won={phase === 'ok' || phase === 'late'} onStage />
+        </div>
+      </div>
+      <Coach mood={phase === 'ok' ? 'cheer' : 'idle'}>
+        {phase === 'ready' ? <>Nhạc bật thì bé <E>nhảy</E>. Nhạc tắt thì <E>đứng im như tượng</E> rồi chạm bông tuyết nhé!</>
+          : phase === 'dance' ? <><E>Dance!</E> Đứng dậy nhảy cùng bạn nào!</>
+            : phase === 'freeze' ? <><E>Freeze!</E> Đứng im, rồi chạm vào bông tuyết!</>
+              : phase === 'ok' ? <>Bé đứng im giỏi quá! <E>Great job!</E></>
+                : <>Lần sau nhạc tắt, bé nhớ đứng im thật nhanh nhé!</>}
+      </Coach>
+    </>
+  )
+}
