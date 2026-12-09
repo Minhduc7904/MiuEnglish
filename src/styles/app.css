@@ -349,6 +349,15 @@ button:active > .say { transform: translateY(3px); }
 .lyrics .sung { color: #e2571c; }
 .lyrics .now { transform: translateY(-0.16em); color: #ff7a1a; }
 .round-dots.on-stage.low { top: auto; bottom: 16px; }
+.song-video { display: flex; align-items: center; justify-content: center; padding: 12px 12px 96px; background: #0f1d3d; }
+.ice-cover { position: absolute; inset: 0; background: rgba(190, 228, 255, 0.35); backdrop-filter: saturate(0.5); } /* also keeps little fingers off the paused video */
+.song-video .prompt.on-stage, .song-video .snowflake { z-index: 2; }
+.song-video .move-ctl { z-index: 2; }
+.song-video iframe { width: 100%; max-height: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 18px; background: #000; }
+@media (min-aspect-ratio: 1 / 1) { .ice-cover { position: absolute; inset: 0; background: rgba(190, 228, 255, 0.35); backdrop-filter: saturate(0.5); } /* also keeps little fingers off the paused video */
+.song-video .prompt.on-stage, .song-video .snowflake { z-index: 2; }
+.song-video .move-ctl { z-index: 2; }
+.song-video iframe { width: auto; height: 100%; } }
 
 /* ── what is he doing? ── */
 .doing { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(12px, 2vw, 24px); }
@@ -444,6 +453,8 @@ button:active > .say { transform: translateY(3px); }
 .balloon { position: absolute; top: 104%; width: clamp(86px, 13.5%, 138px); translate: -50% 0; animation: rise linear infinite; }
 .balloon svg { width: 100%; display: block; overflow: visible; animation: sway 3.2s ease-in-out infinite; transform-origin: 50% 30%; filter: drop-shadow(0 8px 6px rgba(16, 42, 100, 0.18)); }
 .balloon:active svg { scale: 0.94; }
+.balloon .bal-art { position: absolute; left: 14%; top: 5%; width: 72%; aspect-ratio: 1; pointer-events: none; animation: sway 3.2s ease-in-out infinite; transform-origin: 50% 60%; }
+.balloon.wrong .bal-art { filter: grayscale(0.85) opacity(0.6); }
 .balloon.wrong svg { filter: grayscale(0.85) opacity(0.6); animation: shake 0.45s; }
 .balloon.fade { opacity: 0.35; transition: opacity 0.3s; }
 .balloon.popped { animation-play-state: paused; }

@@ -2,6 +2,8 @@
 
 Ứng dụng học tiếng Anh cho bé 4–8 tuổi (React + TypeScript + Vite, cài được như PWA).
 
+Tài liệu cho người (và agent) làm tiếp: [AGENTS.md](AGENTS.md) và thư mục [docs/](docs/), bắt đầu từ [docs/HANDOFF.md](docs/HANDOFF.md). Yêu cầu riêng của cháu Miu: [docs/miu.md](docs/miu.md).
+
 ```bash
 npm install
 npm run dev      # chạy thử khi phát triển
@@ -36,6 +38,6 @@ Tiếng Anh dùng edge-tts (Python toàn cục), tiếng Việt dùng VieNeu-TTS
 ## Công cụ kiểm tra (cần Playwright Chromium đã cài trên máy)
 
 - `node shot.mjs <url> <out.png> [w] [h] [waitMs] [selector...]` – chụp màn hình.
-- `node flow.mjs <url> <levelId> [outDir] [savedJson]` – tự chơi trọn một cấp (ví dụ `move-2`) trên dev server và báo lỗi.
+- `node flow.mjs <url> <levelId> [outDir] [savedJson]` – tự chơi trọn một cấp (ví dụ `move-2`) trên dev server và báo lỗi. Ảnh chụp vào `.shots/`.
 - `node icon.mjs <url>` – tạo lại icon ứng dụng.
 - `#gallery` và `#gallery-kid`: xem mọi nhân vật / mọi động tác ở nhiều khung hình. `#dev-<cấp>-<bước>` nhảy thẳng tới một bước (ví dụ `#dev-move-2-1`), `#dev-island-move`, `#dev-home`.

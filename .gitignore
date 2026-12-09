@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# dev screenshots (flow.mjs, shot.mjs)
+.shots
+flow-*.png

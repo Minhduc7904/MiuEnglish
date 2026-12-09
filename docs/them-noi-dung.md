@@ -1,0 +1,38 @@
+# Thêm nội dung
+
+## Thêm từ vào một chủ đề có sẵn
+
+1. Thêm `Item` vào `src/content/topics/<chủ đề>.ts`. Id đã phát hành thì không đổi. `art` trỏ tới hình (`ArtRef`), `clip` là tên các clip giọng đọc.
+2. Nếu cần hình mới: vẽ trong `src/characters/` (con vật: thêm spec vào `Quadruped.tsx`/`Biped.tsx`/`Others.tsx` và đăng ký trong `index.tsx`; đồ vật: `props.tsx`) và cho `components/Art.tsx` biết cách vẽ.
+3. Khai báo câu thoại trong `tools/lines.ts`, chạy `npm run audio:gen`.
+4. Đưa id vào `newItems` của một cấp trong `src/content/islands.ts`.
+
+## Mở một cấp / một đảo
+
+Trong `islands.ts`, thay cấp `soon` bằng `lv(island, stars, newItems, steps, newGames)`. Bỏ `soon: true` của đảo khi có ít nhất cấp 1. Kiểm tra `levelOpen()` trong `store.ts`: đảo mới chen vào chuỗi mở khóa theo thứ tự trong `ISLANDS`, nên người chơi cũ có thể bị ảnh hưởng.
+
+Nhạc nền của đảo là một mục trong `THEMES` (`src/lib/music.ts`).
+
+## Thêm một loại trò chơi
+
+1. Thêm tên vào `ActivityType` và bảng `GAME` trong `src/content/types.ts`.
+2. Viết component trong `src/activities/` nhận `StepProps`. Gọi `miss()` khi sai, `reward(item, firstTry)` khi đúng, `onDone()` khi xong. Đánh dấu phương án đúng bằng `{...mark(true)}`. Dùng `useAlive()` trước khi đổi state sau `await`.
+3. Đăng ký trong `GAMES` ở `src/screens/Lesson.tsx`.
+4. Thêm handler cùng tên vào object `play` trong `flow.mjs`.
+5. Lời hướng dẫn tiếng Việt của Foxy: thêm `vi('<tên>', '…')` vào `tools/lines.ts`.
+
+Trò `match` (lật thẻ) vẫn còn trong code nhưng không dùng trong cấp nào vì Miu không thích; đừng thêm lại.
+
+Quy ước: vùng chạm ≥ 44 px, sai thì đọc tên thứ bé vừa chọn và cho thử lại, không trừ điểm, không ép thời gian ở cấp 1.
+
+## Thêm một bài hát
+
+0. Tìm video bản hát chính thức trên YouTube (ưu tiên kênh Super Simple Songs / Noodle & Pals mà Miu quen), kiểm tra tên và kênh qua `https://www.youtube.com/oembed?url=…&format=json`, rồi ghi id vào `video`. Đây là bản bé thực sự nghe.
+1. Cho bản karaoke dự phòng: tìm bản nhạc có nguồn (bài dân gian, public domain). Ghi nguồn vào `docs/HANDOFF.md`. Không tự đặt giai điệu.
+2. Thêm vào `SONGS` trong `src/content/songs.ts`: `bpm`, `bar` (số phách mỗi hợp âm), `pickup` nếu câu bắt đầu trước vạch nhịp, `swing` nếu có nhịp nảy. Mỗi câu: `words` (tách âm tiết bằng `-`), `notes`, `chords` (C, F, G, Am…), tùy chọn `hits` (động tác theo phách) và `during`.
+3. Kiểm tra số âm tiết = số nốt: `layout()` ném lỗi nếu lệch (chạy thử bằng `npx tsx` hoặc mở bước hát trên dev).
+4. Dùng trong cấp: `{ type: 'song', song: '<id>' }`.
+
+## Thêm động tác cho nhân vật
+
+Viết trong `src/rig/animators.ts` bằng cách xoay xương (`r`), tránh trượt chân. Xem động tác ở `#gallery-kid` và chụp vài khung hình để soát khớp hở.

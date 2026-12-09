@@ -2348,118 +2348,6 @@
   "rate": "-5%"
  },
  {
-  "file": "song_monkeys_5",
-  "text": "Five little monkeys jumping on the bed,",
-  "lang": "en",
-  "voice": "foxy",
-  "rate": "+8%"
- },
- {
-  "file": "song_monkeys_fell",
-  "text": "One fell off and bumped his head.",
-  "lang": "en",
-  "voice": "foxy",
-  "rate": "+8%"
- },
- {
-  "file": "song_monkeys_mama",
-  "text": "Mama called the doctor and the doctor said:",
-  "lang": "en",
-  "voice": "foxy",
-  "rate": "+8%"
- },
- {
-  "file": "song_monkeys_no",
-  "text": "No more monkeys jumping on the bed!",
-  "lang": "en",
-  "voice": "foxy",
-  "rate": "+8%"
- },
- {
-  "file": "song_monkeys_4",
-  "text": "Four little monkeys jumping on the bed,",
-  "lang": "en",
-  "voice": "foxy",
-  "rate": "+8%"
- },
- {
-  "file": "song_monkeys_3",
-  "text": "Three little monkeys jumping on the bed,",
-  "lang": "en",
-  "voice": "foxy",
-  "rate": "+8%"
- },
- {
-  "file": "song_monkeys_2",
-  "text": "Two little monkeys jumping on the bed,",
-  "lang": "en",
-  "voice": "foxy",
-  "rate": "+8%"
- },
- {
-  "file": "song_monkeys_1",
-  "text": "One little monkey jumping on the bed,",
-  "lang": "en",
-  "voice": "foxy",
-  "rate": "+8%"
- },
- {
-  "file": "song_monkeys_fell1",
-  "text": "He fell off and bumped his head.",
-  "lang": "en",
-  "voice": "foxy",
-  "rate": "+8%"
- },
- {
-  "file": "song_monkeys_bed",
-  "text": "Put those monkeys straight to bed!",
-  "lang": "en",
-  "voice": "foxy",
-  "rate": "+8%"
- },
- {
-  "file": "song_hskt_a",
-  "text": "Head, shoulders, knees and toes, knees and toes.",
-  "lang": "en",
-  "voice": "foxy",
-  "rate": "+8%"
- },
- {
-  "file": "song_hskt_d",
-  "text": "And eyes and ears and mouth and nose.",
-  "lang": "en",
-  "voice": "foxy",
-  "rate": "+8%"
- },
- {
-  "file": "song_happy_clap",
-  "text": "If you're happy and you know it, clap your hands!",
-  "lang": "en",
-  "voice": "foxy",
-  "rate": "+8%"
- },
- {
-  "file": "song_happy_mid",
-  "text": "If you're happy and you know it, then your face will surely show it!",
-  "lang": "en",
-  "voice": "foxy",
-  "rate": "+8%"
- },
- {
-  "file": "song_happy_stomp",
-  "text": "If you're happy and you know it, stomp your feet!",
-  "lang": "en",
-  "voice": "foxy",
-  "rate": "+8%"
- },
- {
-  "file": "song_happy_nod",
-  "text": "If you're happy and you know it, nod your head!",
-  "lang": "en",
-  "voice": "foxy",
-  "rate": "+8%"
- },
- {
   "file": "vi_learn_act",
   "text": "Bé xem bạn nhỏ làm động tác, rồi nói theo nhé!",
   "lang": "vi",
@@ -2570,6 +2458,12 @@
  {
   "file": "vi_pop",
   "text": "Bé nghe Foxy đọc số rồi chạm vào quả bóng bay có số đó nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_pop_any",
+  "text": "Bé nghe Foxy nói rồi chạm vào đúng quả bóng bay nhé!",
   "lang": "vi",
   "voice": "foxy"
  },

@@ -3,6 +3,7 @@ import { CHARS } from '../characters'
 import { NumberTile } from '../characters/props'
 import { Rig } from '../rig/Rig'
 import { useKid } from '../components/Art'
+import { YouTube } from '../components/YouTube'
 import { Btn, Coach, Icon } from '../components/ui'
 import { SONGS, layout } from '../content/songs'
 import { play, sfx, stop, vi } from '../lib/audio'
@@ -41,7 +42,39 @@ function MonkeyBed({ n, action, fallen }: { n: number; action: string; fallen: b
     </>
   )
 }
-export function Song({ act, onDone }: StepProps) {
+/* Miu sings along only when she can hear the words, so a song with a real sung version plays that (the official
+   video, embedded from YouTube). The built-in karaoke is the fallback: offline, or when the video cannot load. */
+const fastDev = () => import.meta.env.DEV && location.hash.includes('fast')
+export function Song(p: StepProps) {
+  const song = SONGS[p.act.song ?? 'happy']
+  const [karaoke, setKaraoke] = useState(() => !song.video || !navigator.onLine || fastDev())
+  return karaoke ? <Karaoke {...p} onVideo={song.video && navigator.onLine ? () => setKaraoke(false) : undefined} /> : <VideoSong song={song} onDone={p.onDone} onKaraoke={() => setKaraoke(true)} />
+}
+function VideoSong({ song, onDone, onKaraoke }: { song: (typeof SONGS)[string]; onDone: () => void; onKaraoke: () => void }) {
+  const [ended, setEnded] = useState(false)
+  useEffect(() => { music.hold(true); play('e_sing', vi('song')); return () => music.hold(false) }, [])
+  const onState = (st: number) => {
+    if (st === 1) stop()
+    if (st === 0) { setEnded(true); sfx.win(); actions.addStars(3) }
+  }
+  return (
+    <>
+      <div className="move">
+        <div className="scene-card wide song-video">
+          <YouTube id={song.video!} title={song.title} onState={onState} />
+          <div className="move-ctl two">
+            <Btn tone="paper" icon="note" onClick={onKaraoke}>Karaoke</Btn>
+            <Btn tone="leaf" size="lg" icon="check" pulse={ended} onClick={onDone}>Xong rồi!</Btn>
+          </div>
+        </div>
+      </div>
+      <Coach mood={ended ? 'cheer' : 'idle'}>
+        {ended ? <>Bé hát hay quá! <E>Hooray!</E></> : <>Bấm vào video để hát bài <E>{song.title}</E> nhé. Hát xong thì bấm <E>Xong rồi!</E></>}
+      </Coach>
+    </>
+  )
+}
+function Karaoke({ act, onDone, onVideo }: StepProps & { onVideo?: () => void }) {
   const kid = useKid()
   const song = SONGS[act.song ?? 'happy']
   const map = useMemo(() => layout(song), [song])
@@ -106,6 +139,7 @@ export function Song({ act, onDone }: StepProps) {
             <p>{singing ? words.map((w, i) => <span key={i} className="word">{w.map((s) => <span key={s.k} className={s.k < wi - 1 ? 'sung' : s.k === wi - 1 ? 'sung now' : ''}>{s.text}</span>)} </span>) : done ? 'Hooray!' : 'Ready to sing?'}</p>
           </div>
           <div className={`move-ctl ${singing ? 'side' : 'two'}`}>
+            {li < 0 && onVideo && <Btn tone="paper" icon="play" onClick={onVideo}>Video</Btn>}
             {li < 0 && <Btn size="lg" icon="note" pulse onClick={start}>Hát nào!</Btn>}
             {singing && <Btn tone="paper" icon="right" onClick={() => { end(); stop(); music.hold(false); onDone() }}>Bỏ qua</Btn>}
             {done && (

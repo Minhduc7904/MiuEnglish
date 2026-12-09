@@ -81,6 +81,7 @@ vi('howmany', 'Có bao nhiêu nhỉ? Bé chạm vào từng hình để đếm, 
 vi('howmany_body', 'Bạn nhỏ có mấy mắt, mấy tai nhỉ? Bé chạm để đếm rồi chọn số đúng nhé!')
 vi('count_again', 'Chưa đúng rồi. Bé đếm lại thật chậm nhé!')
 vi('pop', 'Bé nghe Foxy đọc số rồi chạm vào quả bóng bay có số đó nhé!')
+vi('pop_any', 'Bé nghe Foxy nói rồi chạm vào đúng quả bóng bay nhé!')
 vi('dots', 'Bé chạm vào các số theo thứ tự từ một đến mười để nối thành hình nhé!')
 vi('dots_no', 'Chưa đúng thứ tự rồi. Bé tìm số tiếp theo nhé!')
 vi('follow', 'Bé giúp bạn ếch nhảy qua ao nhé! Chạm vào lá sen theo đúng thứ tự các số.')

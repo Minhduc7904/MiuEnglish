@@ -1,0 +1,31 @@
+# Foxy English – hướng dẫn cho agent
+
+App học tiếng Anh cho bé 4–8 tuổi (gia đình người Việt). React 19 + TypeScript + Vite, cài được như PWA. Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
+
+## Đọc trước khi làm
+
+0. [docs/miu.md](docs/miu.md) – app này làm cho cháu Miu của người dùng; yêu cầu riêng của Miu đứng trên mọi thứ khác. Người dùng nói thêm gì về Miu thì ghi vào đó.
+1. [docs/HANDOFF.md](docs/HANDOFF.md) – đang ở đâu, việc kế tiếp, những gì chưa kiểm chứng. **Đọc đầu tiên.**
+2. [docs/architecture.md](docs/architecture.md) – code được tổ chức thế nào.
+3. [docs/workflow.md](docs/workflow.md) – chạy, kiểm tra, sinh giọng đọc, publish.
+4. [docs/them-noi-dung.md](docs/them-noi-dung.md) – thêm từ, đảo, trò chơi, bài hát.
+5. [docs/plan-goc.md](docs/plan-goc.md) – kế hoạch gốc đã được duyệt (bảng 9 đảo × 3 cấp, danh sách từ). Chỉ đọc phần của đảo đang làm.
+
+## Luật không được phá (người dùng đã chốt)
+
+- Nhân vật là SVG rig tự vẽ, phong cách clay. Chuyển động phải đến từ **xoay khớp thật**, không lấy hình tĩnh rồi trượt hay nảy.
+- Không dùng emoji làm icon.
+- Giọng đọc thu sẵn thành mp3: tiếng Anh bằng edge-tts (Ava dạy từ, Ana là Foxy), tiếng Việt bằng VieNeu-TTS giọng "Ngọc Huyền".
+- **Bài hát phải có lời hát thật** (Miu không hát theo được nếu chỉ có nhạc). Mỗi bài trong `songs.ts` có `video` = id YouTube bản hát chính thức, phát nhúng khi có mạng. Bản karaoke không lời do app tự chơi chỉ là dự phòng khi mất mạng; giai điệu của nó phải chép từ bản nhạc có nguồn, không tự đặt. Không đè giọng đọc TTS lên nhạc.
+- Không dùng trò lật thẻ (`match`) trong các cấp: Miu không thích. Miu thích `balloonPop` và `find` ô số (xem docs/miu.md).
+- Giữ tiến độ đã lưu: key localStorage `foxy.app.v1` và id của các từ, các cấp đã phát hành không được đổi.
+- Mỗi đảo 3 sao = 3 độ khó; mỗi cấp thêm từ mới **và** ít nhất một trò chơi mới.
+- Trong một cấp, bé được bấm vào thanh bước ở header để nhảy thẳng tới bước bất kỳ.
+
+## Cách làm việc
+
+- Giao từng đảo một; người dùng xem bản publish rồi mới sang đảo kế.
+- Xong việc nghĩa là: `npx tsc -b` sạch, `npm run audio:check` ổn, `node flow.mjs` chơi hết các cấp bị ảnh hưởng không lỗi console, đã nhìn ảnh chụp ở cỡ tablet và điện thoại, `npm run build` được, đã publish.
+- Agent không nghe được âm thanh. Luôn nói rõ với người dùng phần nào chưa nghe thử.
+- Ảnh chụp kiểm tra để trong `.shots/` (đã git-ignore), không để ở gốc dự án.
+- **Cuối mỗi phiên, cập nhật [docs/HANDOFF.md](docs/HANDOFF.md)**; nếu đổi kiến trúc hay quy trình thì sửa luôn file docs tương ứng.

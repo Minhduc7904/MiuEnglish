@@ -1,0 +1,57 @@
+# Yêu cầu riêng của cháu Miu
+
+Foxy English được làm cho **cháu Miu** của người dùng. Mọi quyết định về nội dung, độ khó và giao diện ưu tiên việc Miu dùng được và thích dùng, trước cả kế hoạch chung.
+
+File này chỉ ghi những điều **người dùng đã nói**. Agent không tự suy đoán về Miu (tuổi, sở thích, trình độ…) rồi ghi vào đây. Khi người dùng nhắc thêm điều gì về Miu, ghi lại ngay kèm ngày.
+
+## Thích và không thích (người dùng kể, 2026-12-09)
+
+**Thích**
+- Trò **bắn bóng bay** ("Pop number …!", `balloonPop`).
+- Trò **"Show me one!"**: nghe rồi chọn đúng ô số trong 3 ô (`find` với ô số).
+- Bài hát **"Walking Walking"** của Noodle & Pals: <https://www.youtube.com/watch?v=P-uznC3AmaE>. Người dùng yêu cầu thêm bài này vào app.
+
+**Không thích**
+- Trò **lật thẻ ghép cặp** ("Match the pairs!", `match`).
+
+**Bắt buộc với bài hát**
+- Bài hát **phải có lời hát** (có người hát), vì chỉ có nhạc không lời thì Miu không biết hát theo. Ví dụ bị chê: "Five Little Monkeys" bản chỉ có giai điệu. Nhạc nền thì không cần lời.
+- Điều này thay cho ghi chú cũ "không cần lồng tiếng": ý người dùng là không muốn giọng **đọc** đè lên nhạc, chứ vẫn cần giọng **hát**.
+
+**Đã làm theo (2026-12-09)**
+- Bước hát phát video bản hát chính thức (nhúng YouTube, kênh Super Simple Songs / Noodle & Pals): Walking Walking `P-uznC3AmaE`, Five Little Monkeys `ZhODBFQ2-bQ`, Head Shoulders Knees And Toes (Noodle & Pals) `RuqvGiZi0qg`, If You're Happy `l4WNrvVjiTw`. Ba bài sau do agent chọn, người dùng chưa duyệt.
+- "Walking Walking" là bước cuối của Move ★★.
+- Freeze dance (Move ★★★) cũng dùng video có lời (người dùng đồng ý đổi, 2026-12-09): phát "Walking Walking", app tự tạm dừng video ở lúc bất ngờ để bé đứng im, rồi phát tiếp. Bài do agent chọn vì là bài Miu thích; đổi bài bằng hằng `SUNG` trong `src/activities/FreezeDance.tsx`.
+- Gỡ `match` khỏi mọi cấp. Numbers ★, Animals ★ và ★★, Review ★ thay bằng bắn bóng bay; bóng bay giờ chở được cả hình con vật, động tác, bộ phận cơ thể.
+
+**Hệ quả khi thiết kế**
+- Ưu tiên các trò kiểu nghe rồi chạm chọn nhanh, có hiệu ứng vui (bóng bay, ô số). Khi cần thêm một bước ôn, chọn `balloonPop` hoặc `find`, không chọn `match`.
+- Không đưa `match` vào cấp mới; gỡ dần khỏi các cấp đã có.
+- Mọi bước hát phải phát được bản có lời.
+
+## Quan sát được (từ ảnh chụp người dùng gửi, không phải lời người dùng)
+
+- App được mở trên **iPhone, màn hình dọc**, trong trình duyệt nhúng của Messenger, tại địa chỉ người dùng tự triển khai `miuenglish.vercel.app`. Vì vậy bố cục điện thoại dọc là bố cục chính cần chăm, không phải tablet.
+- Trên màn hình đó, vùng chơi nằm giữa và còn nhiều khoảng trống phía trên và dưới.
+
+## Yêu cầu đã nói trước đó
+
+| Ngày | Yêu cầu | Đã làm thế nào |
+|---|---|---|
+| 2026-12-09 | Bài hát phải là bài thật, đúng giai điệu, chữ chạy đúng nhịp (sau đó nói rõ thêm: phải có lời hát, xem trên). | Bài hát là dữ liệu nốt nhạc trong `src/content/songs.ts`, app tự chơi và tô chữ theo đồng hồ âm thanh. |
+| 2026-12-09 | Không bắt bé học tuần tự từng bước; muốn cho bé hát luôn thì bấm vào bước đó trên header. | Thanh bước trên header bấm được, vào thẳng bước bất kỳ. |
+
+Các luật chung của dự án (nhân vật tự vẽ có khớp, không emoji, giọng đọc thu sẵn…) nằm trong [../AGENTS.md](../AGENTS.md).
+
+## Chưa biết, cần hỏi người dùng
+
+- Miu mấy tuổi, đã biết đọc chữ chưa.
+- Có người lớn ngồi cùng khi Miu học không.
+- Miu thích gì (con vật, nhân vật, màu, bài hát) và sợ hay không thích gì.
+- Miu đã biết những từ tiếng Anh nào; chủ đề nào nên làm trước.
+- Mỗi lần học nên dài bao lâu.
+- Bạn nhỏ đồng hành trong app nên là bạn gái hay bạn trai, có nên đặt tên là Miu không.
+
+## Riêng tư
+
+Tên và thông tin của Miu chỉ nằm trong tài liệu nội bộ này. Không đưa vào bản publish, câu thoại, hay yêu cầu gửi tới dịch vụ bên ngoài, trừ khi người dùng bảo làm vậy.

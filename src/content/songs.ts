@@ -17,6 +17,9 @@ export type SongLine = {
 }
 export type Song = {
   id: string; title: string; vi: string; bpm: number; lines: SongLine[]; cast?: 'monkeys'
+  /** YouTube id of the real, sung version (official Super Simple Songs upload). Played when the device is online,
+      because Miu needs to hear the words to sing along; the built-in tune is only the offline fallback. */
+  video?: string
   /** beats per chord */
   bar: number
   /** every line starts this many beats before its first bar line ("If you're | happy…") */
@@ -25,7 +28,7 @@ export type Song = {
   swing?: number
 }
 
-const B3 = 59, C4 = 60, D4 = 62, E4 = 64, F4 = 65, G4 = 67, A4 = 69, B4 = 71, C5 = 72, D5 = 74, E5 = 76, F5 = 77
+const G3 = 55, B3 = 59, C4 = 60, D4 = 62, E4 = 64, F4 = 65, G4 = 67, A4 = 69, B4 = 71, C5 = 72, D5 = 74, E5 = 76, F5 = 77
 const q = (...m: number[]): [number | null, number][] => m.map((x) => [x, 0.5])
 const two = (a: string) => [{ beat: 6, action: a }, { beat: 7, action: a }]
 const HAPPY = ['If', "you're", 'hap-py', 'and', 'you', 'know', 'it,']
@@ -65,11 +68,20 @@ const skip: SongLine[] = [
   { words: LOU, chords: ['C', 'C'], notes: [[E4, 2], [C4, 2], [E4, 1], [E4, 0.5], [E4, 0.5], [G4, 2]] },
   { words: ['Skip', 'to', 'my', 'Lou,', 'my', 'dar-ling.'], chords: ['G', 'C'], notes: [[D4, 1], [E4, 0.5], [F4, 0.5], [E4, 1], [D4, 1], [C4, 2], [C4, 2]] },
 ]
+/* "Walking, Walking", to the tune of Frère Jacques: Miu's favourite */
+const twice = <T,>(x: T[]) => [...x, ...x]
+const walking: SongLine[] = [
+  { words: ['Walk-ing,', 'walk-ing,', 'walk-ing,', 'walk-ing,'], during: 'walk', chords: ['C', 'C'], notes: twice(qn(C4, D4, E4, C4)) },
+  { words: ['hop,', 'hop,', 'hop,', 'hop,', 'hop,', 'hop,'], during: 'hop', chords: ['C', 'C'], notes: twice<[number | null, number]>([[E4, 1], [F4, 1], [G4, 2]]) },
+  { words: ['run-ning,', 'run-ning,', 'run-ning,', 'run-ning,', 'run-ning,', 'run-ning,'], during: 'run', chords: ['C', 'C'], notes: twice([...q(G4, A4, G4, F4), ...qn(E4, C4)]) },
+  { words: ['now', 'we', 'stop,', 'now', 'we', 'stop.'], during: 'freeze', chords: ['G', 'C'], notes: twice<[number | null, number]>([[C4, 1], [G3, 1], [C4, 2]]) },
+]
 export const SONGS: Record<string, Song> = {
-  monkeys: { id: 'monkeys', title: 'Five Little Monkeys', vi: 'Năm chú khỉ con', bpm: 120, bar: 2, cast: 'monkeys', lines: [5, 4, 3, 2, 1].flatMap(monkeys) },
-  hskt: { id: 'hskt', title: 'Head, Shoulders, Knees and Toes', vi: 'Đầu, vai, gối, chân', bpm: 116, bar: 4, lines: [...hskt, ...hskt] },
+  walking: { id: 'walking', title: 'Walking, Walking', vi: 'Đi bộ, đi bộ', bpm: 126, bar: 4, video: 'P-uznC3AmaE', lines: [...walking, ...walking] },
+  monkeys: { id: 'monkeys', title: 'Five Little Monkeys', vi: 'Năm chú khỉ con', bpm: 120, bar: 2, cast: 'monkeys', video: 'ZhODBFQ2-bQ', lines: [5, 4, 3, 2, 1].flatMap(monkeys) },
+  hskt: { id: 'hskt', title: 'Head, Shoulders, Knees and Toes', vi: 'Đầu, vai, gối, chân', bpm: 116, bar: 4, video: 'RuqvGiZi0qg', lines: [...hskt, ...hskt] },
   happy: {
-    id: 'happy', title: "If You're Happy and You Know It", vi: 'Nếu bạn vui', bpm: 100, bar: 4, pickup: 1, swing: 0.6,
+    id: 'happy', title: "If You're Happy and You Know It", vi: 'Nếu bạn vui', bpm: 100, bar: 4, pickup: 1, swing: 0.6, video: 'l4WNrvVjiTw',
     lines: [...verse(['clap', 'your', 'hands!'], 'clap'), ...verse(['stomp', 'your', 'feet!'], 'stomp'), ...verse(['nod', 'your', 'head!'], 'nod')],
   },
   skip: { id: 'skip', title: 'Skip to My Lou', vi: 'Nhảy chân sáo', bpm: 138, bar: 4, lines: skip },

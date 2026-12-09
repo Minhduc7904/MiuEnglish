@@ -2,9 +2,10 @@
 // Starts at the title screen, opens the island and the level, plays every step (with one deliberate
 // mistake where a game allows it) and prints what was saved. Needs the dev server (data-correct marks).
 import { chromium } from 'playwright-core'
-import { readdirSync } from 'node:fs'
+import { mkdirSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-const [url, levelId = 'move-1', outDir = '.', saved] = process.argv.slice(2)
+const [url, levelId = 'move-1', outDir = '.shots', saved] = process.argv.slice(2)
+mkdirSync(outDir, { recursive: true }) // screenshots go to a git-ignored folder, not the project root
 const island = levelId.replace(/-\d$/, '')
 const base = join(process.env.LOCALAPPDATA, 'ms-playwright')
 const dir = readdirSync(base).filter((d) => d.startsWith('chromium-')).sort().pop()
@@ -93,6 +94,7 @@ const play = {
     }
   },
   async freezeDance() {
+    if (await has('.song-video')) { await click('.move-ctl .btn'); return } // the sung video cannot be played by a robot: skip
     await click('.move-ctl .btn')
     for (let r = 0; r < 3; r++) {
       await page.waitForSelector('.snowflake', { timeout: 20000 }); await sleep(200)
@@ -152,6 +154,7 @@ const play = {
     await sleep(900); await shot('build-done')
   },
   async song() {
+    if (await has('.song-video')) { await shot('song-video'); await click('.move-ctl .btn-leaf'); return } // the sung video cannot be played by a robot
     await click('.move-ctl .btn'); await sleep(600); await shot('song')
     await page.waitForSelector('.move-ctl .btn-leaf', { timeout: 60000 }); await click('.move-ctl .btn-leaf')
   },
