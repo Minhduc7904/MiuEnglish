@@ -24,6 +24,10 @@ File này chỉ ghi những điều **người dùng đã nói**. Agent không t
 - Freeze dance (Move ★★★) cũng dùng video có lời (người dùng đồng ý đổi, 2026-12-09): phát "Walking Walking", app tự tạm dừng video ở lúc bất ngờ để bé đứng im, rồi phát tiếp. Bài do agent chọn vì là bài Miu thích; đổi bài bằng hằng `SUNG` trong `src/activities/FreezeDance.tsx`.
 - Gỡ `match` khỏi mọi cấp. Numbers ★, Animals ★ và ★★, Review ★ thay bằng bắn bóng bay; bóng bay giờ chở được cả hình con vật, động tác, bộ phận cơ thể.
 
+**Chỉ lấy tiếng, hình là hoạt hình của app (người dùng yêu cầu, 2026-12-09)**
+- Không hiện video YouTube. Khung phát được nhúng ẩn để lấy tiếng hát; trên màn hình là bạn nhỏ nhảy / đàn khỉ nhảy trên giường của app.
+- Áp dụng cho cả bước hát lẫn Freeze dance.
+
 **Hệ quả khi thiết kế**
 - Ưu tiên các trò kiểu nghe rồi chạm chọn nhanh, có hiệu ứng vui (bóng bay, ô số). Khi cần thêm một bước ôn, chọn `balloonPop` hoặc `find`, không chọn `match`.
 - Không đưa `match` vào cấp mới; gỡ dần khỏi các cấp đã có.

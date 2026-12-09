@@ -29,3 +29,12 @@ export function YouTube({ id, title, onState, ref }: { id: string; title: string
       src={`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`} />
   )
 }
+
+/* The sung song as sound only: the player sits invisible over the stage while the app's own animation shows.
+   A phone only lets a video start from a touch that lands on the player itself, so while `armed` the invisible
+   player catches the tap on the big "sing" button drawn underneath it; once it plays it steps out of the way.
+   It is three times the card and centred, so the tap always lands on the middle of the player (play), never on
+   the links along its edges. */
+export function SongSound({ armed, ...p }: { armed: boolean } & Parameters<typeof YouTube>[0]) {
+  return <div className={`song-sound ${armed ? 'armed' : ''}`}><YouTube {...p} /></div>
+}

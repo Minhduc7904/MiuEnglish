@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useKid } from '../components/Art'
 import { Btn, Coach, Icon } from '../components/ui'
-import { YouTube, type YouTubeHandle } from '../components/YouTube'
+import { SongSound, type YouTubeHandle } from '../components/YouTube'
 import { play, sfx, stop, vi } from '../lib/audio'
 import { SONGS, layout } from '../content/songs'
 import { type SongRun, music, startSong } from '../lib/music'
@@ -15,7 +15,7 @@ const TUNE_MAP = layout(TUNE)
 const ROUNDS = 3
 const FREEZE_MS = 4500
 /* With a connection the dance music is a real sung song (Miu sings along only when she hears the words): the video
-   plays, and the game pauses it at a surprise moment. Offline it falls back to the built-in tune below. */
+   sounds (kept out of sight under the app's own dancing friend), and the game pauses it at a surprise moment. Offline it falls back to the built-in tune below. */
 const SUNG = SONGS.walking
 const fast = () => import.meta.env.DEV && location.hash.includes('fast')
 export function FreezeDance(p: StepProps) {
@@ -23,9 +23,11 @@ export function FreezeDance(p: StepProps) {
   return video ? <VideoFreeze {...p} /> : <TuneFreeze {...p} />
 }
 function VideoFreeze({ onDone }: StepProps) {
+  const kid = useKid()
+  const moves = useRef(shuffle(['dance', 'wiggle', 'jump', 'march', 'hop'])).current
   const yt = useRef<YouTubeHandle>(null)
   const [r, setR] = useState(0)
-  // wait: the video is not playing yet (the child taps it) · dance · freeze · ok / late
+  // wait: the song is not playing yet (the child taps Go) · dance · freeze · ok / late
   const [phase, setPhase] = useState<'wait' | 'dance' | 'freeze' | 'ok' | 'late'>('wait')
   const ph = useRef(phase)
   ph.current = phase
@@ -42,7 +44,7 @@ function VideoFreeze({ onDone }: StepProps) {
         timer.current = window.setTimeout(() => setPhase('late'), FREEZE_MS)
       }, 6000 + Math.random() * 4000)
     }
-    if (st === 2 && ph.current === 'dance') { clearTimeout(timer.current); setPhase('wait') } // paused by hand
+    if (st === 2 && ph.current === 'dance') { clearTimeout(timer.current); setPhase('wait') } // stopped by the system
   }
   const froze = () => {
     if (phase !== 'freeze') return
@@ -51,16 +53,20 @@ function VideoFreeze({ onDone }: StepProps) {
   }
   const next = () => {
     if (r + 1 >= ROUNDS) { onDone(); return }
-    stop(); setR(r + 1); setPhase('wait'); yt.current?.play()
+    stop(); setR(r + 1); setPhase('wait'); yt.current?.play() // if the phone refuses, the Go button is there to tap
   }
   const frozen = phase === 'freeze' || phase === 'ok' || phase === 'late'
   return (
     <>
       <div className="move">
-        <div className={`scene-card wide song-video ${frozen ? 'frozen' : ''}`}>
-          <YouTube ref={yt} id={SUNG.video!} title={SUNG.title} onState={onState} />
-          {frozen && <div className="ice-cover" />}
-          {frozen && <div className="prompt on-stage ice"><span className="say"><Icon name="snow" size={28} /></span><span>Freeze!</span></div>}
+        <div className={`scene-card wide sung ${frozen ? 'frozen' : ''}`}>
+          <Stage animal={kid} scene="playground" action={phase === 'dance' ? moves[r] : frozen ? 'freeze' : 'idle'} actionKey={r} k={1.3} className="stage" label="Freeze dance" />
+          <div className={`prompt on-stage ${frozen ? 'ice' : ''}`}>
+            <span className="say"><Icon name={frozen ? 'snow' : 'note'} size={28} /></span>
+            <span>{frozen ? 'Freeze!' : phase === 'dance' ? <>Dance! <small className="tune">{SUNG.title}</small></> : 'Freeze dance'}</span>
+          </div>
+          {phase === 'wait' && <div className="tap-cta" aria-hidden><Btn size="lg" icon="play" pulse tabIndex={-1}>Go!</Btn></div>}
+          <SongSound ref={yt} armed={phase === 'wait'} id={SUNG.video!} title="Bật nhạc để nhảy" onState={onState} />
           <div className="move-ctl two">
             {phase === 'freeze' && (
               <button type="button" className="snowflake" onClick={froze} aria-label="Bé đã đứng im">
@@ -69,14 +75,14 @@ function VideoFreeze({ onDone }: StepProps) {
               </button>
             )}
             {(phase === 'ok' || phase === 'late') && <Btn tone="leaf" size="lg" icon={r + 1 < ROUNDS ? 'note' : 'check'} pulse onClick={next}>{r + 1 < ROUNDS ? 'Nhảy tiếp!' : 'Xong rồi!'}</Btn>}
-            {!frozen && <Btn tone="paper" icon="right" onClick={onDone}>Bỏ qua</Btn>}
+            {phase === 'wait' && <Btn tone="paper" icon="right" onClick={onDone}>Bỏ qua</Btn>}
           </div>
           <RoundDots n={ROUNDS} at={r} won={phase === 'ok' || phase === 'late'} onStage />
         </div>
       </div>
       <Coach mood={phase === 'ok' ? 'cheer' : 'idle'}>
-        {phase === 'wait' ? <>Bấm vào video để bật nhạc rồi <E>nhảy</E> nào! Nhạc dừng thì <E>đứng im như tượng</E> nhé.</>
-          : phase === 'dance' ? <><E>Dance!</E> Vừa hát vừa nhảy cùng các bạn nào!</>
+        {phase === 'wait' ? <>Bấm <E>Go!</E> để bật nhạc rồi <E>nhảy</E> nào! Nhạc dừng thì <E>đứng im như tượng</E> nhé.</>
+          : phase === 'dance' ? <><E>Dance!</E> Vừa hát vừa nhảy cùng bạn nào!</>
             : phase === 'freeze' ? <><E>Freeze!</E> Đứng im, rồi chạm vào bông tuyết!</>
               : phase === 'ok' ? <>Bé đứng im giỏi quá! <E>Great job!</E></>
                 : <>Lần sau nhạc dừng, bé nhớ đứng im thật nhanh nhé!</>}

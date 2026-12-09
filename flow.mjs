@@ -94,7 +94,7 @@ const play = {
     }
   },
   async freezeDance() {
-    if (await has('.song-video')) { await click('.move-ctl .btn'); return } // the sung video cannot be played by a robot: skip
+    if (await has('.song-sound')) { await click('.move-ctl .btn'); return } // the sung song (YouTube sound) is not played by the robot: skip
     await click('.move-ctl .btn')
     for (let r = 0; r < 3; r++) {
       await page.waitForSelector('.snowflake', { timeout: 20000 }); await sleep(200)
@@ -154,8 +154,8 @@ const play = {
     await sleep(900); await shot('build-done')
   },
   async song() {
-    if (await has('.song-video')) { await shot('song-video'); await click('.move-ctl .btn-leaf'); return } // the sung video cannot be played by a robot
-    await click('.move-ctl .btn'); await sleep(600); await shot('song')
+    if (await has('.song-sound')) { await shot('song-sung'); await page.locator('.move-ctl .btn').last().click({ force: true }); return } // the sung song (YouTube sound) is not played by the robot: skip
+    await click('.move-ctl .btn-sun'); await sleep(600); await shot('song')
     await page.waitForSelector('.move-ctl .btn-leaf', { timeout: 60000 }); await click('.move-ctl .btn-leaf')
   },
 }

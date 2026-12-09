@@ -3,7 +3,7 @@ import { CHARS } from '../characters'
 import { NumberTile } from '../characters/props'
 import { Rig } from '../rig/Rig'
 import { useKid } from '../components/Art'
-import { YouTube } from '../components/YouTube'
+import { SongSound } from '../components/YouTube'
 import { Btn, Coach, Icon } from '../components/ui'
 import { SONGS, layout } from '../content/songs'
 import { play, sfx, stop, vi } from '../lib/audio'
@@ -42,8 +42,9 @@ function MonkeyBed({ n, action, fallen }: { n: number; action: string; fallen: b
     </>
   )
 }
-/* Miu sings along only when she can hear the words, so a song with a real sung version plays that (the official
-   video, embedded from YouTube). The built-in karaoke is the fallback: offline, or when the video cannot load. */
+/* Miu sings along only when she can hear the words, so a song with a real sung version plays its sound (the official
+   upload, embedded from YouTube and kept out of sight) under the app's own animation. The built-in karaoke is the
+   fallback: offline, or when the embed cannot load. */
 const fastDev = () => import.meta.env.DEV && location.hash.includes('fast')
 export function Song(p: StepProps) {
   const song = SONGS[p.act.song ?? 'happy']
@@ -51,25 +52,37 @@ export function Song(p: StepProps) {
   return karaoke ? <Karaoke {...p} onVideo={song.video && navigator.onLine ? () => setKaraoke(false) : undefined} /> : <VideoSong song={song} onDone={p.onDone} onKaraoke={() => setKaraoke(true)} />
 }
 function VideoSong({ song, onDone, onKaraoke }: { song: (typeof SONGS)[string]; onDone: () => void; onKaraoke: () => void }) {
+  const kid = useKid()
+  const [playing, setPlaying] = useState(false)
   const [ended, setEnded] = useState(false)
   useEffect(() => { music.hold(true); play('e_sing', vi('song')); return () => music.hold(false) }, [])
   const onState = (st: number) => {
-    if (st === 1) stop()
-    if (st === 0) { setEnded(true); sfx.win(); actions.addStars(3) }
+    if (st === 1) { stop(); setPlaying(true); setEnded(false) }
+    if (st === 2) setPlaying(false)
+    if (st === 0) { setPlaying(false); setEnded(true); sfx.win(); actions.addStars(3) }
   }
+  const action = ended ? 'cheer' : playing ? 'dance' : 'idle'
   return (
     <>
       <div className="move">
-        <div className="scene-card wide song-video">
-          <YouTube id={song.video!} title={song.title} onState={onState} />
-          <div className="move-ctl two">
-            <Btn tone="paper" icon="note" onClick={onKaraoke}>Karaoke</Btn>
-            <Btn tone="leaf" size="lg" icon="check" pulse={ended} onClick={onDone}>Xong rồi!</Btn>
+        <div className="scene-card wide sung">
+          {song.cast === 'monkeys'
+            ? <Stage animal="monkey" scene="playground" k={1.2} className="stage" label={song.title} custom={<MonkeyBed n={5} action={playing ? 'jump' : 'idle'} fallen={false} />} />
+            : <Stage animal={kid} scene="playground" action={action} k={1.25} className="stage" label={song.title} />}
+          <div className="lyrics" aria-live="off">
+            <small><Icon name="note" size={18} /> {song.title}</small>
+            <p className={playing ? 'sung' : ''}>{ended ? 'Hooray!' : playing ? 'Sing along!' : 'Ready to sing?'}</p>
+          </div>
+          {!playing && !ended && <div className="tap-cta" aria-hidden><Btn size="lg" icon="note" pulse tabIndex={-1}>Hát nào!</Btn></div>}
+          <SongSound armed={!playing && !ended} id={song.video!} title={`Hát bài ${song.title}`} onState={onState} />
+          <div className={`move-ctl ${playing ? 'side' : 'two'}`}>
+            {!playing && <Btn tone="paper" icon="note" onClick={onKaraoke}>Karaoke</Btn>}
+            <Btn tone={ended ? 'leaf' : 'paper'} size={ended ? 'lg' : undefined} icon={ended ? 'check' : 'right'} pulse={ended} onClick={onDone}>{ended ? 'Xong rồi!' : 'Bỏ qua'}</Btn>
           </div>
         </div>
       </div>
       <Coach mood={ended ? 'cheer' : 'idle'}>
-        {ended ? <>Bé hát hay quá! <E>Hooray!</E></> : <>Bấm vào video để hát bài <E>{song.title}</E> nhé. Hát xong thì bấm <E>Xong rồi!</E></>}
+        {ended ? <>Bé hát hay quá! <E>Hooray!</E></> : playing ? <>Hát theo và <E>nhảy</E> cùng bạn nào!</> : <>Mình cùng hát bài <E>{song.title}</E> nhé. Bấm <E>Hát nào!</E></>}
       </Coach>
     </>
   )
