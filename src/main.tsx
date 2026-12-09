@@ -16,8 +16,10 @@ import '@fontsource/nunito/vietnamese-800.css'
 import './styles/app.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { warmAudio } from './lib/audio'
 import App from './App'
 
+warmAudio()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

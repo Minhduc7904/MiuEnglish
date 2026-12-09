@@ -9,6 +9,14 @@ import { Rhythm } from '../activities/Rhythm'
 import { SimonSays } from '../activities/SimonSays'
 import { Song } from '../activities/Song'
 import { WhatDoing } from '../activities/WhatDoing'
+import { BalloonPop } from '../activities/BalloonPop'
+import { Build } from '../activities/Build'
+import { ConnectDots } from '../activities/ConnectDots'
+import { Follow } from '../activities/Follow'
+import { HowMany } from '../activities/HowMany'
+import { HowFeel, HowOld } from '../activities/Quiz'
+import { WhereIs } from '../activities/WhereIs'
+import { WhichMore } from '../activities/WhichMore'
 import { type StepProps, shuffle } from '../activities/shared'
 import { TopBar } from '../components/ui'
 import { ITEMS, earlier, islandOf, item, level } from '../content/islands'
@@ -19,6 +27,7 @@ import { actions, dueWords, getState } from '../lib/store'
 
 const GAMES: Record<ActivityType, (p: StepProps) => React.ReactNode> = {
   learn: Learn, find: Find, copyMe: CopyMe, match: Match, simonSays: SimonSays, rhythm: Rhythm, whatDoing: WhatDoing, freezeDance: FreezeDance, song: Song,
+  howMany: HowMany, balloonPop: BalloonPop, connectDots: ConnectDots, follow: Follow, whichMore: WhichMore, howOld: HowOld, whereIs: WhereIs, howFeel: HowFeel, build: Build,
 }
 
 /** One level = one short lesson: its steps come from the content data, then the star. */

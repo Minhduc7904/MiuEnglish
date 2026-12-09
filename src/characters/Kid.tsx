@@ -10,12 +10,16 @@ const S = '#ffd3ad', SL = '#c17a4a', HAIR = '#3d2b27', HL = '#231815', LIP = '#b
 const Face = () => (
   <>
     <Shine cx={-17} cy={-8} rx={9} ry={4} />
-    <path d="M-22 -8 q7 -5 13 -1 M22 -8 q-7 -5 -13 -1" fill="none" {...stroke(HL, 2.8)} />
+    <B id="flush"><ellipse cy={5} rx={31} ry={23} fill="#ff4a3a" opacity={0.32} /></B>
+    <B id="browL" x={-15.5} y={-9}><path d="M-6.5 1 q7 -5 13 -1" fill="none" {...stroke(HL, 2.8)} /></B>
+    <B id="browR" x={15.5} y={-9}><path d="M6.5 1 q-7 -5 -13 -1" fill="none" {...stroke(HL, 2.8)} /></B>
     <Eyes dx={15} y={4} r={7.5} />
     <Blush dx={26} y={15} rx={6.5} />
     <path d="M-2.5 11 q2.5 2.5 5 0" fill="none" {...stroke(SL, 2.2)} />
-    <path d="M-8 18 q8 7 16 0" fill="none" {...stroke(LIP, 2.6)} />
-    <Mouth y={19} w={7} h={6} line={LIP} />
+    <B id="smile"><path d="M-8 18 q8 7 16 0" fill="none" {...stroke(LIP, 2.6)} /></B>
+    <B id="frown"><path d="M-7 23 q7 -7 14 0" fill="none" {...stroke(LIP, 2.6)} /></B>
+    <Mouth y={19} w={7} h={6} line={LIP} teeth />
+    <B id="tear" x={-16} y={13}><path d="M0 -6 q6 8 0 10 q-6 -2 0 -10z" fill="#7fd0ff" stroke="#2f8fd8" strokeWidth={1.6} /></B>
   </>
 )
 const Skull = () => (
@@ -43,9 +47,10 @@ export const boy: BSpec = {
   body: { w: 50, h: 54, fill: BS.f, line: BS.l },
   arm: { len: 40, w: 13, fill: BS.f, hand: S, low: S, upLine: BS.l },
   leg: { len: 30, w: 15, fill: BS.p, foot: '#ff5d5d', low: S, footLine: '#b93030', upLine: BS.pl },
-  headUp: 30,
+  headUp: 42,
   BodyDeco: () => (
     <>
+      <rect x={-7} y={-39} width={14} height={15} rx={5} fill={S} {...stroke(SL)} />
       <path d="M-24.1 7 A25 27 0 0 0 24.1 7 Q0 13 -24.1 7Z" fill={BS.p} {...stroke(BS.pl)} />
       <Shine cx={-9} cy={-15} rx={8} ry={3.5} />
       <B id="front" y={-5}><path d={star} fill="#ffd34d" {...stroke('#d99a00', 2)} /></B>
@@ -67,15 +72,15 @@ export const boy: BSpec = {
 const GS = { f: '#ff7fb0', l: '#d14d85', p: '#8a6cff', pl: '#5a40c8' }
 const pigtail = (
   <>
-    <path d="M-2 -2 q-20 -8 -24 8 q-2 16 12 18 q14 0 14 -14z" fill={HAIR} {...stroke(HL)} />
-    <path d="M2 -6 l-10 -7 v14z M2 -6 l10 -7 v14z" fill="#ffd34d" {...stroke('#d99a00', 2.2)} />
-    <circle cx={2} cy={-6} r={3.4} fill="#ffd34d" {...stroke('#d99a00', 2.2)} />
+    <path d="M2 4 q-22 6 -24 -10 q0 -16 14 -17 q14 1 13 15z" fill={HAIR} {...stroke(HL)} />
+    <path d="M2 4 l-10 -6 v13z M2 4 l10 -6 v13z" fill="#ffd34d" {...stroke('#d99a00', 2.2)} />
+    <circle cx={2} cy={4} r={3.4} fill="#ffd34d" {...stroke('#d99a00', 2.2)} />
   </>
 )
 const Pigtails = () => (
   <>
-    <B id="earL" x={-36} y={-20}>{pigtail}</B>
-    <B id="earR" x={36} y={-20}><g transform="scale(-1 1)">{pigtail}</g></B>
+    <B id="earL" x={-31} y={-31}>{pigtail}</B>
+    <B id="earR" x={31} y={-31}><g transform="scale(-1 1)">{pigtail}</g></B>
   </>
 )
 export const girl: BSpec = {
@@ -83,9 +88,10 @@ export const girl: BSpec = {
   body: { w: 50, h: 54, fill: GS.f, line: GS.l },
   arm: { len: 40, w: 13, fill: GS.f, hand: S, low: S, upLine: GS.l },
   leg: { len: 30, w: 15, fill: S, foot: '#ffc83a', low: '#fff', footLine: '#d18a00' },
-  headUp: 30,
+  headUp: 42,
   BodyDeco: () => (
     <>
+      <rect x={-7} y={-39} width={14} height={15} rx={5} fill={S} {...stroke(SL)} />
       <path d="M-23 5 Q0 10 23 5 L31 28 Q0 38 -31 28Z" fill={GS.p} {...stroke(GS.pl)} />
       <Shine cx={-9} cy={-15} rx={8} ry={3.5} />
       <B id="front" y={-8}><path d={heart} fill="#fff" {...stroke(GS.l, 2)} /></B>

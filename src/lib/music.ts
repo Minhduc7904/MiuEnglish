@@ -1,3 +1,4 @@
+import { type Song, layout } from '../content/songs'
 import type { ThemeId } from '../content/types'
 import { audioCtx } from './ac'
 import { getState, subscribeStore } from './store'
@@ -6,7 +7,7 @@ import { getState, subscribeStore } from './store'
    Each island has its own instrument, key and tempo. The tune is a slow pentatonic melody
    over I–vi–IV–V with soft bass; it ducks under every voice clip. */
 
-type Voice = 'marimba' | 'xylo' | 'pluck' | 'celesta' | 'steel' | 'box' | 'bell' | 'pad' | 'soft'
+type Voice = 'marimba' | 'xylo' | 'pluck' | 'celesta' | 'steel' | 'box' | 'bell' | 'pad' | 'soft' | 'lead'
 type VoiceDef = { type: OscillatorType; parts: [mult: number, gain: number, decay: number][]; decay: number; attack?: number; sustain?: boolean }
 const VOICES: Record<Voice, VoiceDef> = {
   marimba: { type: 'sine', parts: [[1, 1, 1], [4, 0.22, 0.12], [9.2, 0.05, 0.05]], decay: 0.75 },
@@ -18,6 +19,7 @@ const VOICES: Record<Voice, VoiceDef> = {
   bell: { type: 'sine', parts: [[1, 1, 1], [2.76, 0.3, 0.5], [5.4, 0.12, 0.25]], decay: 2.3 },
   pad: { type: 'sine', parts: [[1, 0.8, 1], [1.006, 0.6, 1], [2, 0.12, 1]], decay: 1.4, attack: 0.5, sustain: true },
   soft: { type: 'sine', parts: [[1, 1, 1], [2, 0.12, 0.5]], decay: 1.2, attack: 0.02 },
+  lead: { type: 'triangle', parts: [[1, 1, 1], [2, 0.22, 1], [3, 0.07, 1]], decay: 0.16, attack: 0.02, sustain: true }, // a whistle that holds each note for its full length
 }
 type Theme = { bpm: number; root: number; voice: Voice; seed: number; oct?: number; waves?: boolean; pad?: boolean }
 const THEMES: Record<ThemeId, Theme> = {
@@ -199,18 +201,83 @@ export const music = {
 }
 if (import.meta.env.DEV) (window as unknown as { __music: unknown }).__music = music
 
-/** Plays a melody line (karaoke). notes: [midi or null for a rest, beats]. Returns its length in seconds. */
-export function tune(notes: [number | null, number][], bpm: number, voice: Voice = 'box', vel = 0.26) {
-  const ac = audioCtx(), b = getBus()
-  const beat = 60 / bpm
-  const total = notes.reduce((s, n) => s + n[1], 0) * beat
-  if (!ac || !b || ac.state !== 'running') return total
-  let t = ac.currentTime + 0.05
-  for (const [m, beats] of notes) {
-    if (m !== null) strike(voice, m, t, vel, b.lead, beats * beat, b.echo)
-    t += beats * beat
+/* ── songs: the real tune with a little band, every note placed on the audio clock ── */
+const PC: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }
+const chordOf = (name: string) => { const r = PC[name[0]]; return [r, r + (name.includes('m') ? 3 : 4), r + 7] }
+let hiss: AudioBuffer | null = null
+function shake(t: number, vol: number, out: AudioNode) {
+  const ac = audioCtx()
+  if (!ac) return
+  if (!hiss) { hiss = ac.createBuffer(1, Math.ceil(ac.sampleRate * 0.06), ac.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2 }
+  const src = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain()
+  src.buffer = hiss; hp.type = 'highpass'; hp.frequency.value = 5200; g.gain.value = vol
+  src.connect(hp).connect(g).connect(out)
+  src.start(t)
+}
+type Ev = { t: number; play: (t: number, out: AudioNode) => void }
+function arrange(song: Song) {
+  const map = layout(song), ev: Ev[] = []
+  const at = (beat: number, play: Ev['play']) => ev.push({ t: map.sec(beat), play })
+  song.lines.forEach((line, li) => {
+    let b = map.lines[li].beat0
+    for (const [m, len] of line.notes) {
+      if (m !== null) {
+        const hold = (map.sec(b + len) - map.sec(b)) * 0.9
+        at(b, (t, out) => { strike('lead', m, t, 0.2, out, hold); strike('box', m + 12, t, 0.06, out) })
+      }
+      b += len
+    }
+    line.chords.forEach((name, ci) => {
+      const c = chordOf(name), s = map.lines[li].beat0 + (song.pickup ?? 0) + ci * song.bar
+      for (let k = 0; k < song.bar; k++) {
+        if (k % 2 === 0) at(s + k, (t, out) => strike('soft', 48 + ((k % 4 === 0 ? c[0] : c[2]) % 12), t, 0.2, out))
+        else at(s + k, (t, out) => c.forEach((n, i) => strike('pluck', 60 + (n % 12), t + i * 0.014, 0.05, out)))
+        at(s + k, (t, out) => shake(t, 0.03, out))
+        at(s + k + 0.5, (t, out) => shake(t, 0.055, out))
+      }
+    })
+  })
+  ev.sort((x, y) => x.t - y.t)
+  return { ev, map }
+}
+export type SongRun = { /** seconds since the song started (keeps counting through the loops) */ pos: () => number; stop: () => void; total: number }
+/** Starts a song. Everything that follows it (words, actions) reads `pos()`, which is the audio clock itself.
+    `speed` > 1 runs a silent, sped-up clock for the automated play-through. */
+export function startSong(song: Song, o: { loop?: boolean; fromLine?: number; speed?: number } = {}): SongRun {
+  const { ev, map } = arrange(song)
+  const skip = map.lines[o.fromLine ?? 0]?.start ?? 0
+  const ac = audioCtx()
+  if (!ac || ac.state !== 'running' || (o.speed ?? 1) !== 1) {
+    const p0 = performance.now()
+    return { pos: () => skip + ((performance.now() - p0) / 1000) * (o.speed ?? 1), stop: () => {}, total: map.total }
   }
-  return total
+  const s = getState()
+  const out = ac.createGain()
+  out.gain.value = s.musicOn ? Math.max(0.45, s.musicVol) : 0.6 // the song is the lesson: it plays even when the background music is off
+  out.connect(ac.destination)
+  const t0 = ac.currentTime + 0.12 - skip
+  let i = ev.findIndex((e) => e.t >= skip - 1e-6), lap = 0
+  if (i < 0) i = ev.length
+  const pump = () => {
+    for (;;) {
+      if (i >= ev.length) { if (!o.loop) return; i = 0; lap++ }
+      const t = t0 + lap * map.total + ev[i].t
+      if (t > ac.currentTime + 0.3) return
+      ev[i].play(Math.max(t, ac.currentTime), out)
+      i++
+    }
+  }
+  pump()
+  const timer = window.setInterval(pump, 60)
+  return {
+    pos: () => ac.currentTime - t0,
+    stop: () => {
+      clearInterval(timer)
+      out.gain.setTargetAtTime(0, ac.currentTime, 0.03)
+      setTimeout(() => out.disconnect(), 400)
+    },
+    total: map.total,
+  }
 }
 
 /* ── soft sound effects, in tune with the music ── */

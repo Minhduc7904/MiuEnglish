@@ -14,11 +14,13 @@ type Props = {
   className?: string
   onTap?: () => void
   label?: string
+  /** drawn in place of the animal (props, several characters…), in the same ground-centred space */
+  custom?: React.ReactNode
 }
 
 /** A habitat with a rigged animal. When the animal walks/flies/swims, the world scrolls
  *  at exactly the speed its feet (or fins) push it, so nothing slides. */
-export function Stage({ animal, action = 'idle', actionKey = 0, scene, k = 1.5, className, onTap, label }: Props) {
+export function Stage({ animal, action = 'idle', actionKey = 0, scene, k = 1.5, className, onTap, label, custom }: Props) {
   const d = CHARS[animal]
   const sc = SCENES[scene ?? d.scene]
   const uid = useId().replace(/:/g, '')
@@ -77,9 +79,11 @@ export function Stage({ animal, action = 'idle', actionKey = 0, scene, k = 1.5, 
       {tile(3, <sc.Near />)}
       <g transform={`translate(400 ${sc.groundY}) scale(${k})`} onClick={onTap} style={onTap ? { cursor: 'pointer' } : undefined}>
         <rect x={-110} y={-190} width={220} height={200} fill="transparent" />
-        <Rig animator={d.animate} action={action} actionKey={actionKey}>
-          <d.Art />
-        </Rig>
+        {custom ?? (
+          <Rig animator={d.animate} action={action} actionKey={actionKey}>
+            <d.Art />
+          </Rig>
+        )}
       </g>
     </svg>
   )

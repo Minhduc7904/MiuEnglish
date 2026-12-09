@@ -53,3 +53,5 @@ export const BEATS: Beat[] = [
   beat('jump', 'jump', 'Jump', 2), beat('jump', 'jump', 'Jump', 3),
   beat('nod', 'nod', 'Nod', 2), beat('nod', 'nod', 'Nod', 3),
 ]
+/** bigger counts for the Numbers island */
+export const BEATS_BIG: Beat[] = [beat('clap', 'clap', 'Clap', 6), beat('clap', 'clap', 'Clap', 8), beat('clap', 'clap', 'Clap', 10), beat('stomp', 'stomp', 'Stomp', 6), beat('stomp', 'stomp', 'Stomp', 7), beat('jump', 'jump', 'Jump', 6), beat('nod', 'nod', 'Nod', 9)]

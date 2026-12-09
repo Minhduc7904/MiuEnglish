@@ -47,7 +47,7 @@ export function SimonSays({ items, onDone, miss }: StepProps) {
     <>
       <div className="move">
         <div className="scene-card wide">
-          <Stage animal={kid} scene="playground" action={state === 'do' ? it.move.action : state === 'still' ? 'freeze' : state === 'oops' ? 'oops' : 'idle'} actionKey={r} k={1.3} className="stage" label={it.en} />
+          <Stage animal={kid} scene="playground" action={state === 'do' ? it.move!.action : state === 'still' ? 'freeze' : state === 'oops' ? 'oops' : 'idle'} actionKey={r} k={1.3} className="stage" label={it.en} />
           <button type="button" className="prompt on-stage" onClick={() => play(cue)}>
             <span className="say"><Icon name="speaker" size={28} /></span>
             <span>{shown ? <>{simon && <b>Simon says: </b>}{it.en}</> : 'Nghe kỹ nhé!'}</span>

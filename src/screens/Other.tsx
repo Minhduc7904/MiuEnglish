@@ -49,7 +49,7 @@ export function Album({ onHome }: { onHome: () => void }) {
           {words.map((w) => {
             const has = stickers.includes(w.id)
             const on = sel?.id === w.id
-            const body = w.topic === 'actions'
+            const body = w.topic !== 'animals'
             return (
               <li key={w.id}>
                 <button type="button" className={`sticker ${has ? '' : 'missing'} ${on ? 'sel' : ''}`} disabled={!has} onClick={() => { setSel(w); play(w.clip.n, w.clip.w, w.clip.s) }} aria-label={has ? w.en : 'Chưa mở'}>

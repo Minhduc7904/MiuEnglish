@@ -1,10 +1,12 @@
 import { Animal, CHARS, type AnimalId } from '../characters'
+import { TOUCH } from '../characters/kidParts'
 import { ACTIONS } from '../content/topics/actions'
 
 const cell = { background: '#fff', borderRadius: 10, font: '11px sans-serif', textAlign: 'center' as const }
 /** Dev contact sheet (#gallery): every animal frozen at several moments of its movement. */
 export function Gallery() {
   if (location.hash === '#gallery-kid') return <KidGallery />
+  if (location.hash === '#gallery-body') return <BodyGallery />
   const ids = (Object.keys(CHARS) as AnimalId[]).filter((i) => i !== 'boy' && i !== 'girl')
   return (
     <div style={{ background: '#dff3ff', padding: 12, display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 6 }}>
@@ -24,7 +26,7 @@ export function Gallery() {
 
 /** Dev contact sheet (#gallery-kid): each body action of the companion at 5 moments. */
 function KidGallery() {
-  const acts = ['idle', ...new Set(ACTIONS.map((a) => a.move.action))]
+  const acts = ['idle', ...new Set(ACTIONS.map((a) => a.move!.action))]
   const span: Record<string, number> = { sit: 3.4, stand: 3.4, handsUp: 3, handsDown: 3, turn: 2.8, toes: 3.2, stretch: 4.2, wake: 4.2, sleep: 3, jump: 1.25, stomp: 1.5 }
   return (
     <div style={{ background: '#dff3ff', padding: 8, display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: 4, height: '100vh', overflow: 'auto' }}>
@@ -37,6 +39,25 @@ function KidGallery() {
           </div>
         )
       }))}
+    </div>
+  )
+}
+
+/** Dev contact sheet (#gallery-body): "touch your …" and feelings. */
+function BodyGallery() {
+  const frames: [string, number][] = [
+    ...Object.keys(TOUCH).map((p): [string, number] => [`touch:${p}`, 1]),
+    ...['happy', 'sad', 'angry', 'scared', 'tired', 'hungry', 'surprised'].flatMap((m): [string, number][] => [[`feel:${m}`, 0.5], [`feel:${m}`, 1.2]]),
+    ['idle', 0.5], ['show:teeth', 0.5],
+  ]
+  return (
+    <div style={{ background: '#dff3ff', padding: 8, display: 'grid', gridTemplateColumns: 'repeat(9, 1fr)', gap: 4, height: '100vh', overflow: 'auto' }}>
+      {frames.map(([a, t], i) => (
+        <div key={i} style={cell}>
+          <Animal id={i % 2 ? 'boy' : 'girl'} action={a} still={t} />
+          {a} {t}
+        </div>
+      ))}
     </div>
   )
 }

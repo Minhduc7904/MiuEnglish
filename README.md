@@ -11,14 +11,14 @@ npm run preview  # xem bản dist/
 
 ## Cấu trúc
 
-- `src/content/` – **nội dung, tách khỏi giao diện**: `types.ts` (Item, Activity, Level, Island), `topics/*.ts` (từ vựng từng chủ đề), `islands.ts` (9 đảo × 3 cấp sao), `songs.ts` (bài hát karaoke). Thêm chủ đề mới ở đây.
+- `src/content/` – **nội dung, tách khỏi giao diện**: `types.ts` (Item, Activity, Level, Island), `topics/*.ts` (từ vựng từng chủ đề), `islands.ts` (9 đảo × 3 cấp sao), `songs.ts` (bài hát: nốt nhạc, hợp âm, lời tách âm tiết; app tự chơi nhạc bằng WebAudio và tô chữ theo đồng hồ âm thanh, không lồng tiếng). Thêm chủ đề mới ở đây.
 - `src/activities/` – mỗi trò chơi một file: Learn, Find, CopyMe, Match, SimonSays, Rhythm, WhatDoing, FreezeDance, Song, Reward.
 - `src/rig/` – bộ khung xương: `Rig.tsx` (bone `<B>`), `core.ts` (toán chuyển động), `ik.ts` (với tay 2 khớp), `animators.ts` (đi, chạy, nhảy, bay, bơi… và 22 động tác cơ thể).
 - `src/characters/` – nhân vật SVG có khớp: 11 con vật, Foxy, bạn trai và bạn gái đồng hành (`Kid.tsx`).
 - `src/scenes/` – cảnh nền cuộn nhiều lớp và `Stage.tsx`.
 - `src/screens/` – tiêu đề, bản đồ quần đảo, màn đảo 3 chặng, bài học, album, góc ba mẹ.
 - `src/lib/` – `store.ts` (tiến độ, mở khóa 3 sao, ôn tập giãn cách), `audio.ts` (giọng đọc), `music.ts` (nhạc nền tự soạn bằng WebAudio + hiệu ứng).
-- `public/audio/` – giọng đọc thu sẵn (`w_` từ, `s_` câu, `n_` tiếng kêu, `f_` tìm, `y_` khen, `m_` vận động, `act_` lệnh, `ss_` Simon says, `x_` đếm nhịp, `ing_` đang làm gì, `num_` số, `song_` lời hát, `e_`/`q_` Foxy tiếng Anh, `vi_` Foxy tiếng Việt).
+- `audio-src/` – giọng đọc thu sẵn, mỗi clip một mp3; `tools/pack_audio.mjs` (tự chạy khi `npm run dev` / `build`) gộp thành 5 gói `public/audio/*.mp3` + `src/lib/audioIndex.json` để app chỉ phải tải vài file (`w_` từ, `s_` câu, `n_` tiếng kêu, `f_` tìm, `y_` khen, `m_` vận động, `act_` lệnh, `ss_` Simon says, `x_` đếm nhịp, `ing_` đang làm gì, `num_` số, `e_`/`q_` Foxy tiếng Anh, `vi_` Foxy tiếng Việt).
 
 ## Ba sao = ba độ khó
 

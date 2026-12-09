@@ -183,6 +183,8 @@ export type BOpt = {
   hx: number; hipY: number; headY: number
   /** how far the arms swing up (deg): less for characters with a big head */
   up: number
+  /** hand targets for "touch:<part>" */
+  parts?: Record<string, number[]>
 }
 const ARM0 = 18 // arms hang 18° out from the body
 /** how long one repetition lasts, for one-shot actions written as "clap!" */
@@ -204,19 +206,25 @@ export const bipedAnim = (o: BOpt): Animator => (t, at, action) => {
     legL: {}, legR: {}, legL_low: {}, legR_low: {},
     backHead: { o: 0 }, front: { o: 1 }, spark: { o: 0 }, dustL: { o: 0 }, dustR: { o: 0 },
     z1: { o: 0 }, z2: { o: 0 }, z3: { o: 0 },
+    browL: {}, browR: {}, smile: { o: 1 }, frown: { o: 0 }, tear: { o: 0 }, flush: { o: 0 }, bubble: { o: 0 },
   }
   const L = o.u + o.l2
   const rad = (ARM0 * Math.PI) / 180
   const restL: P2 = [-o.sx - L * Math.sin(rad), o.sy + L * Math.cos(rad)]
   const restR: P2 = [-restL[0], restL[1]]
   /** put a hand at (x, y); dy lowers the shoulder with the torso */
-  const armTo = (side: -1 | 1, [x, y]: P2, dy = 0) => {
-    const k = reach(side * o.sx, o.sy + dy, o.u, o.l2, x, y, side < 0 ? 1 : -1)
+  const armTo = (side: -1 | 1, [x, y]: P2, dy = 0, stretch = 1) => {
+    const ax = side * o.sx, ay = o.sy + dy
+    // a big cartoon head is further away than a short arm is long: the arm may stretch a little
+    const far = Math.hypot(x - ax, y - ay) / ((o.u + o.l2) * 0.97)
+    const s = Math.min(stretch, Math.max(1, far))
+    const k = reach(ax, ay, o.u, o.l2, ax + (x - ax) / s, ay + (y - ay) / s, side < 0 ? 1 : -1)
     const id = side < 0 ? 'armL' : 'armR'
-    p[id] = { r: k.up + side * ARM0, y: dy }
+    p[id] = { r: k.up + side * ARM0, y: dy, sy: s }
     p[`${id}_low`] = { r: k.low }
+    p[`${id}_end`] = { sy: 1 / s }
   }
-  const hands = (l: P2, r: P2, s = 1, dy = 0) => { armTo(-1, mix2(restL, l, s), dy); armTo(1, mix2(restR, r, s), dy) }
+  const hands = (l: P2, r: P2, s = 1, dy = 0, stretch = 1) => { armTo(-1, mix2(restL, l, s), dy, stretch); armTo(1, mix2(restR, r, s), dy, stretch) }
   const armsUp = (k: number, lo = 0) => {
     p.armL = { r: o.up * k }; p.armR = { r: -o.up * k }
     p.armL_low = { r: lo }; p.armR_low = { r: -lo }
@@ -271,6 +279,96 @@ export const bipedAnim = (o: BOpt): Animator => (t, at, action) => {
       const s = (at / 2.4 + i / 3) % 1
       p[`z${i + 1}`] = { x: 34 + s * 30 + wave(at + i, 0.4) * 4, y: -24 - s * 46, sx: 0.5 + s * 0.8, sy: 0.5 + s * 0.8, o: Math.sin(Math.PI * s) }
     }
+  }
+
+  /** fold the torso forward (front view: it shortens and the head comes down); returns the shoulder drop */
+  const bend = (k: number, amt = 0.82) => {
+    const d = (o.hipY - o.sy) * amt * k
+    p.body = { y: d * 0.5, sy: 1 - 0.41 * amt * k, sx: 1 + 0.05 * k }
+    p.head = { y: d + 3 * k, r: wave(at, 0.9) * 2 * k }
+    return d
+  }
+  if (action === 'show:teeth') { p.mouth = { sx: 1.3, sy: 1.2 }; p.smile = { o: 0 }; return p }
+  if (action.startsWith('touch:')) {
+    const part = action.slice(6), tg = o.parts?.[part]
+    if (tg) {
+      const [x, y, mode, bd = 0] = tg
+      const k = ease.out(seg(at, 0, 0.35))
+      const top = part === 'head' || part === 'hair'
+      const d = bd ? bend(k, bd) : top ? -4 * k : 0
+      if (top) p.head = { y: 5 * k, r: 0 }
+      const ty = y + Math.sin(at * 8) * 1.3 * k
+      if (part === 'fingers') { armsUp(0.62 * k, wave(at, 3) * 16 * k) } else if (mode === 1) {
+        armTo(1, mix2(restR, [x, ty], k), d, 2); p.armL = { r: p.armL.r, y: d }
+      } else hands(mode === 3 ? [x, ty] : [-x, ty], mode === 3 ? [-x, ty] : [x, ty], k, d, 2)
+      p.mouth = part === 'teeth' ? { sx: 1.25, sy: 1.15 * k } : { sx: 1, sy: 0.45 * k }
+      if (part === 'eyes') p.eyes = { sy: 1 }
+    }
+    return p
+  }
+  if (action.startsWith('feel:')) {
+    const k = ease.out(seg(at, 0, 0.3)), bl = p.eyes.sy ?? 1
+    switch (action.slice(5)) {
+      case 'happy':
+        jump((at % 0.9) / 0.9, o.H * 0.22, o.up * 0.8)
+        p.eyes = { sy: 0.6 }; p.browL = { y: -2 }; p.browR = { y: -2 }
+        break
+      case 'sad': {
+        const s = (at / 1.7) % 1
+        p.head = { r: 5 * k, y: 5 * k }; p.body = { sy: 1 - 0.03 * k, y: 1 }
+        p.browL = { r: -22 * k, y: 1 }; p.browR = { r: 22 * k, y: 1 }
+        p.smile = { o: 0 }; p.frown = { o: 1 }; p.eyes = { sy: 0.72 * bl }
+        p.armL = { r: -11 * k }; p.armR = { r: 11 * k }
+        p.tear = { y: s * 24, o: 1 - s * s }
+        break
+      }
+      case 'angry': {
+        const st = bell(at % 0.8, 0.5, 0.75)
+        hands([-o.hx - 13, o.hipY - 12], [o.hx + 13, o.hipY - 12], k)
+        p.browL = { r: 24 * k, y: 3 * k }; p.browR = { r: -24 * k, y: 3 * k }
+        p.smile = { o: 0 }; p.frown = { o: 1 }; p.eyes = { sy: 0.72 }
+        p.flush = { o: 0.75 + 0.25 * wave(at, 1.2) }
+        p.root = { y: st * 2 }; p.body = { sx: 1.04, sy: 1 - st * 0.04 }; p.head = { x: wave(at, 7) * 0.8, y: 2 }
+        break
+      }
+      case 'scared':
+        squat(3)
+        hands([-27, o.headY + 16], [27, o.headY + 16], k)
+        p.root = { ...p.root, x: wave(at, 11) * 1.4 }
+        p.browL = { r: -12, y: -4 * k }; p.browR = { r: 12, y: -4 * k }
+        p.smile = { o: 0 }; p.eyes = { sy: 1.22 }; p.mouth = { sx: 0.6, sy: 0.9 }
+        break
+      case 'tired': {
+        const y = bell((at % 3.4) / 3.4, 0.25, 0.75)
+        p.head = { r: -8 * k, y: 4 * k }; p.body = { sy: 1 - 0.03 * k, y: 1 }
+        p.browL = { r: -9 }; p.browR = { r: 9 }
+        p.eyes = { sy: y > 0.3 ? 0.12 : 0.34 }
+        p.smile = { o: y > 0.08 ? 0 : 1 }; p.mouth = { sx: 0.95, sy: y * 1.3 }
+        armTo(1, mix2(restR, [7, o.headY + 24], ease.inOut(y)))
+        p.armL = { r: -8 * k }
+        break
+      }
+      case 'hungry': {
+        const a = at * 4.2, ty = (o.hipY + o.sy) / 2 + 4
+        hands([-5 + Math.cos(a) * 5, ty + Math.sin(a) * 4], [7 + Math.cos(a + 1) * 5, ty + 5 + Math.sin(a + 1) * 4], k)
+        p.bubble = { o: k, y: wave(at, 0.5) * 2.5, sx: 0.9 + 0.1 * k, sy: 0.9 + 0.1 * k }
+        p.browL = { r: -10 }; p.browR = { r: 10 }
+        p.mouth = { sx: 0.8, sy: 0.35 + 0.25 * Math.abs(wave(at, 1)) }
+        break
+      }
+      case 'surprised': {
+        const c = (at % 2.6) / 2.6
+        const pop = Math.min(ease.outBack(seg(c, 0, 0.12)), 1 - seg(c, 0.82, 1))
+        p.browL = { y: -6 * pop }; p.browR = { y: -6 * pop }
+        p.eyes = { sy: bl * (1 + 0.26 * pop) }
+        p.smile = { o: pop > 0.3 ? 0 : 1 }; p.mouth = { sx: 0.62, sy: 1.15 * pop }
+        p.armL = { r: 72 * pop }; p.armR = { r: -72 * pop }; p.armL_low = { r: -30 * pop }; p.armR_low = { r: 30 * pop }
+        p.root = { y: -9 * arc(c, 0, 0.24) }
+        p.earL = { r: -14 * pop }; p.earR = { r: 14 * pop }
+        break
+      }
+    }
+    return p
   }
 
   const once = action.endsWith('!')
@@ -356,9 +454,7 @@ export const bipedAnim = (o: BOpt): Animator => (t, at, action) => {
     case 'toes': {
       const c = (at % 3.2) / 3.2
       const k = c < 0.12 ? 0 : c < 0.36 ? ease.inOut(seg(c, 0.12, 0.36)) : c < 0.72 ? 1 : 1 - ease.inOut(seg(c, 0.72, 0.92))
-      const d = (o.hipY - o.sy) * 0.82 * k // how far the shoulders come down
-      p.body = { y: d * 0.5, sy: 1 - 0.34 * k, sx: 1 + 0.05 * k }
-      p.head = { y: d + 3 * k, r: wave(at, 0.9) * 2 * k }
+      const d = bend(k)
       hands([-o.hx - 2, -7], [o.hx + 2, -7], k, d)
       p.eyes = { sy: (p.eyes.sy ?? 1) * (1 - 0.3 * k) }
       p.tail = { r: -16 * k }

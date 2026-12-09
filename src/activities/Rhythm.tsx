@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useKid } from '../components/Art'
 import { Btn, Coach, Icon, type Mood } from '../components/ui'
-import { BEATS, NUM } from '../content/topics/actions'
+import { BEATS, BEATS_BIG, NUM } from '../content/topics/actions'
 import { play, sfx, vi } from '../lib/audio'
 import { actions } from '../lib/store'
 import { Stage } from '../scenes/Stage'
@@ -9,19 +9,21 @@ import { E, RoundDots, type StepProps, shuffle, useAlive, wait } from './shared'
 
 /* "Clap three times!": every tap on the drum makes the companion do the action once and counts aloud. */
 const HIT: Record<string, () => void> = { clap: sfx.clap, stomp: sfx.stomp, jump: sfx.drum, nod: () => sfx.tick(3) }
-export function Rhythm({ onDone, miss }: StepProps) {
+export function Rhythm({ level, onDone, miss }: StepProps) {
+  const big = level.id.startsWith('numbers')
   const kid = useKid()
   const rounds = useMemo(() => {
+    if (big) return shuffle(BEATS_BIG).slice(0, 3).sort((a, b) => a.n - b.n)
     const easy = shuffle(BEATS.filter((b) => b.n <= 3)).slice(0, 2)
     const hard = shuffle(BEATS.filter((b) => b.n >= 3 && !easy.includes(b))).slice(0, 2)
     return [...easy, ...hard]
-  }, [])
+  }, [big])
   const [r, setR] = useState(0)
   const [count, setCount] = useState(0)
   const [state, setState] = useState<'play' | 'won' | 'oops'>('play')
   const alive = useAlive()
   const b = rounds[r]
-  const guided = r < 2 // the first rounds show how many taps are left
+  const guided = r < (big ? 1 : 2) // the first rounds show how many taps are left
 
   useEffect(() => {
     setCount(0); setState('play')
@@ -37,7 +39,7 @@ export function Rhythm({ onDone, miss }: StepProps) {
     else onDone()
   }
   const tap = () => {
-    if (state === 'won' || count >= 10) return
+    if (state === 'won' || count >= 12) return
     const n = count + 1
     setCount(n); setState('play')
     HIT[b.action]()

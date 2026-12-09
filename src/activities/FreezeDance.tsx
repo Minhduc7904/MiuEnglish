@@ -2,12 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { useKid } from '../components/Art'
 import { Btn, Coach, Icon } from '../components/ui'
 import { play, sfx, vi } from '../lib/audio'
-import { music } from '../lib/music'
+import { SONGS, layout } from '../content/songs'
+import { type SongRun, music, startSong } from '../lib/music'
 import { actions } from '../lib/store'
 import { Stage } from '../scenes/Stage'
 import { E, RoundDots, type StepProps, shuffle } from './shared'
 
-/* Freeze dance: dance while the music plays; when it stops, freeze like a statue and tap the snowflake. */
+/* Freeze dance: dance while the song plays; when it stops, freeze like a statue and tap the snowflake. */
+const TUNE = SONGS.skip
+const TUNE_MAP = layout(TUNE)
 const ROUNDS = 3
 const FREEZE_MS = 4500
 export function FreezeDance({ onDone }: StepProps) {
@@ -16,14 +19,24 @@ export function FreezeDance({ onDone }: StepProps) {
   const [r, setR] = useState(0)
   const [phase, setPhase] = useState<'ready' | 'dance' | 'freeze' | 'ok' | 'late'>('ready')
   const timer = useRef(0)
-  useEffect(() => { play(vi('freeze')); return () => { clearTimeout(timer.current); music.hold(false) } }, [])
+  const run = useRef<SongRun | null>(null)
+  const from = useRef(0) // the song picks up at the line after the one it was cut off in
+  const cut = () => {
+    const r = run.current
+    if (!r) return
+    const p = r.pos() % TUNE_MAP.total
+    from.current = (TUNE_MAP.lines.findIndex((l) => p < l.end) + 1) % TUNE_MAP.lines.length
+    r.stop(); run.current = null
+  }
+  useEffect(() => { play(vi('freeze')); return () => { clearTimeout(timer.current); cut(); music.hold(false) } }, [])
 
   const dance = () => {
-    music.hold(false)
+    music.hold(true); cut()
+    run.current = startSong(TUNE, { loop: true, fromLine: from.current })
     setPhase('dance')
     play('e_dance')
     timer.current = window.setTimeout(() => {
-      music.hold(true); sfx.freeze()
+      cut(); sfx.freeze()
       setPhase('freeze')
       play('act_freeze')
       timer.current = window.setTimeout(() => setPhase('late'), FREEZE_MS)
@@ -48,7 +61,7 @@ export function FreezeDance({ onDone }: StepProps) {
           <Stage animal={kid} scene="playground" action={phase === 'dance' ? moves[r] : frozen ? 'freeze' : 'idle'} actionKey={r} k={1.3} className="stage" label="Freeze dance" />
           <div className={`prompt on-stage ${frozen ? 'ice' : ''}`}>
             <span className="say"><Icon name={frozen ? 'snow' : 'note'} size={28} /></span>
-            <span>{frozen ? 'Freeze!' : phase === 'dance' ? 'Dance!' : 'Freeze dance'}</span>
+            <span>{frozen ? 'Freeze!' : phase === 'dance' ? <>Dance! <small className="tune">{TUNE.title}</small></> : 'Freeze dance'}</span>
           </div>
           <div className="move-ctl two">
             {phase === 'ready' && <Btn size="lg" icon="play" pulse onClick={dance}>Go!</Btn>}

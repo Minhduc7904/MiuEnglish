@@ -18,7 +18,7 @@ const click = (sel) => page.locator(sel).first().click({ force: true, timeout: 2
 const shot = (n) => page.screenshot({ path: join(outDir, `flow-${levelId}-${n}.png`) })
 const sleep = (ms) => page.waitForTimeout(ms)
 const has = async (sel) => (await page.locator(sel).count()) > 0
-const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5 }
+const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 }
 
 await page.goto(url.replace(/#.*$/, '') + '#fast')
 await click('.title-card .btn'); await sleep(700)
@@ -100,6 +100,56 @@ const play = {
       await click('.snowflake'); await sleep(300)
       await click('.move-ctl .btn-leaf'); await sleep(200)
     }
+  },
+  // generic "pick the marked answer" rounds, with one deliberate mistake
+  async pickRounds(sel, wrongSel, hit = click) {
+    const rounds = await page.locator('.round-dots i').count()
+    for (let r = 0; r < rounds; r++) {
+      await page.waitForFunction((k) => document.querySelectorAll('.round-dots .ok').length === k && !document.querySelector('.right, .popped, .part-tag.ok'), r, { timeout: 40000 }).catch(async (e) => {
+        console.log(`  stuck in round ${r}:`, await page.evaluate(() => [document.querySelector('.round-dots')?.outerHTML, [...document.querySelectorAll('.right, .popped, .part-tag.ok')].map((x) => x.className).join('|'), document.querySelector('.coach')?.textContent].join(' ## ')))
+        await shot('stuck'); throw e
+      })
+      await sleep(450)
+      if (r === 0 && wrongSel && await has(wrongSel)) { await hit(wrongSel); await sleep(600) }
+      await hit(sel)
+    }
+    await page.waitForFunction((k) => document.querySelectorAll('.round-dots .ok').length === k || !document.querySelector('.round-dots'), rounds, { timeout: 40000 }).catch(() => {})
+  },
+  async howMany() {
+    await sleep(400)
+    if (await has('.thing')) { await click('.thing'); await sleep(300) }
+    await shot('howmany')
+    await play.pickRounds('.num-opt[data-correct]', '.num-opt:not([data-correct])')
+  },
+  balloonPop: () => play.pickRounds('.balloon[data-correct]', '.balloon:not([data-correct])', (sel) => page.locator(sel).first().dispatchEvent('click')), // balloons drift in and out of view
+  whichMore: () => play.pickRounds('.group[data-correct]', '.group:not([data-correct])'),
+  howOld: () => play.pickRounds('.answer[data-correct]', '.answer:not([data-correct])'),
+  howFeel: () => play.pickRounds('.answer[data-correct]', '.answer:not([data-correct])'),
+  whereIs: () => play.pickRounds('.kid-big [data-correct]', '.kid-big [data-wrong]'),
+  async connectDots() {
+    for (let k = 0; k < 2; k++) {
+      await page.waitForSelector('.dot[data-correct]', { timeout: 30000 }); await sleep(300)
+      if (k === 0) { await click('.dot[data-wrong]'); await sleep(400) }
+      for (let i = 0; i < 10; i++) { await click('.dot[data-correct]'); await sleep(260) }
+      await sleep(600); await shot(`dots${k}`)
+      if (k === 0) await page.waitForFunction(() => document.querySelectorAll('.dot.ok').length === 0 && document.querySelector('.dot'), null, { timeout: 30000 })
+    }
+    await sleep(1500); await shot('dots-alive')
+  },
+  async follow() {
+    await sleep(500)
+    await click('.pad[data-wrong]'); await sleep(500)
+    for (let i = 0; i < 10; i++) {
+      await page.waitForSelector('.pad[data-correct]', { timeout: 20000 })
+      await click('.pad[data-correct]'); await sleep(i === 4 ? 700 : 1500)
+      if (i === 4) { await shot('follow-mid'); await sleep(800) }
+    }
+  },
+  async build() {
+    await sleep(500)
+    await click('.piece:not([data-correct])'); await sleep(500)
+    for (let i = 0; i < 7; i++) { await page.waitForSelector('.piece[data-correct]', { timeout: 20000 }); await click('.piece[data-correct]'); await sleep(450); if (i === 3) await shot('build-mid') }
+    await sleep(900); await shot('build-done')
   },
   async song() {
     await click('.move-ctl .btn'); await sleep(600); await shot('song')

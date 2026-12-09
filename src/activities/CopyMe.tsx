@@ -13,12 +13,12 @@ export function CopyMe({ items, act, onDone }: StepProps) {
   const [phase, setPhase] = useState<'ready' | 'go' | 'done'>('ready')
   const [left, setLeft] = useState(SECS)
   const it = list[k]
-  const mv = it.move
-  const body = it.topic === 'actions'
+  const mv = it.move!
+  const body = it.topic !== 'animals'
 
   useEffect(() => {
     setPhase('ready'); setLeft(SECS)
-    play(k === 0 && vi(body ? 'copy' : 'go'), mv.clip)
+    play(k === 0 && vi(it.topic === 'body' ? 'touch' : body ? 'copy' : 'go'), mv.clip)
   }, [k]) // eslint-disable-line
 
   useEffect(() => {

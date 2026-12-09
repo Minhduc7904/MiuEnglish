@@ -1,61 +1,113 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { CHARS } from '../characters'
+import { NumberTile } from '../characters/props'
+import { Rig } from '../rig/Rig'
 import { useKid } from '../components/Art'
 import { Btn, Coach, Icon } from '../components/ui'
-import { SONGS } from '../content/songs'
+import { SONGS, layout } from '../content/songs'
 import { play, sfx, stop, vi } from '../lib/audio'
-import { music, tune } from '../lib/music'
+import { type SongRun, music, startSong } from '../lib/music'
 import { actions } from '../lib/store'
 import { Stage } from '../scenes/Stage'
 import { E, type StepProps } from './shared'
 
-/* Karaoke: the melody plays, the words light up, the companion does the actions on the beat. */
+/* Karaoke: the song plays, each syllable lights up on its own note, the companion does the actions on the beat. */
 const HIT: Record<string, () => void> = { clap: sfx.clap, stomp: sfx.stomp, nod: () => sfx.tick(4) }
+const oneShot = (a: string) => (a.includes(':') ? a : `${a}!`) // "touch:nose" is held until the next beat
+/** n monkeys jumping on a bed (each one a little out of step), and the one who fell off */
+function MonkeyBed({ n, action, fallen }: { n: number; action: string; fallen: boolean }) {
+  const d = CHARS.monkey
+  const anims = useMemo(() => [0, 1, 2, 3, 4, 5].map((i) => (t: number, at: number, a: string) => d.animate(t + i * 1.7, at + i * 0.19, a)), [d])
+  return (
+    <>
+      <rect x={-196} y={-18} width={16} height={20} rx={4} fill="#7a4520" /><rect x={180} y={-18} width={16} height={20} rx={4} fill="#7a4520" />
+      <path d="M-204 -20 v-92 q0 -16 16 -16 h4 q16 0 16 16 v92z" fill="#b9743a" stroke="#7a4520" strokeWidth={4} />
+      <rect x={-200} y={-34} width={400} height={22} rx={8} fill="#b9743a" stroke="#7a4520" strokeWidth={4} />
+      <rect x={-176} y={-56} width={368} height={28} rx={13} fill="#fff" stroke="#c3d2e6" strokeWidth={4} />
+      <path d="M-40 -56 h232 v28 h-232z" fill="#8fc9ff" opacity={0.55} />
+      <rect x={-168} y={-72} width={66} height={24} rx={11} fill="#ffe9a8" stroke="#dba640" strokeWidth={3.5} />
+      {Array.from({ length: n }, (_, i) => (
+        <g key={i} transform={`translate(${(i - (n - 1) / 2) * 62 + 24} -54) scale(0.48)`}>
+          <Rig animator={anims[i]} action={action}><d.Art /></Rig>
+        </g>
+      ))}
+      {fallen && (
+        <g className="fallen" transform="translate(250 4) scale(0.48)">
+          <Rig animator={anims[5]} action="oops"><d.Art /></Rig>
+          <path className="bump" d="M0 -196 l3 6 6.500 1 -4.700 4.600 1.100 6.500 -5.900 -3.100 -5.900 3.100 1.100 -6.500 -4.700 -4.600 6.500 -1z" fill="#ffd34d" stroke="#d99a00" strokeWidth={2} transform="translate(-34 20) scale(1.6)" />
+        </g>
+      )}
+      {n > 0 && <g transform="translate(-232 -168) scale(0.62)"><NumberTile n={n} r={-6} /></g>}
+    </>
+  )
+}
 export function Song({ act, onDone }: StepProps) {
   const kid = useKid()
   const song = SONGS[act.song ?? 'happy']
+  const map = useMemo(() => layout(song), [song])
   const [li, setLi] = useState(-1) // -1 ready, lines.length finished
-  const [wi, setWi] = useState(0)
+  const [wi, setWi] = useState(0) // syllables of this line already sung
   const [hit, setHit] = useState<{ a: string; k: number } | null>(null)
-  const timers = useRef<number[]>([])
-  const clear = () => { timers.current.forEach(clearTimeout); timers.current = [] }
-  useEffect(() => { play('e_sing', vi('song')); return () => { clear(); music.hold(false) } }, [])
+  const run = useRef<SongRun | null>(null)
+  const end = () => { run.current?.stop(); run.current = null }
+  useEffect(() => { play('e_sing', vi('song')); return () => { end(); music.hold(false) } }, [])
 
-  useEffect(() => {
-    if (li < 0 || li >= song.lines.length) return
-    const line = song.lines[li]
-    const beat = 60 / song.bpm
-    const fast = import.meta.env.DEV && location.hash.includes('fast') ? 0.05 : 1
-    const len = fast === 1 ? tune(line.notes, song.bpm) : line.notes.reduce((a, n) => a + n[1], 0) * beat
-    if (fast === 1) play(line.clip)
-    setWi(0); setHit(null)
-    const at = (ms: number, f: () => void) => timers.current.push(window.setTimeout(f, ms * fast))
-    line.words.forEach((_, i) => at(((line.sing * beat * 1000) / line.words.length) * i, () => setWi(i + 1)))
-    line.hits?.forEach((h, i) => at(h.beat * beat * 1000, () => { setHit({ a: h.action, k: li * 10 + i }); HIT[h.action]?.() }))
-    at(len * 1000, () => {
-      if (li + 1 === song.lines.length) { sfx.win(); actions.addStars(3); music.hold(false); play('e_hooray') }
-      setLi(li + 1)
-    })
-    return clear
-  }, [li]) // eslint-disable-line
-
-  const start = () => { stop(); music.hold(true); setLi(0) }
-  const line = song.lines[Math.max(0, Math.min(li, song.lines.length - 1))]
   const singing = li >= 0 && li < song.lines.length
+  // one clock for everything: each frame asks the music where it is, and the words and actions follow
+  useEffect(() => {
+    if (!singing) return
+    let raf = 0
+    const seen = { li: -1, wi: -1, hit: -1 }
+    const frame = () => {
+      const r = run.current
+      if (!r) return
+      const p = r.pos() + 0.02
+      if (p >= map.total) {
+        end(); sfx.win(); actions.addStars(3); music.hold(false); play('e_hooray')
+        setLi(song.lines.length)
+        return
+      }
+      let l = 0
+      while (l + 1 < map.lines.length && map.lines[l + 1].start <= p) l++
+      const m = map.lines[l]
+      const w = m.syl.filter((t) => t <= p).length
+      const h = m.hits.filter((x) => x.t <= p).length - 1
+      if (l !== seen.li) { seen.li = l; seen.hit = -1; setLi(l); setHit(null) }
+      if (w !== seen.wi) { seen.wi = w; setWi(w) }
+      if (h !== seen.hit) {
+        seen.hit = h
+        if (h >= 0) { const a = m.hits[h].action; setHit({ a, k: l * 10 + h }); (HIT[a] ?? (() => {}))() }
+      }
+      raf = requestAnimationFrame(frame)
+    }
+    raf = requestAnimationFrame(frame)
+    return () => cancelAnimationFrame(raf)
+  }, [singing]) // eslint-disable-line
+
+  const start = () => {
+    stop(); end(); music.hold(true)
+    run.current = startSong(song, { speed: import.meta.env.DEV && location.hash.includes('fast') ? 20 : 1 })
+    setWi(0); setHit(null); setLi(0)
+  }
+  const line = song.lines[Math.max(0, Math.min(li, song.lines.length - 1))]
   const done = li >= song.lines.length
-  const action = done ? 'cheer' : !singing ? 'idle' : hit ? `${hit.a}!` : line.during ?? 'walk'
+  const words = useMemo(() => { let k = 0; return line.words.map((w) => w.split('-').map((text) => ({ text, k: k++ }))) }, [line])
+  const action = done ? 'cheer' : !singing ? 'idle' : hit ? oneShot(hit.a) : line.during ?? 'walk'
 
   return (
     <>
       <div className="move">
         <div className="scene-card wide">
-          <Stage animal={kid} scene="playground" action={action} actionKey={hit?.k ?? -li} k={1.25} className="stage" label={song.title} />
+          {song.cast === 'monkeys'
+            ? <Stage animal="monkey" scene="playground" k={1.2} className="stage" label={song.title} custom={<MonkeyBed n={singing ? line.count ?? 0 : done ? 0 : 5} action={done ? 'idle' : action} fallen={singing && !!line.fallen} />} />
+            : <Stage animal={kid} scene="playground" action={action} actionKey={hit?.k ?? -li} k={1.25} className="stage" label={song.title} />}
           <div className="lyrics" aria-live="off">
             <small><Icon name="note" size={18} /> {song.title}</small>
-            <p>{singing ? line.words.map((w, i) => <span key={i} className={i < wi ? 'sung' : ''}>{w} </span>) : done ? 'Hooray!' : 'Ready to sing?'}</p>
+            <p>{singing ? words.map((w, i) => <span key={i} className="word">{w.map((s) => <span key={s.k} className={s.k < wi - 1 ? 'sung' : s.k === wi - 1 ? 'sung now' : ''}>{s.text}</span>)} </span>) : done ? 'Hooray!' : 'Ready to sing?'}</p>
           </div>
           <div className={`move-ctl ${singing ? 'side' : 'two'}`}>
             {li < 0 && <Btn size="lg" icon="note" pulse onClick={start}>Hát nào!</Btn>}
-            {singing && <Btn tone="paper" icon="right" onClick={() => { clear(); stop(); music.hold(false); onDone() }}>Bỏ qua</Btn>}
+            {singing && <Btn tone="paper" icon="right" onClick={() => { end(); stop(); music.hold(false); onDone() }}>Bỏ qua</Btn>}
             {done && (
               <>
                 <Btn tone="paper" icon="replay" onClick={start}>Hát lại</Btn>
@@ -63,11 +115,11 @@ export function Song({ act, onDone }: StepProps) {
               </>
             )}
           </div>
-          {singing && <div className="round-dots on-stage low">{[0, 1, 2].map((v) => <i key={v} className={Math.floor(li / 4) > v ? 'ok' : Math.floor(li / 4) === v ? 'now' : ''} />)}</div>}
+          {singing && <div className="round-dots on-stage low">{Array.from({ length: Math.ceil(song.lines.length / 4) }, (_, v) => v).map((v) => <i key={v} className={Math.floor(li / 4) > v ? 'ok' : Math.floor(li / 4) === v ? 'now' : ''} />)}</div>}
         </div>
       </div>
       <Coach mood={done ? 'cheer' : 'idle'}>
-        {done ? <>Bé hát hay quá! <E>Hooray!</E></> : singing ? <>Hát theo và <E>làm động tác</E> cùng bạn nào!</> : <>Mình cùng hát bài <E>If You're Happy</E> nhé. Bấm <E>Hát nào!</E></>}
+        {done ? <>Bé hát hay quá! <E>Hooray!</E></> : singing ? <>Hát theo và <E>làm động tác</E> cùng bạn nào!</> : <>Mình cùng hát bài <E>{song.title}</E> nhé. Bấm <E>Hát nào!</E></>}
       </Coach>
     </>
   )

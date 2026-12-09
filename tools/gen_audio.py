@@ -1,4 +1,4 @@
-"""Generates the voice clips listed in tools/lines.json that are still missing in public/audio.
+"""Generates the voice clips listed in tools/lines.json that are still missing in audio-src/ (npm run build packs them into public/audio/*.mp3).
 Run from app/ with the global Python (edge-tts installed):   python tools/gen_audio.py
 English: Microsoft Edge neural voices (Ava teaches, Ana is Foxy). Vietnamese: VieNeu-TTS "Ngọc Huyền"
 through the vieneu-tts skill in its own virtualenv, then 48 kHz wav → 24 kHz mp3."""
@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "public" / "audio"
+OUT = ROOT / "audio-src"
 VOICE = {"teach": "en-US-AvaNeural", "foxy": "en-US-AnaNeural"}
 lines = json.loads((ROOT / "tools" / "lines.json").read_text(encoding="utf-8"))
 todo = [l for l in lines if not (OUT / f"{l['file']}.mp3").exists()]

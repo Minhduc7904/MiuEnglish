@@ -24,9 +24,9 @@ export function bipedGeo(s: BSpec) {
   const top = cy - s.body.h / 2
   return { hipY, cy, top, hx: s.body.w * 0.24, sx: s.body.w * 0.4, sy: top + 16, headY: top - s.headUp, u: s.arm.len / 2, l2: s.arm.len / 2 + s.arm.w * 0.1 }
 }
-export const bipedOpt = (s: BSpec, seed: number, H: number, up = 146) => {
+export const bipedOpt = (s: BSpec, seed: number, H: number, up = 146, parts?: Record<string, number[]>) => {
   const g = bipedGeo(s)
-  return { seed, H, len: s.leg.len, sx: g.sx, sy: g.sy, u: g.u, l2: g.l2, hx: g.hx, hipY: g.hipY, headY: g.headY, up }
+  return { seed, H, len: s.leg.len, sx: g.sx, sy: g.sy, u: g.u, l2: g.l2, hx: g.hx, hipY: g.hipY, headY: g.headY, up, parts }
 }
 
 function Limb({ id, x, y, r, len, w, fill, low, end, line, upLine, endLine, foot }: { id: string; x: number; y: number; r: number; len: number; w: number; fill: string; low?: string; end: string; line: string; upLine?: string; endLine?: string; foot?: boolean }) {
@@ -40,7 +40,7 @@ function Limb({ id, x, y, r, len, w, fill, low, end, line, upLine, endLine, foot
         {foot ? (
           <ellipse cy={u + w * 0.2} rx={w * 0.78} ry={w * 0.44} fill={end} {...stroke(endLine ?? line)} />
         ) : (
-          <circle cy={u + w * 0.1} r={w * 0.62} fill={end} {...stroke(line)} />
+          <B id={`${id}_end`} y={u + w * 0.1}><circle r={w * 0.62} fill={end} {...stroke(line)} /></B>
         )}
       </B>
       <CapF len={u} w={w} fill={fill} />
@@ -76,6 +76,14 @@ export function Biped({ s }: { s: BSpec }) {
         {/* clap spark, at the chest */}
         <B id="spark" y={sy + 17}>
           <path d="M0 -17 v-9 M12 -12 l7 -7 M-12 -12 l-7 -7 M17 0 h8 M-17 0 h-8" stroke="#ffc83a" strokeWidth={4.5} strokeLinecap="round" />
+        </B>
+        {/* "I'm hungry" thought bubble */}
+        <B id="bubble" x={50} y={headY - 40}>
+          <g fill="#fff" stroke="#c3d2e6" strokeWidth={2.5}>
+            <circle cx={-20} cy={26} r={3.5} /><circle cx={-13} cy={17} r={5.5} /><ellipse cx={6} cy={-4} rx={25} ry={20} />
+          </g>
+          <circle cx={6} cy={-2} r={10} fill="#ff6b5e" stroke="#c23b32" strokeWidth={2.5} />
+          <path d="M6 -12 q1 -6 6 -7" stroke="#7a4520" strokeWidth={2.5} fill="none" strokeLinecap="round" /><path d="M8 -15 q8 -4 10 2 q-7 3 -10 -2z" fill="#5fc86a" />
         </B>
         {/* sleepy Zs floating up from the head */}
         {[1, 2, 3].map((i) => (

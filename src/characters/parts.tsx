@@ -30,11 +30,12 @@ export function Blush({ dx, y, rx = 6, x = 0 }: { dx: number; y: number; rx?: nu
 }
 
 /** Open mouth that the animator scales with sy (0 = closed, 1 = wide). */
-export function Mouth({ x = 0, y, w, h, line, fangs = false }: { x?: number; y: number; w: number; h: number; line: string; fangs?: boolean }) {
+export function Mouth({ x = 0, y, w, h, line, fangs = false, teeth = false }: { x?: number; y: number; w: number; h: number; line: string; fangs?: boolean; teeth?: boolean }) {
   return (
     <B id="mouth" x={x} y={y}>
       <ellipse cx={0} cy={h * 0.5} rx={w} ry={h} fill="#7a2335" stroke={line} strokeWidth={2.4} />
       <ellipse cx={0} cy={h * 1.05} rx={w * 0.62} ry={h * 0.45} fill="#f2788d" />
+      {teeth && <rect x={-w * 0.72} y={-h * 0.34} width={w * 1.44} height={h * 0.56} rx={2} fill="#fff" />}
       {fangs && (
         <path d={`M${-w * 0.6} ${-h * 0.35} l${w * 0.22} ${h * 0.55} l${w * 0.22} ${-h * 0.55} M${w * 0.16} ${-h * 0.35} l${w * 0.22} ${h * 0.55} l${w * 0.22} ${-h * 0.55}`} fill="#fff" />
       )}

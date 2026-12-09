@@ -33,7 +33,7 @@ export function Reward({ island, level, items, fresh, perfect, onNext, onAlbum, 
         <div className={`sticker-row ${show.length > 6 ? 'many' : ''}`}>
           {show.map((it) => (
             <div key={it.id} className="sticker pop">
-              <Art art={it.art} action={it.topic === 'actions' ? undefined : 'cheer'} />
+              <Art art={it.art} action={it.topic === 'animals' ? 'cheer' : undefined} />
               <span className={it.en.length > 9 ? 'long' : ''}>{it.en}</span>
             </div>
           ))}

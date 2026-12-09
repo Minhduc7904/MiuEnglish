@@ -811,6 +811,1480 @@
   "rate": "-5%"
  },
  {
+  "file": "x_clap_6",
+  "text": "Clap six times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "x_clap_8",
+  "text": "Clap eight times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "x_clap_10",
+  "text": "Clap ten times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "x_stomp_6",
+  "text": "Stomp six times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "x_stomp_7",
+  "text": "Stomp seven times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "x_jump_6",
+  "text": "Jump six times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "x_nod_9",
+  "text": "Nod nine times!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "show_1",
+  "text": "Show me one!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "fingers_1",
+  "text": "Show me one finger!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "pop_1",
+  "text": "Pop number one!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_num_1",
+  "text": "Số một.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "show_2",
+  "text": "Show me two!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "fingers_2",
+  "text": "Show me two fingers!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "pop_2",
+  "text": "Pop number two!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_num_2",
+  "text": "Số hai.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "show_3",
+  "text": "Show me three!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "fingers_3",
+  "text": "Show me three fingers!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "pop_3",
+  "text": "Pop number three!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "im_3",
+  "text": "I'm three.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_num_3",
+  "text": "Số ba.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "show_4",
+  "text": "Show me four!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "fingers_4",
+  "text": "Show me four fingers!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "pop_4",
+  "text": "Pop number four!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "im_4",
+  "text": "I'm four.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_num_4",
+  "text": "Số bốn.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "show_5",
+  "text": "Show me five!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "fingers_5",
+  "text": "Show me five fingers!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "pop_5",
+  "text": "Pop number five!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "im_5",
+  "text": "I'm five.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_num_5",
+  "text": "Số năm.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "show_6",
+  "text": "Show me six!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "fingers_6",
+  "text": "Show me six fingers!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "pop_6",
+  "text": "Pop number six!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "im_6",
+  "text": "I'm six.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_num_6",
+  "text": "Số sáu.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "show_7",
+  "text": "Show me seven!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "fingers_7",
+  "text": "Show me seven fingers!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "pop_7",
+  "text": "Pop number seven!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "im_7",
+  "text": "I'm seven.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_num_7",
+  "text": "Số bảy.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "show_8",
+  "text": "Show me eight!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "fingers_8",
+  "text": "Show me eight fingers!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "pop_8",
+  "text": "Pop number eight!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "im_8",
+  "text": "I'm eight.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_num_8",
+  "text": "Số tám.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "show_9",
+  "text": "Show me nine!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "fingers_9",
+  "text": "Show me nine fingers!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "pop_9",
+  "text": "Pop number nine!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_num_9",
+  "text": "Số chín.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "show_10",
+  "text": "Show me ten!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "fingers_10",
+  "text": "Show me ten fingers!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "pop_10",
+  "text": "Pop number ten!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_num_10",
+  "text": "Số mười.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "num_11",
+  "text": "Eleven!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "show_11",
+  "text": "Show me eleven!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_num_11",
+  "text": "Số mười một.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "num_12",
+  "text": "Twelve!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "show_12",
+  "text": "Show me twelve!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_num_12",
+  "text": "Số mười hai.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "num_13",
+  "text": "Thirteen!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "show_13",
+  "text": "Show me thirteen!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_num_13",
+  "text": "Số mười ba.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "num_14",
+  "text": "Fourteen!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "show_14",
+  "text": "Show me fourteen!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_num_14",
+  "text": "Số mười bốn.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "num_15",
+  "text": "Fifteen!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "show_15",
+  "text": "Show me fifteen!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_num_15",
+  "text": "Số mười lăm.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "num_16",
+  "text": "Sixteen!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "show_16",
+  "text": "Show me sixteen!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_num_16",
+  "text": "Số mười sáu.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "num_17",
+  "text": "Seventeen!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "show_17",
+  "text": "Show me seventeen!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_num_17",
+  "text": "Số mười bảy.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "num_18",
+  "text": "Eighteen!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "show_18",
+  "text": "Show me eighteen!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_num_18",
+  "text": "Số mười tám.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "num_19",
+  "text": "Nineteen!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "show_19",
+  "text": "Show me nineteen!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_num_19",
+  "text": "Số mười chín.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "num_20",
+  "text": "Twenty!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "show_20",
+  "text": "Show me twenty!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_num_20",
+  "text": "Số hai mươi.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "hm_apples",
+  "text": "How many apples?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "hm_stars",
+  "text": "How many stars?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "hm_balls",
+  "text": "How many balls?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "hm_balloons",
+  "text": "How many balloons?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "hm_ducks",
+  "text": "How many ducks?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "hm_cats",
+  "text": "How many cats?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "hm_eyes",
+  "text": "How many eyes?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "hm_ears",
+  "text": "How many ears?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "hm_nose",
+  "text": "How many noses?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "hm_hands",
+  "text": "How many hands?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "hm_fingers",
+  "text": "How many fingers?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "q_more",
+  "text": "Which has more?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "q_fewer",
+  "text": "Which has fewer?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "q_howold",
+  "text": "How old are you?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "q_feel",
+  "text": "How do you feel?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "part_head",
+  "text": "Head.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_head",
+  "text": "This is my head.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_head",
+  "text": "Where is your head?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_head",
+  "text": "Touch your head!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_head",
+  "text": "Cái đầu.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_hair",
+  "text": "Hair.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_hair",
+  "text": "This is my hair.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_hair",
+  "text": "Where is your hair?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_hair",
+  "text": "Touch your hair!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_hair",
+  "text": "Tóc.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_eyes",
+  "text": "Eyes.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_eyes",
+  "text": "These are my eyes.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_eyes",
+  "text": "Where are your eyes?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_eyes",
+  "text": "Touch your eyes!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_eyes",
+  "text": "Đôi mắt.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_ears",
+  "text": "Ears.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_ears",
+  "text": "These are my ears.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_ears",
+  "text": "Where are your ears?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_ears",
+  "text": "Touch your ears!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_ears",
+  "text": "Đôi tai.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_nose",
+  "text": "Nose.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_nose",
+  "text": "This is my nose.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_nose",
+  "text": "Where is your nose?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_nose",
+  "text": "Touch your nose!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_nose",
+  "text": "Cái mũi.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_mouth",
+  "text": "Mouth.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_mouth",
+  "text": "This is my mouth.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_mouth",
+  "text": "Where is your mouth?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_mouth",
+  "text": "Touch your mouth!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_mouth",
+  "text": "Cái miệng.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_face",
+  "text": "Face.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_face",
+  "text": "This is my face.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_face",
+  "text": "Where is your face?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_face",
+  "text": "Touch your face!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_face",
+  "text": "Khuôn mặt.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_teeth",
+  "text": "Teeth.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_teeth",
+  "text": "These are my teeth.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_teeth",
+  "text": "Where are your teeth?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_teeth",
+  "text": "Touch your teeth!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_teeth",
+  "text": "Hàm răng.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_neck",
+  "text": "Neck.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_neck",
+  "text": "This is my neck.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_neck",
+  "text": "Where is your neck?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_neck",
+  "text": "Touch your neck!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_neck",
+  "text": "Cái cổ.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_shoulders",
+  "text": "Shoulders.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_shoulders",
+  "text": "These are my shoulders.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_shoulders",
+  "text": "Where are your shoulders?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_shoulders",
+  "text": "Touch your shoulders!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_shoulders",
+  "text": "Đôi vai.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_arms",
+  "text": "Arms.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_arms",
+  "text": "These are my arms.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_arms",
+  "text": "Where are your arms?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_arms",
+  "text": "Touch your arms!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_arms",
+  "text": "Cánh tay.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_hands",
+  "text": "Hands.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_hands",
+  "text": "These are my hands.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_hands",
+  "text": "Where are your hands?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_hands",
+  "text": "Touch your hands!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_hands",
+  "text": "Bàn tay.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_fingers",
+  "text": "Fingers.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_fingers",
+  "text": "These are my fingers.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_fingers",
+  "text": "Where are your fingers?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_fingers",
+  "text": "Touch your fingers!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_fingers",
+  "text": "Ngón tay.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_tummy",
+  "text": "Tummy.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_tummy",
+  "text": "This is my tummy.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_tummy",
+  "text": "Where is your tummy?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_tummy",
+  "text": "Touch your tummy!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_tummy",
+  "text": "Cái bụng.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_legs",
+  "text": "Legs.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_legs",
+  "text": "These are my legs.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_legs",
+  "text": "Where are your legs?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_legs",
+  "text": "Touch your legs!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_legs",
+  "text": "Đôi chân.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_knees",
+  "text": "Knees.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_knees",
+  "text": "These are my knees.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_knees",
+  "text": "Where are your knees?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_knees",
+  "text": "Touch your knees!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_knees",
+  "text": "Đầu gối.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_feet",
+  "text": "Feet.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_feet",
+  "text": "These are my feet.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_feet",
+  "text": "Where are your feet?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_feet",
+  "text": "Touch your feet!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_feet",
+  "text": "Bàn chân.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "part_toes",
+  "text": "Toes.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_part_toes",
+  "text": "These are my toes.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "where_toes",
+  "text": "Where are your toes?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "touch_toes",
+  "text": "Touch your toes!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_part_toes",
+  "text": "Ngón chân.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_feel_happy",
+  "text": "Happy.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_feel_happy",
+  "text": "I'm happy!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_feel_happy",
+  "text": "Vui vẻ.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_feel_sad",
+  "text": "Sad.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_feel_sad",
+  "text": "I'm sad!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_feel_sad",
+  "text": "Buồn.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_feel_angry",
+  "text": "Angry.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_feel_angry",
+  "text": "I'm angry!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_feel_angry",
+  "text": "Tức giận.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_feel_scared",
+  "text": "Scared.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_feel_scared",
+  "text": "I'm scared!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_feel_scared",
+  "text": "Sợ hãi.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_feel_tired",
+  "text": "Tired.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_feel_tired",
+  "text": "I'm tired!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_feel_tired",
+  "text": "Mệt.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_feel_hungry",
+  "text": "Hungry.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_feel_hungry",
+  "text": "I'm hungry!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_feel_hungry",
+  "text": "Đói bụng.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_feel_surprised",
+  "text": "Surprised.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_feel_surprised",
+  "text": "I'm surprised!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_feel_surprised",
+  "text": "Ngạc nhiên.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "robot_head",
+  "text": "The robot needs a head!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "robot_eyes",
+  "text": "The robot needs eyes!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "robot_mouth",
+  "text": "The robot needs a mouth!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "robot_arms",
+  "text": "The robot needs arms!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "robot_hands",
+  "text": "The robot needs hands!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "robot_legs",
+  "text": "The robot needs legs!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "robot_feet",
+  "text": "The robot needs feet!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "e_robot",
+  "text": "Hello! I am a robot!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
   "file": "q_doing_he",
   "text": "What is he doing?",
   "lang": "en",
@@ -872,6 +2346,90 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-5%"
+ },
+ {
+  "file": "song_monkeys_5",
+  "text": "Five little monkeys jumping on the bed,",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "+8%"
+ },
+ {
+  "file": "song_monkeys_fell",
+  "text": "One fell off and bumped his head.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "+8%"
+ },
+ {
+  "file": "song_monkeys_mama",
+  "text": "Mama called the doctor and the doctor said:",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "+8%"
+ },
+ {
+  "file": "song_monkeys_no",
+  "text": "No more monkeys jumping on the bed!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "+8%"
+ },
+ {
+  "file": "song_monkeys_4",
+  "text": "Four little monkeys jumping on the bed,",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "+8%"
+ },
+ {
+  "file": "song_monkeys_3",
+  "text": "Three little monkeys jumping on the bed,",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "+8%"
+ },
+ {
+  "file": "song_monkeys_2",
+  "text": "Two little monkeys jumping on the bed,",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "+8%"
+ },
+ {
+  "file": "song_monkeys_1",
+  "text": "One little monkey jumping on the bed,",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "+8%"
+ },
+ {
+  "file": "song_monkeys_fell1",
+  "text": "He fell off and bumped his head.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "+8%"
+ },
+ {
+  "file": "song_monkeys_bed",
+  "text": "Put those monkeys straight to bed!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "+8%"
+ },
+ {
+  "file": "song_hskt_a",
+  "text": "Head, shoulders, knees and toes, knees and toes.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "+8%"
+ },
+ {
+  "file": "song_hskt_d",
+  "text": "And eyes and ears and mouth and nose.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "+8%"
  },
  {
   "file": "song_happy_clap",
@@ -964,6 +2522,120 @@
  {
   "file": "vi_song",
   "text": "Mình cùng hát và làm động tác theo bạn nhỏ nào!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_learn_num",
+  "text": "Mình cùng học số nhé! Bé chạm vào từng số để nghe, rồi đếm táo cùng Foxy.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_learn_body",
+  "text": "Mình cùng xem bạn nhỏ nhé! Bé nghe rồi làm theo bạn nào.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_find_num",
+  "text": "Bé nghe Foxy đọc số rồi chạm vào ô số đúng nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_fingers",
+  "text": "Bé chạm vào bàn tay giơ đúng số ngón nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_howmany",
+  "text": "Có bao nhiêu nhỉ? Bé chạm vào từng hình để đếm, rồi chọn số đúng nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_howmany_body",
+  "text": "Bạn nhỏ có mấy mắt, mấy tai nhỉ? Bé chạm để đếm rồi chọn số đúng nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_count_again",
+  "text": "Chưa đúng rồi. Bé đếm lại thật chậm nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_pop",
+  "text": "Bé nghe Foxy đọc số rồi chạm vào quả bóng bay có số đó nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_dots",
+  "text": "Bé chạm vào các số theo thứ tự từ một đến mười để nối thành hình nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_dots_no",
+  "text": "Chưa đúng thứ tự rồi. Bé tìm số tiếp theo nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_follow",
+  "text": "Bé giúp bạn ếch nhảy qua ao nhé! Chạm vào lá sen theo đúng thứ tự các số.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_more",
+  "text": "Bé đếm hai nhóm rồi chạm vào nhóm Foxy hỏi nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_more_no",
+  "text": "Chưa đúng. Bé tìm nhóm nhiều hơn nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_fewer_no",
+  "text": "Chưa đúng. Bé tìm nhóm ít hơn nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_howold",
+  "text": "Bạn ấy mấy tuổi nhỉ? Bé đếm số nến trên bánh rồi chọn câu trả lời nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_where",
+  "text": "Bé nghe Foxy hỏi rồi chạm vào đúng chỗ trên bạn nhỏ nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_touch",
+  "text": "Bé nghe rồi chạm vào đúng chỗ trên người mình giống bạn nhỏ nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_feel",
+  "text": "Bạn nhỏ đang thấy thế nào nhỉ? Bé nhìn khuôn mặt bạn rồi chọn câu đúng nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_build",
+  "text": "Mình cùng lắp rô bốt nhé! Bé nghe xem rô bốt cần gì rồi chọn đúng bộ phận.",
   "lang": "vi",
   "voice": "foxy"
  },
