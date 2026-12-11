@@ -1,0 +1,62 @@
+/* The Song corner ("Góc hát"): a jukebox of song cards, and the song stage's "needs the network" card. */
+
+/* each shelf has its own colour: the chip's dot and the card's picture well share it */
+.sg-all { --sg: #ffc83a; --sg-soft: #fff1c4; }
+.sg-move { --sg: #ff9a3a; --sg-soft: #ffe6c8; }
+.sg-hello { --sg: #ff6fa5; --sg-soft: #ffe0ec; }
+.sg-numbers { --sg: #3b82f6; --sg-soft: #dbeaff; }
+.sg-animals { --sg: #37cf7b; --sg-soft: #d9f6e2; }
+.sg-body { --sg: #8a6cff; --sg-soft: #e8e1ff; }
+.sg-colors { --sg: #f25c8a; --sg-soft: #ffe3d6; }
+.sg-food { --sg: #f2a024; --sg-soft: #fff0c2; }
+.sg-toys { --sg: #2bb8c9; --sg-soft: #d6f4f6; }
+.sg-weather { --sg: #5aa9f0; --sg-soft: #dff1ff; }
+.sg-classics { --sg: #e2571c; --sg-soft: #ffe4d4; }
+
+/* ── the row of shelves: one line that scrolls sideways on a phone ── */
+.sg-chips { position: relative; z-index: 2; flex: none; display: flex; gap: 8px; padding: 6px clamp(12px, 3vw, 32px) 10px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.sg-chips::-webkit-scrollbar { display: none; }
+.sg-chip { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 18px 0 14px; border-radius: 99px; background: rgba(255, 255, 255, 0.38); color: #fff; font: 800 18px var(--display); white-space: nowrap; scroll-snap-align: start; transition: transform 0.12s ease-out; }
+.sg-chip i { width: 16px; height: 16px; border-radius: 50%; background: var(--sg); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85); }
+.sg-chip:active { transform: scale(0.95); }
+.sg-chip.on { background: var(--paper); color: var(--ink); box-shadow: 0 5px 0 var(--paper-edge); }
+
+/* ── the cards ── */
+.songs .content { overflow-y: auto; padding-top: 4px; }
+.sg-grid { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 20vw, 210px), 1fr)); gap: clamp(12px, 1.8vw, 20px); width: 100%; max-width: 1180px; margin: 0 auto; padding: 4px 2px 120px; }
+.sg-grid > li { display: flex; }
+.sg-card { flex: 1; display: flex; flex-direction: column; border-radius: 28px; border: 5px solid var(--paper); background: var(--paper); box-shadow: 0 7px 0 var(--paper-edge), var(--shadow); text-align: left; overflow: hidden; transition: transform 0.12s ease-out, box-shadow 0.12s ease-out; }
+.sg-card:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--paper-edge), var(--shadow); }
+.sg-pic { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 22px; background: radial-gradient(circle at 50% 108%, var(--sg) 0 34%, transparent 35%), var(--sg-soft); overflow: hidden; }
+.sg-pic > svg { position: absolute; inset: 6% 12% 2%; width: 76%; height: 92%; }
+.sg-play { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--sun); color: var(--ink); box-shadow: 0 4px 0 var(--sun-edge), inset 0 3px 0 rgba(255, 255, 255, 0.5); }
+.sg-play svg { translate: 1px 0; fill: currentColor; }
+.sg-text { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px 10px; }
+.sg-text b { font: 800 clamp(17px, 2vw, 21px) / 1.12 var(--display); text-wrap: balance; }
+.sg-text small { font: 700 14px / 1.25 var(--body); color: var(--ink-soft); }
+.sg-net { align-self: flex-start; margin-top: 4px; padding: 2px 10px; border-radius: 99px; background: #e7ebf5; color: var(--ink-soft); font: 800 13px var(--body); }
+.sg-dim .sg-pic { filter: grayscale(0.85) opacity(0.55); }
+.sg-dim .sg-text b { color: var(--ink-soft); }
+
+/* Miu's favourite leads the shelf: a wide card, the friend really walking */
+.sg-first { grid-column: 1 / -1; }
+.sg-first .sg-card { flex-direction: row; align-items: stretch; border-color: var(--sun); box-shadow: 0 7px 0 var(--sun-edge), var(--shadow); }
+.sg-first .sg-card:active { box-shadow: 0 2px 0 var(--sun-edge), var(--shadow); }
+.sg-first .sg-pic { flex: none; width: clamp(130px, 38%, 240px); aspect-ratio: auto; min-height: clamp(120px, 20dvh, 170px); }
+.sg-first .sg-text { flex: 1; justify-content: center; padding: 10px 14px; }
+.sg-first .sg-text b { font-size: clamp(24px, 3.4vw, 34px); }
+.sg-first .sg-text small { font-size: 16px; }
+
+/* ── the stage ── */
+.songs-stage .bar-title { font-size: clamp(18px, 3vw, 28px); line-height: 1.1; text-wrap: balance; }
+.lyrics .nonet-msg { font-size: clamp(19px, 3vw, 30px); color: var(--ink); }
+.song-nonet .stage { filter: grayscale(0.7) brightness(1.05); }
+
+@media (max-width: 560px) {
+  .sg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sg-card { border-radius: 24px; border-width: 4px; }
+  .sg-pic { border-radius: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sg-card, .sg-chip { transition: none; }
+}

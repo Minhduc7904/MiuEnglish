@@ -17,6 +17,23 @@ import { HowMany } from '../activities/HowMany'
 import { HowFeel, HowOld } from '../activities/Quiz'
 import { WhereIs } from '../activities/WhereIs'
 import { WhichMore } from '../activities/WhichMore'
+import { Paint } from '../activities/Paint'
+import { WhatColor } from '../activities/WhatColor'
+import { MixColor } from '../activities/MixColor'
+import { Catch } from '../activities/Catch'
+import { Feed } from '../activities/Feed'
+import { Bingo } from '../activities/Bingo'
+import { Sort } from '../activities/Sort'
+import { Puzzle } from '../activities/Puzzle'
+import { ShapeSorter } from '../activities/ShapeSorter'
+import { HideSeek } from '../activities/HideSeek'
+import { WeatherWheel } from '../activities/WeatherWheel'
+import { DressUp } from '../activities/DressUp'
+import { ReadPick } from '../activities/ReadPick'
+import { YesNo } from '../activities/YesNo'
+import { OddOne } from '../activities/OddOne'
+import { Quickfire } from '../activities/Quickfire'
+import { Peekaboo } from '../activities/Peekaboo'
 import { type StepProps, shuffle } from '../activities/shared'
 import { TopBar } from '../components/ui'
 import { ITEMS, earlier, islandOf, item, level } from '../content/islands'
@@ -28,6 +45,7 @@ import { actions, dueWords, getState } from '../lib/store'
 const GAMES: Record<ActivityType, (p: StepProps) => React.ReactNode> = {
   learn: Learn, find: Find, copyMe: CopyMe, match: Match, simonSays: SimonSays, rhythm: Rhythm, whatDoing: WhatDoing, freezeDance: FreezeDance, song: Song,
   howMany: HowMany, balloonPop: BalloonPop, connectDots: ConnectDots, follow: Follow, whichMore: WhichMore, howOld: HowOld, whereIs: WhereIs, howFeel: HowFeel, build: Build,
+  peekaboo: Peekaboo, paint: Paint, whatColor: WhatColor, mixColor: MixColor, catch: Catch, feed: Feed, bingo: Bingo, sort: Sort, puzzle: Puzzle, shapeSorter: ShapeSorter, hideSeek: HideSeek, weatherWheel: WeatherWheel, dressUp: DressUp, readPick: ReadPick, yesNo: YesNo, oddOne: OddOne, quickfire: Quickfire,
 }
 
 /** One level = one short lesson: its steps come from the content data, then the star. */
@@ -82,7 +100,7 @@ export function LevelScreen({ id, onExit, onAlbum, startAt }: { id: string; onEx
   }
   const act = steps[step]
   const Game = act && GAMES[act.type]
-  const items = act?.type === 'whatDoing' ? set.all : act?.from === 'mix' ? set.mix : set.base
+  const items = act?.type === 'whatDoing' || act?.from === 'all' ? set.all : act?.from === 'mix' ? set.mix : set.base
   return (
     <div className={`screen lesson step-${atReward ? 'reward' : act.type}`} key={run}>
       <TopBar onHome={onExit} back steps={[...steps.map((s) => GAME[s.type].vi), 'Ngôi sao']} step={step} done={atReward ? steps.map((_, i) => i) : fin} onStep={atReward ? undefined : setStep} locked={fin.length < steps.length ? [steps.length] : []} />

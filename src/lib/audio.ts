@@ -42,6 +42,9 @@ const cache = new Map<string, HTMLAudioElement>()
 const subs = new Set<() => void>()
 let token = 0
 let cur: HTMLAudioElement | null = null
+/** settles the clip being played: a clip that gets cut short must still let its caller go on */
+let done: (() => void) | null = null
+const cut = () => { cur?.pause(); done?.(); done = null }
 let clip: string | null = null
 const setClip = (c: string | null) => { clip = c; subs.forEach((f) => f()) }
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -53,6 +56,7 @@ function one(name: string, url: string) {
       if (!a) cache.set(name, (a = new Audio(url)))
       cur = a
       a.currentTime = 0
+      done = res
       a.onended = () => res()
       a.onerror = () => res()
       setClip(name)
@@ -65,7 +69,7 @@ type Clip = string | false | null | undefined
 /** Plays clips one after another; a newer call interrupts. Resolves true if it ran to the end. */
 export async function play(...names: Clip[]) {
   const t = ++token
-  cur?.pause()
+  cut()
   music.duck(true)
   for (const n of names) {
     if (!n) continue
@@ -81,10 +85,10 @@ export async function play(...names: Clip[]) {
   if (t === token) music.duck(false)
   return t === token
 }
-export function stop() { token++; cur?.pause(); setClip(null); music.duck(false) }
+export function stop() { token++; cut(); setClip(null); music.duck(false) }
 /** Vietnamese guidance clip, or nothing when parents switched it off. */
 export const vi = (name: string): Clip => (getState().viVoice ? `vi_${name}` : null)
 export const useClip = () => useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => clip)
-export const isFoxy = (c: string | null) => !!c && /^(vi|e|f|y|m|ss|x|q|song|show|fingers|pop|hm|where|touch|robot)_/.test(c)
+export const isFoxy = (c: string | null) => !!c && /^(vi|e|f|y|m|ss|x|q|song|show|fingers|pop|hm|where|touch|robot|paint|wc|mix|catch|feed|home|put|puton|isit)_/.test(c)
 
 export { sfx } from './music'

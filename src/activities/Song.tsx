@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CHARS } from '../characters'
+import { type AnimalId, CHARS } from '../characters'
 import { NumberTile } from '../characters/props'
 import { Rig } from '../rig/Rig'
 import { useKid } from '../components/Art'
 import { SongSound } from '../components/YouTube'
 import { Btn, Coach, Icon } from '../components/ui'
-import { SONGS, layout } from '../content/songs'
+import { type Song as SongData, SONGS, layout, videoOnly } from '../content/songs'
 import { play, sfx, stop, vi } from '../lib/audio'
 import { type SongRun, music, startSong } from '../lib/music'
 import { actions } from '../lib/store'
@@ -42,42 +42,135 @@ function MonkeyBed({ n, action, fallen }: { n: number; action: string; fallen: b
     </>
   )
 }
+/* The app's own scene for a song, from its `cast`: the companion in the middle doing the song's action, the friends
+   beside it (each a little out of step, turned towards the middle). Everybody moves by rig actions only. A phone held
+   upright shows a narrow slice of the stage, so only the two nearest friends stand there. */
+const HOP = ['jump', 'roar', 'stomp'] // moves a friend can do on the spot; the others cheer
+const SPOTS = { wide: [-112, 112, -200, 200], tall: [-86, 86] }
+function useWide() {
+  const [wide, setWide] = useState(() => matchMedia('(min-aspect-ratio: 1/1)').matches)
+  useEffect(() => {
+    const m = matchMedia('(min-aspect-ratio: 1/1)'), on = () => setWide(m.matches)
+    m.addEventListener('change', on)
+    return () => m.removeEventListener('change', on)
+  }, [])
+  return wide
+}
+function Friend({ id, i, x, k, live, done, flip }: { id: AnimalId; i: number; x: number; k: number; live: boolean; done: boolean; flip?: boolean }) {
+  const d = CHARS[id]
+  const anim = useMemo(() => (t: number, at: number, a: string) => d.animate(t + i * 1.7, at + i * 0.23, a), [d, i])
+  return (
+    <g transform={`translate(${x} 0) scale(${flip ? -k : k} ${k})`}>
+      <Rig animator={anim} action={live ? (HOP.includes(d.move) ? d.move : 'cheer') : done ? 'cheer' : 'idle'}><d.Art /></Rig>
+    </g>
+  )
+}
+/** `action` is what the companion does; `live` = the song is sounding, `done` = it has just finished */
+function Scene({ song, action, actionKey, live, done }: { song: SongData; action: string; actionKey?: number; live: boolean; done: boolean }) {
+  const kid = useKid()
+  const wide = useWide()
+  const cast = typeof song.cast === 'object' ? song.cast : { scene: 'playground' as const }
+  const who = cast.who ?? []
+  const lone = live ? CHARS[who[0] ?? kid].move : done ? 'cheer' : 'idle'
+  if (cast.kid === false && who.length === 1) return <Stage animal={who[0]} scene={cast.scene} action={lone} k={1.2} className="stage" label={song.title} />
+  if (cast.kid === false) {
+    // a row of friends on their own (five little ducks)
+    const gap = Math.min(64, 250 / who.length)
+    return (
+      <Stage animal={who[0]} scene={cast.scene} k={wide ? 1.3 : 1.1} className="stage" label={song.title}
+        custom={who.map((id, i) => <Friend key={i} id={id} i={i} x={(i - (who.length - 1) / 2) * gap} k={0.46} live={live} done={done} />)} />
+    )
+  }
+  if (!who.length) return <Stage animal={kid} scene={cast.scene} action={action} actionKey={actionKey} k={1.25} className="stage" label={song.title} />
+  const spots = wide ? SPOTS.wide : SPOTS.tall
+  const me = CHARS[kid]
+  return (
+    <Stage animal={kid} scene={cast.scene} k={wide ? 1.05 : 1.1} className="stage" label={song.title}
+      custom={
+        <>
+          {who.slice(0, spots.length).map((id, i) => <Friend key={i} id={id} i={i + 1} x={spots[i]} k={wide ? 0.6 : 0.5} live={live} done={done} flip={spots[i] > 0} />)}
+          <Rig animator={me.animate} action={action} actionKey={actionKey}><me.Art /></Rig>
+        </>
+      } />
+  )
+}
 /* Miu sings along only when she can hear the words, so a song with a real sung version plays its sound (the official
    upload, embedded from YouTube and kept out of sight) under the app's own animation. The built-in karaoke is the
-   fallback: offline, or when the embed cannot load. */
+   fallback: offline, or when the embed cannot load. A song without note data has no karaoke: offline it can only
+   say that it needs the network.
+   `corner` (the Song corner): the song ends with "sing again" and "another song" instead of "done". */
 const fastDev = () => import.meta.env.DEV && location.hash.includes('fast')
-export function Song(p: StepProps) {
-  const song = SONGS[p.act.song ?? 'happy']
-  const [karaoke, setKaraoke] = useState(() => !song.video || !navigator.onLine || fastDev())
-  return karaoke ? <Karaoke {...p} onVideo={song.video && navigator.onLine ? () => setKaraoke(false) : undefined} /> : <VideoSong song={song} onDone={p.onDone} onKaraoke={() => setKaraoke(true)} />
+const canVideo = (song: SongData) => !!song.video && navigator.onLine && !fastDev()
+type SongProps = StepProps & { corner?: boolean }
+export function Song(p: SongProps) {
+  const song = SONGS[p.act.song ?? 'happy'] ?? SONGS.happy
+  const only = videoOnly(song)
+  const [karaoke, setKaraoke] = useState(() => !canVideo(song))
+  if (!karaoke) return <VideoSong song={song} corner={p.corner} onDone={p.onDone} onKaraoke={only ? undefined : () => setKaraoke(true)} />
+  if (only) return <NeedNet song={song} onDone={p.onDone} onVideo={() => setKaraoke(false)} />
+  return <Karaoke {...p} onVideo={canVideo(song) ? () => setKaraoke(false) : undefined} />
 }
-function VideoSong({ song, onDone, onKaraoke }: { song: (typeof SONGS)[string]; onDone: () => void; onKaraoke: () => void }) {
-  const kid = useKid()
+/* A sung-only song with no connection. "Try again" looks once more; when there is still no network the way out
+   ("skip") lights up. */
+function NeedNet({ song, onDone, onVideo }: { song: SongData; onDone: () => void; onVideo: () => void }) {
+  const [tried, setTried] = useState(false)
+  const back = useRef(onVideo)
+  back.current = onVideo
+  useEffect(() => {
+    play(vi('need_net'))
+    const on = () => { if (canVideo(song)) back.current() }
+    window.addEventListener('online', on)
+    return () => window.removeEventListener('online', on)
+  }, [song])
+  const retry = () => { if (canVideo(song)) onVideo(); else { setTried(true); play(vi('need_net')) } }
+  return (
+    <>
+      <div className="move">
+        <div className="scene-card wide song-nonet">
+          <Scene song={song} action="idle" live={false} done={false} />
+          <div className="lyrics" aria-live="polite">
+            <small><Icon name="note" size={18} /> {song.title}</small>
+            <p className="nonet-msg">Bài hát này cần có mạng</p>
+          </div>
+          <div className="move-ctl two">
+            <Btn icon="replay" onClick={retry}>Thử lại</Btn>
+            <Btn tone={tried ? 'leaf' : 'paper'} icon="right" pulse={tried} onClick={onDone}>Bỏ qua</Btn>
+          </div>
+        </div>
+      </div>
+      <Coach mood="oops">Bài này <E>cần có mạng</E>. Bé nhờ ba mẹ bật mạng giúp nhé!</Coach>
+    </>
+  )
+}
+function VideoSong({ song, corner, onDone, onKaraoke }: { song: SongData; corner?: boolean; onDone: () => void; onKaraoke?: () => void }) {
   const [playing, setPlaying] = useState(false)
   const [ended, setEnded] = useState(false)
+  const [take, setTake] = useState(0) // "sing again" brings a fresh player, so the next tap starts it from the top
   useEffect(() => { music.hold(true); play('e_sing', vi('song')); return () => music.hold(false) }, [])
   const onState = (st: number) => {
     if (st === 1) { stop(); setPlaying(true); setEnded(false) }
     if (st === 2) setPlaying(false)
     if (st === 0) { setPlaying(false); setEnded(true); sfx.win(); actions.addStars(3) }
   }
-  const action = ended ? 'cheer' : playing ? 'dance' : 'idle'
+  const cast = typeof song.cast === 'object' ? song.cast : undefined
+  const action = ended ? 'cheer' : playing ? cast?.action ?? 'dance' : 'idle'
   return (
     <>
       <div className="move">
         <div className="scene-card wide sung">
           {song.cast === 'monkeys'
             ? <Stage animal="monkey" scene="playground" k={1.2} className="stage" label={song.title} custom={<MonkeyBed n={5} action={playing ? 'jump' : 'idle'} fallen={false} />} />
-            : <Stage animal={kid} scene="playground" action={action} k={1.25} className="stage" label={song.title} />}
+            : <Scene song={song} action={action} live={playing} done={ended} />}
           <div className="lyrics" aria-live="off">
             <small><Icon name="note" size={18} /> {song.title}</small>
             <p className={playing ? 'sung' : ''}>{ended ? 'Hooray!' : playing ? 'Sing along!' : 'Ready to sing?'}</p>
           </div>
           {!playing && !ended && <div className="tap-cta" aria-hidden><Btn size="lg" icon="note" pulse tabIndex={-1}>Hát nào!</Btn></div>}
-          <SongSound armed={!playing && !ended} id={song.video!} title={`Hát bài ${song.title}`} onState={onState} />
+          <SongSound key={take} armed={!playing && !ended} id={song.video!} title={`Hát bài ${song.title}`} onState={onState} />
           <div className={`move-ctl ${playing ? 'side' : 'two'}`}>
-            {!playing && <Btn tone="paper" icon="note" onClick={onKaraoke}>Karaoke</Btn>}
-            <Btn tone={ended ? 'leaf' : 'paper'} size={ended ? 'lg' : undefined} icon={ended ? 'check' : 'right'} pulse={ended} onClick={onDone}>{ended ? 'Xong rồi!' : 'Bỏ qua'}</Btn>
+            {!playing && !ended && onKaraoke && <Btn tone="paper" icon="note" onClick={onKaraoke}>Karaoke</Btn>}
+            {ended && corner && <Btn tone="paper" icon="replay" onClick={() => { setEnded(false); setTake(take + 1) }}>Hát lại</Btn>}
+            <Btn tone={ended ? 'leaf' : 'paper'} size={ended ? 'lg' : undefined} icon={ended ? (corner ? 'note' : 'check') : 'right'} pulse={ended} onClick={onDone}>{ended ? (corner ? 'Bài khác' : 'Xong rồi!') : corner ? 'Bài khác' : 'Bỏ qua'}</Btn>
           </div>
         </div>
       </div>
@@ -87,8 +180,7 @@ function VideoSong({ song, onDone, onKaraoke }: { song: (typeof SONGS)[string]; 
     </>
   )
 }
-function Karaoke({ act, onDone, onVideo }: StepProps & { onVideo?: () => void }) {
-  const kid = useKid()
+function Karaoke({ act, onDone, onVideo, corner }: SongProps & { onVideo?: () => void }) {
   const song = SONGS[act.song ?? 'happy']
   const map = useMemo(() => layout(song), [song])
   const [li, setLi] = useState(-1) // -1 ready, lines.length finished
@@ -146,7 +238,7 @@ function Karaoke({ act, onDone, onVideo }: StepProps & { onVideo?: () => void })
         <div className="scene-card wide">
           {song.cast === 'monkeys'
             ? <Stage animal="monkey" scene="playground" k={1.2} className="stage" label={song.title} custom={<MonkeyBed n={singing ? line.count ?? 0 : done ? 0 : 5} action={done ? 'idle' : action} fallen={singing && !!line.fallen} />} />
-            : <Stage animal={kid} scene="playground" action={action} actionKey={hit?.k ?? -li} k={1.25} className="stage" label={song.title} />}
+            : <Scene song={song} action={action} actionKey={hit?.k ?? -li} live={singing} done={done} />}
           <div className="lyrics" aria-live="off">
             <small><Icon name="note" size={18} /> {song.title}</small>
             <p>{singing ? words.map((w, i) => <span key={i} className="word">{w.map((s) => <span key={s.k} className={s.k < wi - 1 ? 'sung' : s.k === wi - 1 ? 'sung now' : ''}>{s.text}</span>)} </span>) : done ? 'Hooray!' : 'Ready to sing?'}</p>
@@ -158,7 +250,7 @@ function Karaoke({ act, onDone, onVideo }: StepProps & { onVideo?: () => void })
             {done && (
               <>
                 <Btn tone="paper" icon="replay" onClick={start}>Hát lại</Btn>
-                <Btn tone="leaf" size="lg" icon="check" pulse onClick={onDone}>Xong rồi!</Btn>
+                <Btn tone="leaf" size="lg" icon={corner ? 'note' : 'check'} pulse onClick={onDone}>{corner ? 'Bài khác' : 'Xong rồi!'}</Btn>
               </>
             )}
           </div>

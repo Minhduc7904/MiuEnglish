@@ -33,6 +33,13 @@ File này chỉ ghi những điều **người dùng đã nói**. Agent không t
 - Không đưa `match` vào cấp mới; gỡ dần khỏi các cấp đã có.
 - Mọi bước hát phải phát được bản có lời.
 
+## Người dùng nói thêm (2026-12-11)
+
+- Miu **đang tập đọc** chữ tiếng Anh (người dùng chọn giữa "chưa đọc được / đang tập đọc / đọc được rồi"). Vì vậy trò mới chủ yếu nghe + hình + chạm; cấp ★★★ có trò chọn chữ có đọc to (`readPick`).
+- Muốn có **"Góc chơi"** trên bản đồ để Miu vào thẳng các trò yêu thích với từ đã học.
+- Muốn **thêm nhiều bài hát, nhiều bài từ YouTube** → có "Góc hát" và bài hát ở các đảo mới (vẫn chỉ lấy tiếng, hình là hoạt hình của app).
+- Yêu cầu chung của đợt này: thêm nhiều đảo, nhiều kiến thức, nhiều trò chơi, thiết kế **đẹp, vui nhộn**; cho phép làm hết các đảo một mạch (không chờ duyệt từng đảo) và dùng subagent làm song song.
+
 ## Quan sát được (từ ảnh chụp người dùng gửi, không phải lời người dùng)
 
 - App được mở trên **iPhone, màn hình dọc**, trong trình duyệt nhúng của Messenger, tại địa chỉ người dùng tự triển khai `miuenglish.vercel.app`. Vì vậy bố cục điện thoại dọc là bố cục chính cần chăm, không phải tablet.
@@ -49,7 +56,7 @@ Các luật chung của dự án (nhân vật tự vẽ có khớp, không emoji
 
 ## Chưa biết, cần hỏi người dùng
 
-- Miu mấy tuổi, đã biết đọc chữ chưa.
+- Miu mấy tuổi (đã biết: đang tập đọc).
 - Có người lớn ngồi cùng khi Miu học không.
 - Miu thích gì (con vật, nhân vật, màu, bài hát) và sợ hay không thích gì.
 - Miu đã biết những từ tiếng Anh nào; chủ đề nào nên làm trước.
@@ -59,3 +66,5 @@ Các luật chung của dự án (nhân vật tự vẽ có khớp, không emoji
 ## Riêng tư
 
 Tên và thông tin của Miu chỉ nằm trong tài liệu nội bộ này. Không đưa vào bản publish, câu thoại, hay yêu cầu gửi tới dịch vụ bên ngoài, trừ khi người dùng bảo làm vậy.
+
+Đã làm trong đợt 2026-12-11: mở hết 9 đảo, Góc chơi, Góc hát 45 bài, trò chọn chữ `readPick` ở các cấp ★★★. Chờ người dùng nghe thử và duyệt danh sách bài hát (xem HANDOFF).

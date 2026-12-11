@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 import { B } from '../rig/Rig'
 import { Blush, CapF, CapO, Dust, Eyes, INK, Mir, Mouth, Shadow, Shine, Tube, blob, stroke } from './parts'
 
@@ -6,8 +6,8 @@ import { Blush, CapF, CapO, Dust, Eyes, INK, Mir, Mouth, Shadow, Shine, Tube, bl
 export type BSpec = {
   line: string
   body: { w: number; h: number; fill: string; belly?: string; line?: string }
-  arm: { len: number; w: number; fill: string; hand: string; low?: string; upLine?: string }
-  leg: { len: number; w: number; fill: string; foot: string; low?: string; footLine?: string; upLine?: string }
+  arm: { len: number; w: number; fill: string; hand: string; low?: string; upLine?: string; lowLine?: string }
+  leg: { len: number; w: number; fill: string; foot: string; low?: string; footLine?: string; upLine?: string; lowLine?: string }
   headUp: number
   Head: () => ReactNode
   Tail?: () => ReactNode
@@ -15,7 +15,22 @@ export type BSpec = {
   Deco?: (p: { top: number }) => ReactNode
   /** drawn inside the torso bone, origin at its centre (clothes) */
   BodyDeco?: () => ReactNode
+  /** clothes (see <Wearing>): other colours for the body and limbs while these things are worn */
+  look?: (worn: readonly string[]) => { body?: Partial<BSpec['body']>; arm?: Partial<BSpec['arm']>; leg?: Partial<BSpec['leg']> }
+  /** clothes drawn inside the limb bones, so they follow every pose: lower arm (cuff), hand (a thing held; side 1 = armR), lower leg (sock, boot top), foot (shoe) */
+  ArmLow?: () => ReactNode
+  Held?: (p: { side: -1 | 1 }) => ReactNode
+  LegLow?: () => ReactNode
+  Foot?: () => ReactNode
 }
+
+/* What the character is wearing. Only specs with `look`/clothes parts (the companion in Kid.tsx) react to it;
+   with nothing worn (the default everywhere) the drawing is exactly the plain character. */
+const NONE: readonly string[] = []
+const WearCtx = createContext<readonly string[]>(NONE)
+export const useWorn = () => useContext(WearCtx)
+/** `<Wearing items={['clo_hat', 'clo_coat']}>` round any drawing of the companion dresses it. */
+export const Wearing = ({ items, children }: { items: readonly string[]; children: ReactNode }) => <WearCtx.Provider value={items}>{children}</WearCtx.Provider>
 
 /** Joint positions, shared by the drawing and by the animator's arm IK. */
 export function bipedGeo(s: BSpec) {
@@ -29,18 +44,22 @@ export const bipedOpt = (s: BSpec, seed: number, H: number, up = 146, parts?: Re
   return { seed, H, len: s.leg.len, sx: g.sx, sy: g.sy, u: g.u, l2: g.l2, hx: g.hx, hipY: g.hipY, headY: g.headY, up, parts }
 }
 
-function Limb({ id, x, y, r, len, w, fill, low, end, line, upLine, endLine, foot }: { id: string; x: number; y: number; r: number; len: number; w: number; fill: string; low?: string; end: string; line: string; upLine?: string; endLine?: string; foot?: boolean }) {
+function Limb({ id, x, y, r, len, w, fill, low, end, line, upLine, lowLine, endLine, foot, lowDeco, endDeco }: { id: string; x: number; y: number; r: number; len: number; w: number; fill: string; low?: string; end: string; line: string; upLine?: string; lowLine?: string; endLine?: string; foot?: boolean; lowDeco?: ReactNode; endDeco?: ReactNode }) {
   const u = len / 2
   return (
     <B id={id} x={x} y={y} r={r}>
       <CapO len={u} w={w} line={upLine ?? line} />
       <B id={`${id}_low`} y={u}>
-        <CapO len={u} w={w} line={line} />
+        <CapO len={u} w={w} line={lowLine ?? line} />
         <CapF len={u} w={w} fill={low ?? fill} />
+        {lowDeco}
         {foot ? (
-          <ellipse cy={u + w * 0.2} rx={w * 0.78} ry={w * 0.44} fill={end} {...stroke(endLine ?? line)} />
+          <>
+            <ellipse cy={u + w * 0.2} rx={w * 0.78} ry={w * 0.44} fill={end} {...stroke(endLine ?? line)} />
+            {endDeco}
+          </>
         ) : (
-          <B id={`${id}_end`} y={u + w * 0.1}><circle r={w * 0.62} fill={end} {...stroke(line)} /></B>
+          <B id={`${id}_end`} y={u + w * 0.1}>{endDeco}<circle r={w * 0.62} fill={end} {...stroke(line)} /></B>
         )}
       </B>
       <CapF len={u} w={w} fill={fill} />
@@ -49,8 +68,12 @@ function Limb({ id, x, y, r, len, w, fill, low, end, line, upLine, endLine, foot
 }
 
 const ZED = 'M-7 -7 h14 l-14 14 h14'
-export function Biped({ s }: { s: BSpec }) {
+export function Biped({ s: plain }: { s: BSpec }) {
+  const worn = useWorn()
+  const look = worn.length && plain.look ? plain.look(worn) : null
+  const s = look ? { ...plain, body: { ...plain.body, ...look.body }, arm: { ...plain.arm, ...look.arm }, leg: { ...plain.leg, ...look.leg } } : plain
   const { hipY, cy, top, hx, sx, sy, headY } = bipedGeo(s)
+  const legLow = s.LegLow && <s.LegLow />, shoe = s.Foot && <s.Foot />, cuff = s.ArmLow && <s.ArmLow />
   return (
     <>
       <Shadow rx={s.body.w * 0.8} />
@@ -60,8 +83,8 @@ export function Biped({ s }: { s: BSpec }) {
             <s.Tail />
           </B>
         )}
-        <Limb id="legL" x={-hx} y={hipY} r={0} {...s.leg} end={s.leg.foot} endLine={s.leg.footLine} line={s.line} foot />
-        <Limb id="legR" x={hx} y={hipY} r={0} {...s.leg} end={s.leg.foot} endLine={s.leg.footLine} line={s.line} foot />
+        <Limb id="legL" x={-hx} y={hipY} r={0} {...s.leg} end={s.leg.foot} endLine={s.leg.footLine} line={s.line} foot lowDeco={legLow} endDeco={shoe} />
+        <Limb id="legR" x={hx} y={hipY} r={0} {...s.leg} end={s.leg.foot} endLine={s.leg.footLine} line={s.line} foot lowDeco={legLow} endDeco={shoe} />
         <B id="body" y={cy}>
           <ellipse rx={s.body.w / 2} ry={s.body.h / 2} fill={s.body.fill} {...stroke(s.body.line ?? s.line)} />
           {s.body.belly && <ellipse cy={s.body.h * 0.1} rx={s.body.w * 0.3} ry={s.body.h * 0.33} fill={s.body.belly} />}
@@ -71,8 +94,8 @@ export function Biped({ s }: { s: BSpec }) {
         <B id="head" y={headY}>
           <s.Head />
         </B>
-        <Limb id="armL" x={-sx} y={sy} r={18} {...s.arm} end={s.arm.hand} line={s.line} />
-        <Limb id="armR" x={sx} y={sy} r={-18} {...s.arm} end={s.arm.hand} line={s.line} />
+        <Limb id="armL" x={-sx} y={sy} r={18} {...s.arm} end={s.arm.hand} line={s.line} lowDeco={cuff} endDeco={s.Held && <s.Held side={-1} />} />
+        <Limb id="armR" x={sx} y={sy} r={-18} {...s.arm} end={s.arm.hand} line={s.line} lowDeco={cuff} endDeco={s.Held && <s.Held side={1} />} />
         {/* clap spark, at the chest */}
         <B id="spark" y={sy + 17}>
           <path d="M0 -17 v-9 M12 -12 l7 -7 M-12 -12 l-7 -7 M17 0 h8 M-17 0 h-8" stroke="#ffc83a" strokeWidth={4.5} strokeLinecap="round" />

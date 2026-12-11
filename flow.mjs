@@ -2,7 +2,7 @@
 // Starts at the title screen, opens the island and the level, plays every step (with one deliberate
 // mistake where a game allows it) and prints what was saved. Needs the dev server (data-correct marks).
 import { chromium } from 'playwright-core'
-import { mkdirSync, readdirSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 const [url, levelId = 'move-1', outDir = '.shots', saved] = process.argv.slice(2)
 mkdirSync(outDir, { recursive: true }) // screenshots go to a git-ignored folder, not the project root
@@ -159,15 +159,23 @@ const play = {
     await page.waitForSelector('.move-ctl .btn-leaf', { timeout: 60000 }); await click('.move-ctl .btn-leaf')
   },
 }
+// a game added later brings its own robot: flow/<type>.mjs exports default async (tools) => {…}
+const tools = { page, click, shot, sleep, has, pickRounds: (...a) => play.pickRounds(...a) }
+const robot = async (step) => {
+  if (play[step]) return play[step]()
+  const f = new URL(`./flow/${step}.mjs`, import.meta.url)
+  if (existsSync(f)) return (await import(f.href)).default(tools)
+  return play.pickRounds('[data-correct]', '[data-wrong]') // the usual shape: rounds, one marked answer
+}
 let last = ''
-for (let guard = 0; guard < 12; guard++) {
+for (let guard = 0; guard < 14; guard++) {
   const step = (await page.locator('.screen.lesson').getAttribute('class')).match(/step-(\w+)/)[1]
   if (step === 'reward') break
   const n = await page.locator('.steps .on .dot').innerText()
   if (step + n === last) { await sleep(700); continue }
   last = step + n
   await sleep(700); await shot(`${n}-${step}`)
-  await play[step]()
+  await robot(step)
   console.log(`step ${n} ${step} done`)
   await page.waitForFunction((x) => document.querySelector('.steps .on .dot')?.textContent !== x, n, { timeout: 30000 })
 }

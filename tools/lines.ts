@@ -7,6 +7,11 @@ import { ITEMS } from '../src/content/islands'
 import { ACTIONS, BEATS, BEATS_BIG, NUM, VI_SAY } from '../src/content/topics/actions'
 import { BODY, FEELINGS, ROBOT_PARTS, robotNeeds } from '../src/content/topics/body'
 import { NUMBERS, NUM_VI, THINGS } from '../src/content/topics/numbers'
+import { ANIMALS, ANIMALS3, NOISE, article } from '../src/content/topics/animals'
+import { COLORS, MIXES, WHAT_COLOR } from '../src/content/topics/colors'
+import { COUNT_FOOD, FOOD } from '../src/content/topics/food'
+import { HIDERS, PLACES, SHAPES, TOYS } from '../src/content/topics/toys'
+import { CLOTHES, WEATHER } from '../src/content/topics/weather'
 
 type Line = { file: string; text: string; lang: 'en' | 'vi'; voice: 'teach' | 'foxy'; rate?: string }
 const L: Line[] = []
@@ -62,6 +67,92 @@ foxy('e_count', 'Count with me!')
 foxy('e_sing', "Let's sing!")
 foxy('e_yes', 'Yes!')
 
+
+/* ── islands added 2026-12: colours, food, more animals, toys and shapes, weather and clothes ── */
+const sayVi = (s: string) => `${cap(s)}.`
+for (const a of ANIMALS.filter((x) => ANIMALS3.includes(x.id))) {
+  teach(`w_${a.id}`, `${cap(a.en)}.`, '-22%')
+  teach(`s_${a.id}`, a.sentence!)
+  if (NOISE[a.id]) teach(`n_${a.id}`, NOISE[a.id], '-10%')
+  foxy(`f_${a.id}`, a.prompt, '-10%')
+  foxy(`y_${a.id}`, `Yes! It's ${article(a.id)} ${a.id}!`)
+  foxy(`m_${a.id}`, a.move!.en, '-8%')
+  vi(a.id, sayVi(a.vi))
+}
+for (const a of ANIMALS) foxy(`isit_${a.id}`, `Is it ${article(a.id)} ${a.id}?`, '-10%')
+foxy('home_farm', 'It lives on the farm.', '-10%')
+foxy('home_jungle', 'It lives in the jungle.', '-10%')
+foxy('home_water', 'It lives in the water.', '-10%')
+const thing = (x: (typeof FOOD)[number]) => {
+  teach(x.clip.w, `${cap(x.en)}.`, '-22%')
+  teach(x.clip.s!, x.sentence!)
+  if (x.clip.f !== x.clip.s) foxy(x.clip.f, x.prompt, '-10%')
+  vi(x.clip.vi.slice(3), sayVi(x.vi))
+}
+for (const c of COLORS) {
+  thing(c)
+  foxy(c.more!.catch, `Catch the ${c.plural}!`, '-10%')
+  foxy(c.more!.paint, `Color it ${c.en}!`, '-10%')
+}
+for (const w of WHAT_COLOR) foxy(`wc_${w.what}`, `What color is the ${w.en}?`, '-10%')
+for (const [a, b] of MIXES) foxy(`mix_${a}_${b}`, `What do ${a} and ${b} make?`, '-12%')
+const countable = (x: { more?: Record<string, string> }) => /^an? /.test(x.more!.want)
+for (const f of FOOD) {
+  thing(f)
+  foxy(f.more!.catch, `Catch the ${countable(f) || f.en === 'grapes' ? f.plural : f.en}!`, '-10%')
+  foxy(f.more!.feed, `I want ${f.more!.want}, please!`, '-10%')
+  foxy(f.more!.isit, f.en === 'grapes' ? 'Are these grapes?' : `Is it ${countable(f) ? f.more!.want : f.en}?`, '-10%')
+  if (COUNT_FOOD.includes(f.id) && f.plural !== 'apples') foxy(`hm_${f.plural}`, `How many ${f.plural}?`, '-10%')
+}
+for (const t of TOYS) { thing(t); foxy(t.more!.isit, t.en === 'blocks' ? 'Are these blocks?' : `Is it a ${t.en}?`, '-10%') }
+for (const s of SHAPES) { thing(s); foxy(s.more!.catch, `Catch the ${s.plural}!`, '-10%') }
+for (const p of PLACES) { teach(p.clip.w, `${cap(p.en)}.`, '-22%'); teach(p.clip.s!, p.sentence!); vi(p.clip.vi.slice(3), sayVi(p.vi)) }
+for (const h of HIDERS) for (const p of PLACES) foxy(`put_${h}_${p.en}`, `Put the ${TOYS.find((t) => t.id === `toy_${h}`)!.en} ${p.en} the box!`, '-12%')
+for (const w of WEATHER) thing(w)
+for (const c of CLOTHES) { thing(c); foxy(c.more!.puton, `Put on your ${c.en}!`, '-10%') }
+foxy('q_color', 'What color is it?', '-10%')
+foxy('q_what', 'What is it?', '-10%')
+foxy('q_weather', "What's the weather like?", '-12%')
+foxy('q_odd', 'Which one is different?', '-10%')
+foxy('q_wear', 'When do you wear it?', '-12%')
+foxy('q_live', 'Where does it live?', '-12%')
+foxy('q_where', 'Where is it?', '-12%')
+foxy('e_yummy', 'Yummy!')
+foxy('e_bingo', 'Bingo!')
+foxy('e_yesitis', 'Yes, it is!')
+foxy('e_noitisnt', "No, it isn't!")
+foxy('e_peekaboo', 'Peekaboo!')
+foxy('e_splash', 'Splash!')
+foxy('e_spin', 'Spin the wheel!')
+foxy('e_lookgood', 'You look great!')
+foxy('e_fast', 'So fast!')
+vi('learn_thing', 'Mình cùng học từ mới nhé! Bé chạm vào hình để nghe, rồi nói theo Foxy.')
+vi('peekaboo', 'Ú òa! Các bạn đang trốn sau bụi cây. Bé nghe Foxy gọi tên rồi chạm vào đúng bạn nhé!')
+vi('paint', 'Mình cùng tô màu nhé! Bé nghe Foxy nói màu gì rồi chạm vào đúng hũ sơn.')
+vi('whatcolor', 'Bạn này màu gì nhỉ? Bé nhìn kỹ rồi chạm vào đúng màu nhé!')
+vi('mixcolor', 'Mình cùng pha màu nhé! Hai màu trộn vào nhau sẽ ra màu gì? Bé chọn màu đúng nào.')
+vi('catch', 'Trời đang mưa đồ vật kìa! Bé nghe Foxy nói rồi chỉ chạm vào đúng thứ Foxy gọi nhé!')
+vi('feed', 'Bạn ấy đói bụng rồi! Bé nghe xem bạn muốn ăn gì rồi chạm vào đúng món nhé!')
+vi('sort_home', 'Các bạn thú sống ở đâu nhỉ? Bé chạm vào đúng ngôi nhà của từng bạn nhé!')
+vi('sort_color', 'Mình cùng xếp đồ theo màu nhé! Bé nhìn xem đồ vật màu gì rồi chạm vào đúng giỏ.')
+vi('sort_wear', 'Món đồ này mặc khi trời nóng hay trời lạnh nhỉ? Bé chạm vào ông mặt trời hoặc bông tuyết nhé!')
+vi('puzzle', 'Bức hình bị xáo trộn mất rồi! Bé chạm vào hai mảnh để đổi chỗ, ghép lại cho đúng nhé!')
+vi('shapes', 'Chiếc hộp có một cái lỗ. Bé nghe tên hình rồi chọn đúng khối để thả vào nhé!')
+vi('hideseek', 'Bé nghe Foxy nói rồi đặt đồ chơi vào trong hộp, lên trên hộp, hoặc xuống dưới hộp nhé!')
+vi('wheel', 'Bé chạm vào vòng quay để xem thời tiết hôm nay, rồi chọn câu trả lời đúng nhé!')
+vi('dressup', 'Mình cùng mặc đồ cho bạn nhỏ nhé! Bé nghe Foxy nói rồi chạm vào đúng món đồ.')
+vi('dressup_weather', 'Bé xem thời tiết hôm nay thế nào, rồi chọn đồ phù hợp cho bạn nhỏ nhé!')
+vi('readpick', 'Bé nhìn hình rồi chọn đúng chữ nhé! Chạm vào cái loa nếu bé muốn nghe đọc.')
+vi('yesno', 'Foxy hỏi, bé trả lời nhé! Đúng thì bấm Yes, sai thì bấm No.')
+vi('bingo', 'Mình chơi Bingo nhé! Bé nghe Foxy đọc rồi chạm vào đúng hình. Đủ một hàng là thắng!')
+vi('oddone', 'Có một bạn khác với các bạn còn lại. Bé tìm xem bạn nào nhé!')
+vi('quickfire', 'Thử thách thật nhanh! Bé nghe rồi chạm thật nhanh vào hình đúng nhé!')
+vi('howmany_food', 'Có bao nhiêu quả nhỉ? Bé chạm vào từng quả để đếm, rồi chọn số đúng nhé!')
+vi('playroom', 'Đây là góc chơi! Bé chọn trò mình thích rồi chơi thỏa thích nhé!')
+vi('songroom', 'Đây là góc hát! Bé chọn một bài rồi hát và nhảy cùng các bạn nhé!')
+vi('need_net', 'Bài hát này cần có mạng. Bé nhờ ba mẹ bật mạng giúp nhé!')
+vi('try_again', 'Chưa đúng rồi. Bé thử lại nhé!')
+
 vi('learn_act', 'Bé xem bạn nhỏ làm động tác, rồi nói theo nhé!')
 vi('find_act', 'Nghe Foxy nói, rồi chạm vào bạn đang làm đúng nhé!')
 vi('copy', 'Bé đứng dậy, xem bạn làm mẫu rồi làm theo nhé!')
@@ -104,6 +195,7 @@ if (process.argv.includes('--check')) {
   const need = new Set(L.map((l) => l.file))
   for (const i of ITEMS) for (const c of Object.values(i.clip)) if (c) need.add(c)
   for (const i of ITEMS) if (i.move) need.add(i.move.clip)
+  for (const i of ITEMS) for (const c of Object.values(i.more ?? {})) if (/^[a-z]+_[a-z0-9_]+$/.test(c)) need.add(c)
   const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : /\.tsx?$/.test(e.name) ? [join(d, e.name)] : []))
   for (const f of walk('src')) {
     const src = readFileSync(f, 'utf8')

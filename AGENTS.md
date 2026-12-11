@@ -24,7 +24,7 @@ App học tiếng Anh cho bé 4–8 tuổi (gia đình người Việt). React 1
 
 ## Cách làm việc
 
-- Giao từng đảo một; người dùng xem bản publish rồi mới sang đảo kế.
+- Giao từng đảo một; người dùng xem bản publish rồi mới sang đảo kế. (Ngoại lệ đã qua: đợt 2026-12-11 người dùng cho làm hết các đảo còn lại một mạch.)
 - Xong việc nghĩa là: `npx tsc -b` sạch, `npm run audio:check` ổn, `node flow.mjs` chơi hết các cấp bị ảnh hưởng không lỗi console, đã nhìn ảnh chụp ở cỡ tablet và điện thoại, `npm run build` được, đã publish.
 - Agent không nghe được âm thanh. Luôn nói rõ với người dùng phần nào chưa nghe thử.
 - Ảnh chụp kiểm tra để trong `.shots/` (đã git-ignore), không để ở gốc dự án.

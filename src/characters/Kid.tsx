@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react'
 import { B } from '../rig/Rig'
-import type { BSpec } from './Biped'
-import { Blush, Eyes, Mouth, Shine, stroke } from './parts'
+import type { Animator } from '../rig/core'
+import { type BSpec, Wearing, useWorn } from './Biped'
+import { Blush, Eyes, Mouth, Shine, Tube, stroke } from './parts'
+
+export { Wearing }
 
 /* The child's companion: a boy and a girl built on the same skeleton as Foxy, so every
    body action (sit, clap, turn around, touch your toes…) is real joint movement. */
@@ -37,6 +40,172 @@ const Back = ({ children }: { children?: ReactNode }) => (
     {children}
   </B>
 )
+
+/* ───────────── clothes ─────────────
+   `<Wearing items={['clo_hat', 'clo_coat']}>` round the companion puts these on. Every garment is drawn inside the bone
+   it belongs to (hat: head · scarf, T-shirt, dress, coat, shorts: torso + limb colours · cuffs: lower arms · socks, boots:
+   lower legs · shoes: feet · umbrella: right hand), so it follows every pose. With nothing worn the drawing is unchanged. */
+export const CLO = {
+  hat: ['#ffd866', '#c98a1a'], ribbon: ['#ff5d7a', '#c2334f'], coat: ['#2fb3a0', '#167567'], fur: ['#fff3d6', '#d1ad6a'], tee: ['#ff8a3d', '#c2541a'],
+  shorts: ['#4fc15a', '#2a8a3a'], shoes: ['#3b9eff', '#1f5fbd'], socks: ['#f0455a', '#b02a3c'], dress: ['#a97bff', '#6a45c8'], boots: ['#ffd23d', '#c98a00'],
+  brolly: ['#ff6fa5', '#c9457c'], scarf: ['#f0455a', '#b02a3c'],
+} as const
+const useOn = () => {
+  const w = useWorn()
+  return (c: string) => w.includes(`clo_${c}`)
+}
+const look = (kid: 'boy' | 'girl'): NonNullable<BSpec['look']> => (w) => {
+  const on = (c: string) => w.includes(`clo_${c}`)
+  const top = on('coat') ? CLO.coat : on('dress') ? CLO.dress : on('tshirt') ? CLO.tee : null
+  const arm: Partial<BSpec['arm']> = on('coat') ? { fill: CLO.coat[0], low: CLO.coat[0], upLine: CLO.coat[1], lowLine: CLO.coat[1] } : top ? { fill: top[0], upLine: top[1] } : {}
+  const leg: Partial<BSpec['leg']> = on('shorts') ? { fill: CLO.shorts[0], upLine: CLO.shorts[1] } : on('dress') && kid === 'boy' ? { fill: S, upLine: SL } : {}
+  if (on('boots')) Object.assign(leg, { low: CLO.boots[0], lowLine: CLO.boots[1], foot: CLO.boots[0], footLine: CLO.boots[1] })
+  else {
+    if (on('socks')) Object.assign(leg, { low: CLO.socks[0], lowLine: CLO.socks[1] })
+    if (on('shoes')) Object.assign(leg, { foot: CLO.shoes[0], footLine: CLO.shoes[1] })
+  }
+  return { body: top ? { fill: top[0], line: top[1] } : {}, arm, leg }
+}
+/** a band across the torso (an ellipse 25 × 27) between two heights */
+const band = (y0: number, y1: number) => {
+  const hw = (y: number) => (23.3 * Math.sqrt(1 - (y / 25.3) ** 2)).toFixed(1)
+  return `M-${hw(y0)} ${y0} Q0 ${y0 + 2.5} ${hw(y0)} ${y0} L${hw(y1)} ${y1} Q0 ${y1 + 2.5} -${hw(y1)} ${y1}Z`
+}
+const DOTS: [number, number][] = [[-12, -9], [11, -13], [2, -1], [-19, 20], [-5, 29], [10, 21], [23, 31], [-27, 36], [0, 15], [15, 38], [-12, 40]]
+function Torso({ kid }: { kid: 'boy' | 'girl' }) {
+  const on = useOn()
+  const dressed = on('coat') || on('dress') || on('tshirt')
+  const fy = kid === 'boy' ? -5 : -8
+  return (
+    <>
+      <rect x={-7} y={-39} width={14} height={15} rx={5} fill={S} {...stroke(SL)} />
+      {on('shorts') ? (
+        <>
+          <path d="M-24.1 7 A25 27 0 0 0 24.1 7 Q0 13 -24.1 7Z" fill={CLO.shorts[0]} {...stroke(CLO.shorts[1])} />
+          <path d="M-21.5 11.5 Q0 17 21.5 11.5" fill="none" {...stroke('#d8f7c8', 2.4)} />
+        </>
+      ) : on('dress') ? null : kid === 'boy' ? (
+        <path d="M-24.1 7 A25 27 0 0 0 24.1 7 Q0 13 -24.1 7Z" fill={BS.p} {...stroke(BS.pl)} />
+      ) : (
+        <path d="M-23 5 Q0 10 23 5 L31 28 Q0 38 -31 28Z" fill={GS.p} {...stroke(GS.pl)} />
+      )}
+      {on('tshirt') && !on('dress') && !on('coat') && <path d={`${band(-14, -9)} ${band(-4, 1)}`} fill="#fff6e0" />}
+      {on('dress') && (
+        <>
+          <path d="M-23 3 Q0 8 23 3 L35 37 Q0 47 -35 37Z" fill={CLO.dress[0]} {...stroke(CLO.dress[1])} />
+          {!on('coat') && DOTS.map(([x, y]) => <circle key={`${x} ${y}`} cx={x} cy={y} r={2.3} fill="#fff" opacity={0.9} />)}
+          <path d="M-23.6 1 Q0 6 23.6 1 L24.4 7 Q0 12 -24.4 7Z" fill={CLO.ribbon[0]} {...stroke(CLO.ribbon[1], 2)} />
+        </>
+      )}
+      {on('coat') && (
+        <>
+          <path d="M-25 -3 L-30 26 Q0 35 30 26 L25 -3Z" fill={CLO.coat[0]} />
+          <path d="M-25.2 -1 L-30 26 Q0 35 30 26 L25.2 -1" fill="none" {...stroke(CLO.coat[1])} />
+          <path d="M-27 21.5 Q0 30 27 21.5" fill="none" {...stroke('#55cdbb', 2.4)} />
+        </>
+      )}
+      <Shine cx={-9} cy={-15} rx={8} ry={3.5} />
+      <B id="front" y={fy}>
+        {!dressed && (kid === 'boy' ? <path d={star} fill="#ffd34d" {...stroke('#d99a00', 2)} /> : <path d={heart} fill="#fff" {...stroke(GS.l, 2)} />)}
+        {dressed && (
+          <g transform={`translate(0 ${-fy})`}>
+            {on('coat') ? (
+              <>
+                <path d="M0 -17 V31" fill="none" {...stroke(CLO.coat[1], 2.6)} />
+                {[-7, 4, 15].map((y) => <circle key={y} cx={6.5} cy={y} r={2.8} fill="#ffd34d" {...stroke('#d99a00', 1.6)} />)}
+                <path d="M-21 11 h10 M13 11 h8" fill="none" {...stroke(CLO.coat[1], 2.6)} />
+              </>
+            ) : on('dress') ? (
+              <>
+                <path d="M0 5.5 l-8 -5 v10z M0 5.5 l8 -5 v10z" fill="#ffd34d" {...stroke('#d99a00', 1.8)} />
+                <circle cy={5.5} r={2.8} fill="#ffd34d" {...stroke('#d99a00', 1.8)} />
+              </>
+            ) : null}
+          </g>
+        )}
+      </B>
+      {on('coat') && <path d="M-18 -28 Q0 -17 18 -28 L20.5 -19.5 Q0 -7 -20.5 -19.5Z" fill={CLO.fur[0]} {...stroke(CLO.fur[1], 2.6)} />}
+      {on('scarf') && (
+        <>
+          <path d="M4 -18 L17 -20 L21.5 7 L8 9Z" fill={CLO.scarf[0]} {...stroke(CLO.scarf[1])} />
+          <path d="M7.5 0 L20 -2" fill="none" {...stroke('#fff', 3)} />
+          <path d="M-19 -30 Q0 -20 19 -30 L21 -20 Q0 -9 -21 -20Z" fill={CLO.scarf[0]} {...stroke(CLO.scarf[1])} />
+          <path d="M-11 -25 l-.6 8 M0 -23.5 v8 M11 -25 l.6 8" fill="none" {...stroke('#fff', 3)} />
+        </>
+      )}
+    </>
+  )
+}
+function Hat() {
+  if (!useOn()('hat')) return null
+  return (
+    <g transform="rotate(-5)">
+      <ellipse cy={-25} rx={53} ry={11.5} fill={CLO.hat[0]} {...stroke(CLO.hat[1])} />
+      <path d="M-29 -27 C-29 -66 29 -66 29 -27 Q0 -18 -29 -27Z" fill={CLO.hat[0]} {...stroke(CLO.hat[1])} />
+      <path d="M-28.8 -31 Q0 -22 28.8 -31 L28 -39 Q0 -30.5 -28 -39Z" fill={CLO.ribbon[0]} {...stroke(CLO.ribbon[1], 2.2)} />
+      <path d="M19 -31 l-9 -7 l1 13z M19 -31 l9 -8 l1 13z" fill={CLO.ribbon[0]} {...stroke(CLO.ribbon[1], 2.2)} />
+      <Shine cx={-12} cy={-50} rx={10} ry={4} />
+      <path d="M-40 -22 q8 4 18 5 M24 -17 q10 -1 17 -5" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" opacity={0.5} />
+    </g>
+  )
+}
+function ArmLow() {
+  if (!useOn()('coat')) return null
+  return <rect x={-8.2} y={7.5} width={16.4} height={7} rx={3.2} fill={CLO.fur[0]} {...stroke(CLO.fur[1], 2)} />
+}
+function LegLow() {
+  const on = useOn()
+  if (on('boots')) return <rect x={-9} y={5.5} width={18} height={4.6} rx={2.3} fill="#ffe894" {...stroke(CLO.boots[1], 1.8)} />
+  if (on('socks')) return <path d="M-7.5 7.2 h15 v2.4 h-15z M-7.5 11.4 h15 v2.4 h-15z" fill="#fff" />
+  return null
+}
+function Foot() {
+  const on = useOn()
+  if (on('boots')) return (
+    <>
+      <ellipse cy={18.5} rx={13} ry={7.6} fill={CLO.boots[0]} {...stroke(CLO.boots[1])} />
+      <path d="M-12 21.5 Q0 29.6 12 21.5 Q0 25.4 -12 21.5Z" fill="#f0a020" {...stroke(CLO.boots[1], 1.6)} />
+      <Shine cx={-5} cy={15} rx={4} ry={1.8} />
+    </>
+  )
+  if (on('shoes')) return (
+    <>
+      <ellipse cy={18} rx={12.6} ry={7.4} fill={CLO.shoes[0]} {...stroke(CLO.shoes[1])} />
+      <path d="M-11.6 20.5 Q0 28.8 11.6 20.5 Q0 24.4 -11.6 20.5Z" fill="#fff" {...stroke(CLO.shoes[1], 1.6)} />
+      <ellipse cy={20} rx={5} ry={2.4} fill="#fff" />
+      <path d="M-3.5 13.8 h7 M-3 16.2 h6" fill="none" {...stroke('#fff', 1.7)} />
+    </>
+  )
+  return null
+}
+/* The umbrella is drawn upright for the arm pose of holdAnim() (hand frame turned -165°), leaning a little over the head. */
+const RIBS = [-62, -37, -12, 12, 37, 62]
+export const Umbrella = () => (
+  <>
+    <Tube d="M0 4 v9 a6 6 0 0 0 12 0" w={4.2} fill="#ffd34d" line="#d99a00" sw={1.8} />
+    <Tube d="M0 2 V-104" w={3} fill="#c9d1e4" line="#6d7896" sw={1.8} />
+    {RIBS.slice(0, 5).map((x, i) => {
+      const x2 = RIBS[i + 1]
+      return <path key={x} d={`M0 -143 Q${x * 0.96} -139 ${x} -100 Q${(x + x2) / 2} -112 ${x2} -100 Q${x2 * 0.96} -139 0 -143Z`} fill={i % 2 ? '#fff6fa' : CLO.brolly[0]} {...stroke(CLO.brolly[1], 3)} />
+    })}
+    <path d="M0 -143 v-7" fill="none" {...stroke(CLO.brolly[1], 4.5)} />
+    <Shine cx={-30} cy={-128} rx={11} ry={4} r={-32} />
+  </>
+)
+function Held({ side }: { side: -1 | 1 }) {
+  const on = useOn()
+  return side === 1 && on('umbrella') ? <g transform="rotate(157)"><Umbrella /></g> : null
+}
+/** The arm pose for holding the umbrella up, laid over any action: wrap the kid's animator with it while the umbrella is worn. */
+export const holdAnim = (base: Animator): Animator => (t, at, action) => {
+  const p = base(t, at, action)
+  p.armR = { r: -62 + Math.sin(t * 1.7) * 1.5 }
+  p.armR_low = { r: -85 }
+  p.armR_end = {}
+  return p
+}
+const WEAR = { ArmLow, Held, LegLow, Foot }
+
 const star = 'M0 -9 l2.7 5.6 6.1 .8 -4.5 4.2 1.1 6 -5.4 -3 -5.4 3 1.1 -6 -4.5 -4.2 6.1 -.8z'
 const heart = 'M0 7 c-13 -9 -8 -17 0 -11 c8 -6 13 2 0 11z'
 
@@ -48,14 +217,8 @@ export const boy: BSpec = {
   arm: { len: 40, w: 13, fill: BS.f, hand: S, low: S, upLine: BS.l },
   leg: { len: 30, w: 15, fill: BS.p, foot: '#ff5d5d', low: S, footLine: '#b93030', upLine: BS.pl },
   headUp: 42,
-  BodyDeco: () => (
-    <>
-      <rect x={-7} y={-39} width={14} height={15} rx={5} fill={S} {...stroke(SL)} />
-      <path d="M-24.1 7 A25 27 0 0 0 24.1 7 Q0 13 -24.1 7Z" fill={BS.p} {...stroke(BS.pl)} />
-      <Shine cx={-9} cy={-15} rx={8} ry={3.5} />
-      <B id="front" y={-5}><path d={star} fill="#ffd34d" {...stroke('#d99a00', 2)} /></B>
-    </>
-  ),
+  BodyDeco: () => <Torso kid="boy" />,
+  look: look('boy'), ...WEAR,
   Head: () => (
     <>
       <Skull />
@@ -64,6 +227,7 @@ export const boy: BSpec = {
       <path d="M-24 -30 q10 -9 24 -8" fill="none" stroke="#5a433d" strokeWidth={3.5} strokeLinecap="round" />
       <Face />
       <Back />
+      <Hat />
     </>
   ),
 }
@@ -89,14 +253,8 @@ export const girl: BSpec = {
   arm: { len: 40, w: 13, fill: GS.f, hand: S, low: S, upLine: GS.l },
   leg: { len: 30, w: 15, fill: S, foot: '#ffc83a', low: '#fff', footLine: '#d18a00' },
   headUp: 42,
-  BodyDeco: () => (
-    <>
-      <rect x={-7} y={-39} width={14} height={15} rx={5} fill={S} {...stroke(SL)} />
-      <path d="M-23 5 Q0 10 23 5 L31 28 Q0 38 -31 28Z" fill={GS.p} {...stroke(GS.pl)} />
-      <Shine cx={-9} cy={-15} rx={8} ry={3.5} />
-      <B id="front" y={-8}><path d={heart} fill="#fff" {...stroke(GS.l, 2)} /></B>
-    </>
-  ),
+  BodyDeco: () => <Torso kid="girl" />,
+  look: look('girl'), ...WEAR,
   Head: () => (
     <>
       <Pigtails />
@@ -105,6 +263,7 @@ export const girl: BSpec = {
       <path d="M-22 -32 q12 -9 26 -7" fill="none" stroke="#5a433d" strokeWidth={3.5} strokeLinecap="round" />
       <Face />
       <Back />
+      <Hat />
     </>
   ),
 }

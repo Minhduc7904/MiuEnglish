@@ -3,6 +3,8 @@ import { Art } from '../components/Art'
 import { KidFigure } from '../components/KidFigure'
 import { Coach, Icon, type Mood } from '../components/ui'
 import { Hands, Thing } from '../characters/props'
+import { ThingSvg } from '../characters/things'
+import { COUNT_FOOD } from '../content/topics/food'
 import { spotsOf } from '../characters/kidParts'
 import { hasItem, item } from '../content/islands'
 import { NUM_EN, THINGS } from '../content/topics/numbers'
@@ -11,7 +13,7 @@ import { actions } from '../lib/store'
 import { E, RoundDots, type StepProps, mark, pick, reward, shuffle, useAlive, wait } from './shared'
 
 /* "How many apples?" Tap each thing to count it aloud, then choose the number. */
-type Round = { n: number; what: string; kind: 'thing' | 'part' | 'fingers' }
+type Round = { n: number; what: string; kind: 'thing' | 'part' | 'fingers'; thing?: string }
 const ANIMAL: Record<string, 'duck' | 'cat'> = { ducks: 'duck', cats: 'cat' }
 const near = (n: number, max: number) => {
   const c = shuffle([n - 2, n - 1, n + 1, n + 2].filter((x) => x >= 1 && x <= Math.max(max, 3))).slice(0, 2)
@@ -23,6 +25,10 @@ export function HowMany({ items, act, onDone, miss }: StepProps) {
       const parts: Round[] = shuffle([{ n: 2, what: 'eyes', kind: 'part' as const }, { n: 1, what: 'nose', kind: 'part' as const }, { n: 2, what: 'ears', kind: 'part' as const }, { n: 2, what: 'hands', kind: 'part' as const }]).slice(0, 3)
       return [...parts, { n: pick([3, 4, 5]), what: 'fingers', kind: 'fingers' }, { n: pick([6, 7, 8, 9, 10]), what: 'fingers', kind: 'fingers' }]
     }
+    if (act.set === 'food') {
+      const food = shuffle(COUNT_FOOD.map(item))
+      return shuffle([1, 2, 3, 4, 5]).slice(0, act.n ?? 4).map((n, i) => ({ n, what: food[i % food.length].plural!, kind: 'thing' as const, thing: food[i % food.length].id }))
+    }
     const kinds = shuffle([...THINGS])
     return shuffle(items).slice(0, act.n ?? 5).map((it, i) => ({ n: it.n!, what: kinds[i % kinds.length], kind: 'thing' as const }))
   }, [items, act])
@@ -32,7 +38,7 @@ export function HowMany({ items, act, onDone, miss }: StepProps) {
   const [won, setWon] = useState(false)
   const alive = useAlive()
   const q = rounds[r]
-  const max = act.set === 'body' ? 10 : Math.max(...items.map((i) => i.n ?? 0))
+  const max = act.set === 'body' ? 10 : act.set === 'food' ? 5 : Math.max(...items.map((i) => i.n ?? 0))
   const opts = useMemo(() => near(q.n, max), [r]) // eslint-disable-line
   const tilt = useMemo(() => Array.from({ length: 12 }, () => Math.round(Math.random() * 16 - 8)), [r])
   const clip = `hm_${q.what}`
@@ -40,7 +46,7 @@ export function HowMany({ items, act, onDone, miss }: StepProps) {
 
   useEffect(() => {
     setCounted([]); setWrong([]); setWon(false)
-    play(r === 0 && vi(act.set === 'body' ? 'howmany_body' : 'howmany'), clip)
+    play(r === 0 && vi(act.set === 'body' ? 'howmany_body' : act.set === 'food' ? 'howmany_food' : 'howmany'), clip)
   }, [r]) // eslint-disable-line
 
   const count = (i: number) => {
@@ -83,7 +89,7 @@ export function HowMany({ items, act, onDone, miss }: StepProps) {
             <div className={`things n${q.n > 6 ? 'many' : 'few'}`} key={r}>
               {Array.from({ length: q.n }, (_, i) => (
                 <button key={i} type="button" className={`thing ${counted.includes(i) ? 'on' : ''}`} style={{ rotate: `${tilt[i]}deg` }} onClick={() => count(i)} aria-label={`${q.what} ${i + 1}`}>
-                  {ANIMAL[q.what] ? <Art art={{ k: 'animal', id: ANIMAL[q.what] }} still={!counted.includes(i)} action={counted.includes(i) ? 'cheer' : undefined} /> : <svg viewBox="-32 -34 64 78" aria-hidden><Thing kind={q.what} tone={i} /></svg>}
+                  {ANIMAL[q.what] ? <Art art={{ k: 'animal', id: ANIMAL[q.what] }} still={!counted.includes(i)} action={counted.includes(i) ? 'cheer' : undefined} /> : q.thing ? <ThingSvg id={q.thing} /> : <svg viewBox="-32 -34 64 78" aria-hidden><Thing kind={q.what} tone={i} /></svg>}
                   {badge(i)}
                 </button>
               ))}

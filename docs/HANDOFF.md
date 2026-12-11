@@ -1,29 +1,43 @@
 # Bàn giao
 
-Cập nhật lần cuối: 2026-12-09. Ai làm phiên sau thì sửa file này trước khi kết thúc.
+Cập nhật lần cuối: 2026-12-11. Ai làm phiên sau thì sửa file này trước khi kết thúc.
 
 ## Trạng thái
+
+Cả 9 đảo × 3 cấp (27 cấp) đều chơi được; không còn cấp `soon`. Thêm hai màn ngoài bản đồ: **Góc chơi** (`screens/Play.tsx`) và **Góc hát** (`screens/Songs.tsx`, 45 bài).
 
 | Đảo | ★ | ★★ | ★★★ |
 |---|---|---|---|
 | 1. Move Your Body | xong | xong | xong |
 | 2. Numbers | xong | xong | xong |
-| 3. Animals | xong | xong | **chưa làm** |
+| 3. Animals | xong | xong (+ peekaboo) | xong: 8 con mới, peekaboo, sort (nơi sống), puzzle, Old MacDonald |
 | 4. My Body & Feelings | xong | xong | xong |
-| 5. Colors | chưa làm | chưa làm | chưa làm |
-| 6. Yummy Food | chưa làm | chưa làm | chưa làm |
-| 7. Toys & Shapes | chưa làm | chưa làm | chưa làm |
-| 8. Weather & Clothes | chưa làm | chưa làm | chưa làm |
-| 9. Treasure Review | xong (find + match) | chưa làm | chưa làm |
+| 5. Colors | learn, find, balloonPop, paint | learn, catch, whatColor, balloonPop, hát | learn, mixColor, sort (màu), readPick, find |
+| 6. Yummy Food | learn, feed, howMany, balloonPop | learn, catch, find, feed, hát | learn, bingo, readPick, balloonPop |
+| 7. Toys & Shapes | learn, find, peekaboo, balloonPop | learn, shapeSorter, catch, find, hát | learn, hideSeek (in/on/under), puzzle, readPick |
+| 8. Weather & Clothes | learn, weatherWheel, find, hát | learn, dressUp, balloonPop, find | learn, dressUp theo thời tiết, sort (nóng–lạnh), readPick, hát |
+| 9. Treasure Review | find, balloonPop | bingo, oddOne, balloonPop | quickfire, yesNo, readPick |
 
-Nội dung từng cấp nằm trong `src/content/islands.ts`. Cấp chưa làm có `soon: true`.
+Nội dung từng cấp nằm trong `src/content/islands.ts`.
 
 Bản đang publish: artifact `dedcb13d-c0e8-4b01-8899-372695d05c5c`, <https://claude.ai/artifact/UXA9NifxhzhSoKVvMfKArF> (riêng tư, chỉ chủ sở hữu xem được).
 
-## Việc kế tiếp (theo kế hoạch gốc)
+## Đợt 2026-12-11 (làm một mạch, người dùng cho phép)
 
-1. **Animals ★★★**: rabbit, horse, sheep, chicken, tiger, bear, mouse, giraffe; "Can it fly?", "Where does it live?"; trò mới `sort` (nơi sống), `puzzle`; bài "Old MacDonald". Xem B4 trong [plan-goc.md](plan-goc.md). Khi làm xong cũng nên xem lại ★ và ★★ của Animals: kế hoạch có `sound`, `peekaboo`, `yesNo` nhưng hiện mới chỉ có learn/find/copyMe/match.
-2. Colors → Food → Toys & Shapes → Weather & Clothes → Review ★★, ★★★.
+Người dùng chốt: mở hết các đảo còn lại trong một đợt (không chờ duyệt từng đảo), thêm Góc chơi, thêm nhiều bài hát YouTube, Miu đang tập đọc (nên cấp ★★★ có `readPick`). Phần việc được chia cho 7 subagent chạy song song rồi phiên chính ghép; quy ước chung của đợt nằm ở các file `src/styles/<đảo>.css` và trò mẫu `activities/Peekaboo.tsx`.
+
+- 17 loại trò mới: `peekaboo, paint, whatColor, mixColor, catch, feed, sort, puzzle, shapeSorter, hideSeek, weatherWheel, dressUp, readPick, yesNo, bingo, oddOne, quickfire`. Tất cả chỉ dùng **chạm**, thiết kế cho điện thoại dọc trước.
+- Từ mới: 11 màu, 14 món ăn, 10 đồ chơi, 6 hình, 3 vị trí (in/on/under), 7 từ thời tiết, 10 món quần áo, 8 con vật. Khoảng 470 clip giọng đọc mới.
+- Hình đồ vật: thư viện clay `src/characters/things/` (`THING[id]`). 8 con vật mới là rig có khớp thật (`characters/more.tsx`). Bạn nhỏ mặc được quần áo (`<Wearing>` trong `Biped.tsx`/`Kid.tsx`, đồ gắn vào xương).
+- Sửa lỗi gốc của các lần robot treo ngẫu nhiên: trong `lib/audio.ts`, clip bị một lệnh `play()` mới ngắt thì không bao giờ resolve, nên `await play()` treo. Giờ `cut()` resolve clip đang phát dở.
+
+## Việc kế tiếp
+
+1. **Người dùng nghe và duyệt**: toàn bộ giọng đọc mới, danh sách 45 bài hát (do agent chọn, chưa ai duyệt), thử tiếng hát trên iPhone.
+2. Từ thời tiết ở bước Làm quen đều dùng cảnh `meadow`; có thể vẽ cảnh riêng (mưa, tuyết).
+3. Con vật mới chưa có ảnh thật (`photo` trống) và 4 con (rabbit, giraffe, mouse, bear) không có tiếng kêu.
+4. Chưa làm so với kế hoạch gốc: `story`, `build` theo chủ đề, tô màu theo số, "Can it fly?".
+5. Lời chạy theo nhạc cho bản có tiếng hát (cần phụ đề có mốc thời gian).
 
 ## Thay đổi theo sở thích của Miu (2026-12-09)
 
@@ -32,6 +46,11 @@ Chi tiết trong [miu.md](miu.md). Tóm tắt: bước hát giờ phát video c�
 Người dùng tự triển khai app ở `miuenglish.vercel.app` (agent không có quyền triển khai lên đó) và Miu dùng iPhone màn dọc.
 
 ## Chưa kiểm chứng
+- **Đợt 2026-12-11, chưa ai nghe bằng tai**: khoảng 470 clip giọng đọc mới (tiếng Anh edge-tts, tiếng Việt VieNeu), mọi bài hát mới, hai bản karaoke dự phòng mới (`twinkle`, `row`).
+- **Danh sách bài hát do agent chọn**: 45 bài trong Góc hát, id nào cũng đã kiểm qua oEmbed (kênh Super Simple Songs / Noodle & Pals) và 12 bài đã phát được trong Chromium không màn hình, nhưng người dùng chưa duyệt nội dung từng bài. 41 bài chỉ có video: mất mạng thì hiện thẻ "Bài hát này cần có mạng" (Thử lại / Bỏ qua). Chưa thêm vì không kiểm được id: The Bath Song, Yes Yes Vegetables, Who Took The Cookie, Hickory Dickory Dock.
+- Karaoke dự phòng mới: `twinkle` chép từ bản LilyPond ở <https://en.wikipedia.org/wiki/Twinkle,_Twinkle,_Little_Star>, `row` từ <https://en.wikipedia.org/wiki/Row,_Row,_Row_Your_Boat> (lấy ngày 2026-12-11); hợp âm do agent thêm.
+- Trò mới mới chỉ được robot chơi và xem ảnh chụp ở 390×800 và 1180×820; chưa có ai chơi bằng tay trên iPhone thật. Chưa xem ở màn ngang thấp.
+- Góc chơi cho sticker và SRS cả với từ bé chưa học trong cấp nào (khi bé chưa có sticker thì trò dùng chủ đề mặc định). Người dùng chưa phản hồi về điểm này.
 - **Tiếng hát lấy từ khung YouTube ẩn** (`SongSound` trong `components/YouTube.tsx`): khung phát trong suốt nằm đè lên nút "Hát nào!" / "Go!" để cú chạm của bé rơi vào chính khung phát (điện thoại chỉ cho phát khi chạm trực tiếp). Đã chạy được trên Chromium máy tính; **chưa thử trên iPhone**. Rủi ro đã báo người dùng: điều khoản của YouTube yêu cầu khung phát phải nhìn thấy được, nên cách này có thể bị YouTube chặn bất cứ lúc nào; khi đó còn nút Karaoke.
 - **Lời không chạy theo nhạc ở bản có tiếng hát**: app không có mốc thời gian của bản thu, nên chỉ hiện "Sing along!" và hoạt hình nhảy chung, chưa khớp từng câu. Muốn khớp cần file phụ đề có mốc thời gian của từng video; lần thử tải phụ đề bằng yt-dlp đã bị hệ thống quyền chặn, cần người dùng cho phép hoặc tự cung cấp.
 - Freeze dance bằng video: đã chạy đủ 3 vòng (phát, tự dừng, phát tiếp) trên Chromium máy tính. Trên iPhone, lệnh phát tiếp có thể bị chặn vì không phải cú chạm trực tiếp vào video; khi đó bé phải bấm lại vào video (app đang ở trạng thái chờ nên vẫn chơi tiếp được).
@@ -57,7 +76,9 @@ Người dùng tự triển khai app ở `miuenglish.vercel.app` (agent không c
 
 ## Khác với kế hoạch gốc
 
+- Đợt 2026-12-11: bỏ `story`; mọi trò kéo thả đổi thành chạm (Miu dùng iPhone dọc); Animals ★★★ dùng "Where does it live?" (chưa có "Can it fly?"); Review không còn `match`.
+
 - "Which has **fewer**?" thay cho "less".
 - Thứ tự mở khóa: Move → Numbers → Animals → My Body → Review. Bé mới phải xong Numbers ★ mới mở Animals ★; dữ liệu cũ (`done: {pets: 3}`) được chuyển thành `animals-1`, `animals-2` nên không bị khóa lại.
 - Tay bạn nhỏ giãn dài kiểu hoạt hình khi chạm đầu, tóc, ngón chân (tay đúng tỉ lệ không với tới).
-- Giọng đọc được gộp thành 5 gói mp3 vì artifact giới hạn 512 file mỗi bản và không nhận đuôi `.bin`.
+- Giọng đọc được gộp thành 9 gói mp3 vì artifact giới hạn 512 file mỗi bản và không nhận đuôi `.bin`.

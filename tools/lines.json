@@ -2348,6 +2348,3201 @@
   "rate": "-5%"
  },
  {
+  "file": "w_rabbit",
+  "text": "Rabbit.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_rabbit",
+  "text": "This is a rabbit.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_rabbit",
+  "text": "Find the rabbit!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "y_rabbit",
+  "text": "Yes! It's a rabbit!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "m_rabbit",
+  "text": "Hop like a rabbit!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vi_rabbit",
+  "text": "Con thỏ.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_horse",
+  "text": "Horse.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_horse",
+  "text": "This is a horse.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "n_horse",
+  "text": "Neigh!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-10%"
+ },
+ {
+  "file": "f_horse",
+  "text": "Find the horse!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "y_horse",
+  "text": "Yes! It's a horse!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "m_horse",
+  "text": "Gallop like a horse!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vi_horse",
+  "text": "Con ngựa.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_sheep",
+  "text": "Sheep.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_sheep",
+  "text": "This is a sheep.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "n_sheep",
+  "text": "Baa! Baa!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-10%"
+ },
+ {
+  "file": "f_sheep",
+  "text": "Find the sheep!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "y_sheep",
+  "text": "Yes! It's a sheep!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "m_sheep",
+  "text": "Walk like a sheep!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vi_sheep",
+  "text": "Con cừu.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_chicken",
+  "text": "Chicken.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_chicken",
+  "text": "This is a chicken.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "n_chicken",
+  "text": "Cluck, cluck!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-10%"
+ },
+ {
+  "file": "f_chicken",
+  "text": "Find the chicken!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "y_chicken",
+  "text": "Yes! It's a chicken!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "m_chicken",
+  "text": "Walk like a chicken!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vi_chicken",
+  "text": "Con gà.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_tiger",
+  "text": "Tiger.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_tiger",
+  "text": "This is a tiger.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "n_tiger",
+  "text": "Roar!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-10%"
+ },
+ {
+  "file": "f_tiger",
+  "text": "Find the tiger!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "y_tiger",
+  "text": "Yes! It's a tiger!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "m_tiger",
+  "text": "Roar like a tiger!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vi_tiger",
+  "text": "Con hổ.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_bear",
+  "text": "Bear.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_bear",
+  "text": "This is a bear.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "n_bear",
+  "text": "Grr!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-10%"
+ },
+ {
+  "file": "f_bear",
+  "text": "Find the bear!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "y_bear",
+  "text": "Yes! It's a bear!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "m_bear",
+  "text": "Walk like a bear!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vi_bear",
+  "text": "Con gấu.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_mouse",
+  "text": "Mouse.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_mouse",
+  "text": "This is a mouse.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "n_mouse",
+  "text": "Squeak, squeak!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-10%"
+ },
+ {
+  "file": "f_mouse",
+  "text": "Find the mouse!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "y_mouse",
+  "text": "Yes! It's a mouse!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "m_mouse",
+  "text": "Run like a mouse!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vi_mouse",
+  "text": "Con chuột.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_giraffe",
+  "text": "Giraffe.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_giraffe",
+  "text": "This is a giraffe.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_giraffe",
+  "text": "Find the giraffe!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "y_giraffe",
+  "text": "Yes! It's a giraffe!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "m_giraffe",
+  "text": "Walk tall like a giraffe!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vi_giraffe",
+  "text": "Hươu cao cổ.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "isit_cat",
+  "text": "Is it a cat?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_dog",
+  "text": "Is it a dog?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_duck",
+  "text": "Is it a duck?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_cow",
+  "text": "Is it a cow?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_pig",
+  "text": "Is it a pig?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_bird",
+  "text": "Is it a bird?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_fish",
+  "text": "Is it a fish?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_frog",
+  "text": "Is it a frog?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_monkey",
+  "text": "Is it a monkey?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_lion",
+  "text": "Is it a lion?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_elephant",
+  "text": "Is it an elephant?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_rabbit",
+  "text": "Is it a rabbit?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_horse",
+  "text": "Is it a horse?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_sheep",
+  "text": "Is it a sheep?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_chicken",
+  "text": "Is it a chicken?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_tiger",
+  "text": "Is it a tiger?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_bear",
+  "text": "Is it a bear?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_mouse",
+  "text": "Is it a mouse?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_giraffe",
+  "text": "Is it a giraffe?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "home_farm",
+  "text": "It lives on the farm.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "home_jungle",
+  "text": "It lives in the jungle.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "home_water",
+  "text": "It lives in the water.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_col_red",
+  "text": "Red.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_col_red",
+  "text": "It's red.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_col_red",
+  "text": "Show me red!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_col_red",
+  "text": "Màu đỏ.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_col_red",
+  "text": "Catch the red stars!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "paint_red",
+  "text": "Color it red!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_col_blue",
+  "text": "Blue.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_col_blue",
+  "text": "It's blue.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_col_blue",
+  "text": "Show me blue!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_col_blue",
+  "text": "Màu xanh dương.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_col_blue",
+  "text": "Catch the blue stars!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "paint_blue",
+  "text": "Color it blue!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_col_yellow",
+  "text": "Yellow.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_col_yellow",
+  "text": "It's yellow.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_col_yellow",
+  "text": "Show me yellow!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_col_yellow",
+  "text": "Màu vàng.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_col_yellow",
+  "text": "Catch the yellow stars!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "paint_yellow",
+  "text": "Color it yellow!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_col_green",
+  "text": "Green.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_col_green",
+  "text": "It's green.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_col_green",
+  "text": "Show me green!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_col_green",
+  "text": "Màu xanh lá.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_col_green",
+  "text": "Catch the green stars!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "paint_green",
+  "text": "Color it green!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_col_orange",
+  "text": "Orange.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_col_orange",
+  "text": "It's orange.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_col_orange",
+  "text": "Show me orange!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_col_orange",
+  "text": "Màu cam.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_col_orange",
+  "text": "Catch the orange stars!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "paint_orange",
+  "text": "Color it orange!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_col_purple",
+  "text": "Purple.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_col_purple",
+  "text": "It's purple.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_col_purple",
+  "text": "Show me purple!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_col_purple",
+  "text": "Màu tím.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_col_purple",
+  "text": "Catch the purple stars!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "paint_purple",
+  "text": "Color it purple!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_col_pink",
+  "text": "Pink.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_col_pink",
+  "text": "It's pink.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_col_pink",
+  "text": "Show me pink!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_col_pink",
+  "text": "Màu hồng.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_col_pink",
+  "text": "Catch the pink stars!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "paint_pink",
+  "text": "Color it pink!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_col_brown",
+  "text": "Brown.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_col_brown",
+  "text": "It's brown.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_col_brown",
+  "text": "Show me brown!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_col_brown",
+  "text": "Màu nâu.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_col_brown",
+  "text": "Catch the brown stars!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "paint_brown",
+  "text": "Color it brown!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_col_black",
+  "text": "Black.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_col_black",
+  "text": "It's black.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_col_black",
+  "text": "Show me black!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_col_black",
+  "text": "Màu đen.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_col_black",
+  "text": "Catch the black stars!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "paint_black",
+  "text": "Color it black!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_col_white",
+  "text": "White.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_col_white",
+  "text": "It's white.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_col_white",
+  "text": "Show me white!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_col_white",
+  "text": "Màu trắng.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_col_white",
+  "text": "Catch the white stars!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "paint_white",
+  "text": "Color it white!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_col_grey",
+  "text": "Grey.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_col_grey",
+  "text": "It's grey.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_col_grey",
+  "text": "Show me grey!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_col_grey",
+  "text": "Màu xám.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_col_grey",
+  "text": "Catch the grey stars!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "paint_grey",
+  "text": "Color it grey!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "wc_frog",
+  "text": "What color is the frog?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "wc_duck",
+  "text": "What color is the duck?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "wc_pig",
+  "text": "What color is the pig?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "wc_cat",
+  "text": "What color is the cat?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "wc_elephant",
+  "text": "What color is the elephant?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "wc_apple",
+  "text": "What color is the apple?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "wc_banana",
+  "text": "What color is the banana?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "wc_grapes",
+  "text": "What color is the grapes?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "wc_carrot",
+  "text": "What color is the carrot?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "wc_sky",
+  "text": "What color is the sky?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "wc_bear",
+  "text": "What color is the teddy bear?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "mix_red_yellow",
+  "text": "What do red and yellow make?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "mix_red_blue",
+  "text": "What do red and blue make?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "mix_blue_yellow",
+  "text": "What do blue and yellow make?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "mix_red_white",
+  "text": "What do red and white make?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "mix_black_white",
+  "text": "What do black and white make?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "w_food_apple",
+  "text": "Apple.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_apple",
+  "text": "I like apples.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_apple",
+  "text": "Find the apple!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_food_apple",
+  "text": "Quả táo.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_food_apple",
+  "text": "Catch the apples!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_apple",
+  "text": "I want an apple, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_apple",
+  "text": "Is it an apple?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_banana",
+  "text": "Banana.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_banana",
+  "text": "I like bananas.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_banana",
+  "text": "Find the banana!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_food_banana",
+  "text": "Quả chuối.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_food_banana",
+  "text": "Catch the bananas!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_banana",
+  "text": "I want a banana, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_banana",
+  "text": "Is it a banana?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "hm_bananas",
+  "text": "How many bananas?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_orange",
+  "text": "Orange.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_orange",
+  "text": "I like oranges.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_orange",
+  "text": "Find the orange!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_food_orange",
+  "text": "Quả cam.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_food_orange",
+  "text": "Catch the oranges!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_orange",
+  "text": "I want an orange, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_orange",
+  "text": "Is it an orange?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "hm_oranges",
+  "text": "How many oranges?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_grapes",
+  "text": "Grapes.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_grapes",
+  "text": "I like grapes.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_grapes",
+  "text": "Find the grapes!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_food_grapes",
+  "text": "Chùm nho.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_food_grapes",
+  "text": "Catch the grapes!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_grapes",
+  "text": "I want some grapes, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_grapes",
+  "text": "Are these grapes?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_carrot",
+  "text": "Carrot.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_carrot",
+  "text": "I like carrots.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_carrot",
+  "text": "Find the carrot!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_food_carrot",
+  "text": "Củ cà rốt.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_food_carrot",
+  "text": "Catch the carrots!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_carrot",
+  "text": "I want a carrot, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_carrot",
+  "text": "Is it a carrot?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "hm_carrots",
+  "text": "How many carrots?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_bread",
+  "text": "Bread.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_bread",
+  "text": "I like bread.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_bread",
+  "text": "Find the bread!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_food_bread",
+  "text": "Bánh mì.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_food_bread",
+  "text": "Catch the bread!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_bread",
+  "text": "I want some bread, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_bread",
+  "text": "Is it bread?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_egg",
+  "text": "Egg.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_egg",
+  "text": "I like eggs.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_egg",
+  "text": "Find the egg!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_food_egg",
+  "text": "Quả trứng.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_food_egg",
+  "text": "Catch the eggs!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_egg",
+  "text": "I want an egg, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_egg",
+  "text": "Is it an egg?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_milk",
+  "text": "Milk.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_milk",
+  "text": "I like milk.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_milk",
+  "text": "Find the milk!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_food_milk",
+  "text": "Sữa.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_food_milk",
+  "text": "Catch the milk!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_milk",
+  "text": "I want some milk, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_milk",
+  "text": "Is it milk?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_juice",
+  "text": "Juice.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_juice",
+  "text": "I like juice.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_juice",
+  "text": "Find the juice!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_food_juice",
+  "text": "Nước ép.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_food_juice",
+  "text": "Catch the juice!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_juice",
+  "text": "I want some juice, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_juice",
+  "text": "Is it juice?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_rice",
+  "text": "Rice.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_rice",
+  "text": "I like rice.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_rice",
+  "text": "Find the rice!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_food_rice",
+  "text": "Cơm.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_food_rice",
+  "text": "Catch the rice!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_rice",
+  "text": "I want some rice, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_rice",
+  "text": "Is it rice?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_watermelon",
+  "text": "Watermelon.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_watermelon",
+  "text": "I like watermelon.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_watermelon",
+  "text": "Find the watermelon!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_food_watermelon",
+  "text": "Dưa hấu.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_food_watermelon",
+  "text": "Catch the watermelon!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_watermelon",
+  "text": "I want some watermelon, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_watermelon",
+  "text": "Is it watermelon?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_cake",
+  "text": "Cake.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_cake",
+  "text": "I like cake.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_cake",
+  "text": "Find the cake!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_food_cake",
+  "text": "Bánh kem.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_food_cake",
+  "text": "Catch the cake!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_cake",
+  "text": "I want some cake, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_cake",
+  "text": "Is it cake?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_icecream",
+  "text": "Ice cream.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_icecream",
+  "text": "I like ice cream.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_icecream",
+  "text": "Find the ice cream!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_food_icecream",
+  "text": "Kem.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_food_icecream",
+  "text": "Catch the ice cream!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_icecream",
+  "text": "I want some ice cream, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_icecream",
+  "text": "Is it ice cream?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_pizza",
+  "text": "Pizza.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_pizza",
+  "text": "I like pizza.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_pizza",
+  "text": "Find the pizza!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_food_pizza",
+  "text": "Bánh pizza.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_food_pizza",
+  "text": "Catch the pizza!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_pizza",
+  "text": "I want some pizza, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_pizza",
+  "text": "Is it pizza?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_toy_ball",
+  "text": "Ball.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_toy_ball",
+  "text": "This is my ball.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_toy_ball",
+  "text": "Find the ball!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_toy_ball",
+  "text": "Quả bóng.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "isit_toy_ball",
+  "text": "Is it a ball?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_toy_doll",
+  "text": "Doll.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_toy_doll",
+  "text": "This is my doll.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_toy_doll",
+  "text": "Find the doll!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_toy_doll",
+  "text": "Búp bê.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "isit_toy_doll",
+  "text": "Is it a doll?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_toy_teddy",
+  "text": "Teddy bear.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_toy_teddy",
+  "text": "This is my teddy bear.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_toy_teddy",
+  "text": "Find the teddy bear!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_toy_teddy",
+  "text": "Gấu bông.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "isit_toy_teddy",
+  "text": "Is it a teddy bear?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_toy_car",
+  "text": "Car.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_toy_car",
+  "text": "This is my car.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_toy_car",
+  "text": "Find the car!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_toy_car",
+  "text": "Ô tô.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "isit_toy_car",
+  "text": "Is it a car?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_toy_kite",
+  "text": "Kite.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_toy_kite",
+  "text": "This is my kite.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_toy_kite",
+  "text": "Find the kite!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_toy_kite",
+  "text": "Con diều.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "isit_toy_kite",
+  "text": "Is it a kite?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_toy_train",
+  "text": "Train.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_toy_train",
+  "text": "This is my train.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_toy_train",
+  "text": "Find the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_toy_train",
+  "text": "Tàu hỏa.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "isit_toy_train",
+  "text": "Is it a train?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_toy_robot",
+  "text": "Robot.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_toy_robot",
+  "text": "This is my robot.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_toy_robot",
+  "text": "Find the robot!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_toy_robot",
+  "text": "Rô-bốt.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "isit_toy_robot",
+  "text": "Is it a robot?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_toy_blocks",
+  "text": "Blocks.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_toy_blocks",
+  "text": "These are my blocks.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_toy_blocks",
+  "text": "Find the blocks!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_toy_blocks",
+  "text": "Khối xếp hình.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "isit_toy_blocks",
+  "text": "Are these blocks?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_toy_puzzle",
+  "text": "Puzzle.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_toy_puzzle",
+  "text": "This is my puzzle.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_toy_puzzle",
+  "text": "Find the puzzle!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_toy_puzzle",
+  "text": "Bộ xếp hình.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "isit_toy_puzzle",
+  "text": "Is it a puzzle?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_toy_balloon",
+  "text": "Balloon.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_toy_balloon",
+  "text": "This is my balloon.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_toy_balloon",
+  "text": "Find the balloon!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_toy_balloon",
+  "text": "Bóng bay.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "isit_toy_balloon",
+  "text": "Is it a balloon?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_shape_circle",
+  "text": "Circle.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_shape_circle",
+  "text": "It's a circle.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_shape_circle",
+  "text": "Find the circle!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_shape_circle",
+  "text": "Hình tròn.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_shape_circle",
+  "text": "Catch the circles!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_shape_square",
+  "text": "Square.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_shape_square",
+  "text": "It's a square.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_shape_square",
+  "text": "Find the square!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_shape_square",
+  "text": "Hình vuông.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_shape_square",
+  "text": "Catch the squares!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_shape_triangle",
+  "text": "Triangle.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_shape_triangle",
+  "text": "It's a triangle.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_shape_triangle",
+  "text": "Find the triangle!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_shape_triangle",
+  "text": "Hình tam giác.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_shape_triangle",
+  "text": "Catch the triangles!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_shape_rectangle",
+  "text": "Rectangle.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_shape_rectangle",
+  "text": "It's a rectangle.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_shape_rectangle",
+  "text": "Find the rectangle!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_shape_rectangle",
+  "text": "Hình chữ nhật.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_shape_rectangle",
+  "text": "Catch the rectangles!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_shape_star",
+  "text": "Star.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_shape_star",
+  "text": "It's a star.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_shape_star",
+  "text": "Find the star!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_shape_star",
+  "text": "Ngôi sao.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_shape_star",
+  "text": "Catch the stars!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_shape_heart",
+  "text": "Heart.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_shape_heart",
+  "text": "It's a heart.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_shape_heart",
+  "text": "Find the heart!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_shape_heart",
+  "text": "Trái tim.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "catch_shape_heart",
+  "text": "Catch the hearts!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_place_in",
+  "text": "In.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_place_in",
+  "text": "The ball is in the box.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_place_in",
+  "text": "Ở trong.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_place_on",
+  "text": "On.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_place_on",
+  "text": "The ball is on the box.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_place_on",
+  "text": "Ở trên.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_place_under",
+  "text": "Under.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_place_under",
+  "text": "The ball is under the box.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_place_under",
+  "text": "Ở dưới.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "put_ball_in",
+  "text": "Put the ball in the box!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "put_ball_on",
+  "text": "Put the ball on the box!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "put_ball_under",
+  "text": "Put the ball under the box!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "put_teddy_in",
+  "text": "Put the teddy bear in the box!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "put_teddy_on",
+  "text": "Put the teddy bear on the box!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "put_teddy_under",
+  "text": "Put the teddy bear under the box!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "put_car_in",
+  "text": "Put the car in the box!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "put_car_on",
+  "text": "Put the car on the box!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "put_car_under",
+  "text": "Put the car under the box!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "w_wx_sunny",
+  "text": "Sunny.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_wx_sunny",
+  "text": "It's sunny!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_wx_sunny",
+  "text": "Trời nắng.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_wx_rainy",
+  "text": "Rainy.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_wx_rainy",
+  "text": "It's rainy!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_wx_rainy",
+  "text": "Trời mưa.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_wx_windy",
+  "text": "Windy.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_wx_windy",
+  "text": "It's windy!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_wx_windy",
+  "text": "Trời gió.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_wx_snowy",
+  "text": "Snowy.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_wx_snowy",
+  "text": "It's snowy!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_wx_snowy",
+  "text": "Trời tuyết.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_wx_cloudy",
+  "text": "Cloudy.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_wx_cloudy",
+  "text": "It's cloudy!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_wx_cloudy",
+  "text": "Trời nhiều mây.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_wx_hot",
+  "text": "Hot.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_wx_hot",
+  "text": "It's hot!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_wx_hot",
+  "text": "Trời nóng.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_wx_cold",
+  "text": "Cold.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_wx_cold",
+  "text": "It's cold!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_wx_cold",
+  "text": "Trời lạnh.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "w_clo_hat",
+  "text": "Hat.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clo_hat",
+  "text": "This is my hat.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clo_hat",
+  "text": "Find the hat!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_clo_hat",
+  "text": "Cái mũ.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "puton_hat",
+  "text": "Put on your hat!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clo_coat",
+  "text": "Coat.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clo_coat",
+  "text": "This is my coat.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clo_coat",
+  "text": "Find the coat!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_clo_coat",
+  "text": "Áo khoác.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "puton_coat",
+  "text": "Put on your coat!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clo_tshirt",
+  "text": "T-shirt.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clo_tshirt",
+  "text": "This is my T-shirt.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clo_tshirt",
+  "text": "Find the T-shirt!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_clo_tshirt",
+  "text": "Áo phông.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "puton_tshirt",
+  "text": "Put on your T-shirt!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clo_shorts",
+  "text": "Shorts.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clo_shorts",
+  "text": "These are my shorts.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clo_shorts",
+  "text": "Find the shorts!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_clo_shorts",
+  "text": "Quần đùi.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "puton_shorts",
+  "text": "Put on your shorts!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clo_shoes",
+  "text": "Shoes.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clo_shoes",
+  "text": "These are my shoes.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clo_shoes",
+  "text": "Find the shoes!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_clo_shoes",
+  "text": "Đôi giày.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "puton_shoes",
+  "text": "Put on your shoes!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clo_socks",
+  "text": "Socks.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clo_socks",
+  "text": "These are my socks.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clo_socks",
+  "text": "Find the socks!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_clo_socks",
+  "text": "Đôi tất.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "puton_socks",
+  "text": "Put on your socks!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clo_dress",
+  "text": "Dress.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clo_dress",
+  "text": "This is my dress.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clo_dress",
+  "text": "Find the dress!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_clo_dress",
+  "text": "Cái váy.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "puton_dress",
+  "text": "Put on your dress!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clo_boots",
+  "text": "Boots.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clo_boots",
+  "text": "These are my boots.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clo_boots",
+  "text": "Find the boots!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_clo_boots",
+  "text": "Đôi ủng.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "puton_boots",
+  "text": "Put on your boots!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clo_umbrella",
+  "text": "Umbrella.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clo_umbrella",
+  "text": "This is my umbrella.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clo_umbrella",
+  "text": "Find the umbrella!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_clo_umbrella",
+  "text": "Cái ô.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "puton_umbrella",
+  "text": "Put on your umbrella!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clo_scarf",
+  "text": "Scarf.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clo_scarf",
+  "text": "This is my scarf.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clo_scarf",
+  "text": "Find the scarf!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "vi_clo_scarf",
+  "text": "Khăn quàng.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "puton_scarf",
+  "text": "Put on your scarf!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "q_color",
+  "text": "What color is it?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "q_what",
+  "text": "What is it?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "q_weather",
+  "text": "What's the weather like?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "q_odd",
+  "text": "Which one is different?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "q_wear",
+  "text": "When do you wear it?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "q_live",
+  "text": "Where does it live?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "q_where",
+  "text": "Where is it?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "e_yummy",
+  "text": "Yummy!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "e_bingo",
+  "text": "Bingo!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "e_yesitis",
+  "text": "Yes, it is!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "e_noitisnt",
+  "text": "No, it isn't!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "e_peekaboo",
+  "text": "Peekaboo!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "e_splash",
+  "text": "Splash!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "e_spin",
+  "text": "Spin the wheel!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "e_lookgood",
+  "text": "You look great!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "e_fast",
+  "text": "So fast!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "vi_learn_thing",
+  "text": "Mình cùng học từ mới nhé! Bé chạm vào hình để nghe, rồi nói theo Foxy.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_peekaboo",
+  "text": "Ú òa! Các bạn đang trốn sau bụi cây. Bé nghe Foxy gọi tên rồi chạm vào đúng bạn nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_paint",
+  "text": "Mình cùng tô màu nhé! Bé nghe Foxy nói màu gì rồi chạm vào đúng hũ sơn.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_whatcolor",
+  "text": "Bạn này màu gì nhỉ? Bé nhìn kỹ rồi chạm vào đúng màu nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_mixcolor",
+  "text": "Mình cùng pha màu nhé! Hai màu trộn vào nhau sẽ ra màu gì? Bé chọn màu đúng nào.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_catch",
+  "text": "Trời đang mưa đồ vật kìa! Bé nghe Foxy nói rồi chỉ chạm vào đúng thứ Foxy gọi nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_feed",
+  "text": "Bạn ấy đói bụng rồi! Bé nghe xem bạn muốn ăn gì rồi chạm vào đúng món nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_sort_home",
+  "text": "Các bạn thú sống ở đâu nhỉ? Bé chạm vào đúng ngôi nhà của từng bạn nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_sort_color",
+  "text": "Mình cùng xếp đồ theo màu nhé! Bé nhìn xem đồ vật màu gì rồi chạm vào đúng giỏ.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_sort_wear",
+  "text": "Món đồ này mặc khi trời nóng hay trời lạnh nhỉ? Bé chạm vào ông mặt trời hoặc bông tuyết nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_puzzle",
+  "text": "Bức hình bị xáo trộn mất rồi! Bé chạm vào hai mảnh để đổi chỗ, ghép lại cho đúng nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_shapes",
+  "text": "Chiếc hộp có một cái lỗ. Bé nghe tên hình rồi chọn đúng khối để thả vào nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_hideseek",
+  "text": "Bé nghe Foxy nói rồi đặt đồ chơi vào trong hộp, lên trên hộp, hoặc xuống dưới hộp nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_wheel",
+  "text": "Bé chạm vào vòng quay để xem thời tiết hôm nay, rồi chọn câu trả lời đúng nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_dressup",
+  "text": "Mình cùng mặc đồ cho bạn nhỏ nhé! Bé nghe Foxy nói rồi chạm vào đúng món đồ.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_dressup_weather",
+  "text": "Bé xem thời tiết hôm nay thế nào, rồi chọn đồ phù hợp cho bạn nhỏ nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_readpick",
+  "text": "Bé nhìn hình rồi chọn đúng chữ nhé! Chạm vào cái loa nếu bé muốn nghe đọc.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_yesno",
+  "text": "Foxy hỏi, bé trả lời nhé! Đúng thì bấm Yes, sai thì bấm No.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_bingo",
+  "text": "Mình chơi Bingo nhé! Bé nghe Foxy đọc rồi chạm vào đúng hình. Đủ một hàng là thắng!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_oddone",
+  "text": "Có một bạn khác với các bạn còn lại. Bé tìm xem bạn nào nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_quickfire",
+  "text": "Thử thách thật nhanh! Bé nghe rồi chạm thật nhanh vào hình đúng nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_howmany_food",
+  "text": "Có bao nhiêu quả nhỉ? Bé chạm vào từng quả để đếm, rồi chọn số đúng nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_playroom",
+  "text": "Đây là góc chơi! Bé chọn trò mình thích rồi chơi thỏa thích nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_songroom",
+  "text": "Đây là góc hát! Bé chọn một bài rồi hát và nhảy cùng các bạn nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_need_net",
+  "text": "Bài hát này cần có mạng. Bé nhờ ba mẹ bật mạng giúp nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_try_again",
+  "text": "Chưa đúng rồi. Bé thử lại nhé!",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
   "file": "vi_learn_act",
   "text": "Bé xem bạn nhỏ làm động tác, rồi nói theo nhé!",
   "lang": "vi",

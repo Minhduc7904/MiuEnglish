@@ -5,9 +5,9 @@ Tất cả đường dẫn tính từ `app/`.
 ## Nội dung tách khỏi giao diện (`src/content/`)
 
 - `types.ts`: `Item` (một từ: `id`, `topic`, `en`, `vi`, `art`, `clip`), `ArtRef` (hình của từ: animal / kid / prop / number / hands / part), `Activity` (một bước: `type`, `from`, `n`…), `Level`, `Island`, và bảng `GAME` (tên tiếng Việt + icon của từng loại trò).
-- `topics/*.ts`: từ vựng từng chủ đề (`actions`, `animals`, `numbers`, `body`).
-- `islands.ts`: 9 đảo × 3 cấp. Mỗi cấp = `newItems` + danh sách `steps`. Cấp chưa làm đánh dấu `soon: true`.
-- `songs.ts`: bài hát dưới dạng dữ liệu. Mỗi câu có `words` (dấu `-` tách âm tiết), `notes` (`[midi, số phách]`), `chords`. **Số âm tiết phải bằng số nốt**, `layout()` sẽ ném lỗi nếu lệch. `layout()` cũng trả về mốc thời gian của từng âm tiết và từng động tác. Mỗi bài có `video` (id YouTube bản có lời): `activities/Song.tsx` khi có mạng phát tiếng của bản đó qua khung YouTube ẩn dưới hoạt hình của app (`VideoSong` + `SongSound`), còn `Karaoke` là bản dự phòng không lời. `components/YouTube.tsx` là khung phát dùng chung: gửi lệnh play/pause và nhận trạng thái qua postMessage, không tải script của YouTube. `activities/FreezeDance.tsx` dùng nó để tạm dừng bài hát (`VideoFreeze`), dự phòng là `TuneFreeze`.
+- `topics/*.ts`: từ vựng từng chủ đề (`actions`, `animals`, `numbers`, `body`, `colors`, `food`, `toys`, `weather`). Ngoài danh sách từ, mỗi file còn xuất dữ liệu cho trò chơi (ví dụ `MIXES`, `WHAT_COLOR`, `COUNT_FOOD`, `HIDERS`, `WEAR_FOR`). `Item` có thêm `plural`, `color`, `home`, `wear`, `more` (clip phụ).
+- `islands.ts`: 9 đảo × 3 cấp. Mỗi cấp = `newItems` + danh sách `steps`. `from: 'all'` lấy mọi từ đã dạy tới cấp đó.
+- `songs.ts`: bài hát dưới dạng dữ liệu. Mỗi câu có `words` (dấu `-` tách âm tiết), `notes` (`[midi, số phách]`), `chords`. **Số âm tiết phải bằng số nốt**, `layout()` sẽ ném lỗi nếu lệch. `layout()` cũng trả về mốc thời gian của từng âm tiết và từng động tác. Mỗi bài có `video` (id YouTube bản có lời): `activities/Song.tsx` khi có mạng phát tiếng của bản đó qua khung YouTube ẩn dưới hoạt hình của app (`VideoSong` + `SongSound`), còn `Karaoke` là bản dự phòng không lời. `components/YouTube.tsx` là khung phát dùng chung: gửi lệnh play/pause và nhận trạng thái qua postMessage, không tải script của YouTube. `activities/FreezeDance.tsx` dùng nó để tạm dừng bài hát (`VideoFreeze`), dự phòng là `TuneFreeze`. Bài chỉ có video có `lines: []` (`videoOnly()`): không có karaoke, mất mạng thì hiện thẻ `NeedNet`. `SONG_LIST` / `SONG_TOPICS` là kệ bài hát của Góc hát; `cast` chọn cảnh và nhóm nhân vật nhảy.
 
 ## Bài học (`src/screens/Lesson.tsx`)
 
@@ -27,12 +27,12 @@ Trong dev, phương án đúng mang `data-correct` (hàm `mark()` trong `activit
 - `rig/Rig.tsx`: `<B id x y r>` là một xương; `Rig` mỗi khung hình gọi `animator(t, at, action)` lấy `Pose` (`r, x, y, sx, sy, o`, cộng thêm vào tư thế gốc) rồi đặt transform cho từng xương. Góc 0 = chỉ xuống, dương = theo chiều kim đồng hồ.
 - `rig/animators.ts`: các animator (`quadAnim`, `bipedAnim`, `frogAnim`, `birdAnim`, `duckAnim`, `fishAnim`) và mọi động tác. Hành động có dạng tên (`jump`), một lần (`clap!`), hoặc có tham số (`touch:nose`, `feel:happy`, `show:teeth`).
 - `rig/ik.ts`: `reach()` – với tay hai khớp tới một điểm. `armTo()` trong animators dùng nó, có giãn tay kiểu hoạt hình.
-- `characters/`: `Quadruped.tsx` (thú bốn chân theo `QSpec`), `Biped.tsx` (Foxy, khỉ, bạn nhỏ theo `BSpec`), `Kid.tsx`, `Others.tsx` (ếch, chim, vịt, cá), `parts.tsx` (mắt, miệng, capsule…), `props.tsx` (ô số, bàn tay, đồ vật đếm, bánh, rô-bốt), `kidParts.ts` (vùng chạm và điểm chạm của từng bộ phận cơ thể), `index.tsx` (bảng `CHARS`).
+- `characters/`: `Quadruped.tsx` (thú bốn chân theo `QSpec`), `Biped.tsx` (Foxy, khỉ, bạn nhỏ theo `BSpec`), `Kid.tsx`, `Others.tsx` (ếch, chim, vịt, cá), `parts.tsx` (mắt, miệng, capsule…), `props.tsx` (ô số, bàn tay, đồ vật đếm, bánh, rô-bốt), `kidParts.ts` (vùng chạm và điểm chạm của từng bộ phận cơ thể), `index.tsx` (bảng `CHARS`), `more.tsx` (8 con vật của Animals ★★★), `things/` (thư viện hình đồ vật clay: `THING[id]`, vẽ trong hộp −48…48, dùng qua `<Thing>` / `<ThingSvg>`; mỗi đảo một file). Quần áo của bạn nhỏ: bọc nhân vật trong `<Wearing items={[…]}>` (xuất từ `Biped.tsx`), đồ được vẽ trong từng xương nên cử động theo khớp.
 - `components/Art.tsx` vẽ một `ArtRef`; `components/KidFigure.tsx` là bạn nhỏ có vùng chạm bộ phận; `scenes/Stage.tsx` đặt nhân vật lên cảnh nền cuộn.
 
 ## Âm thanh (`src/lib/`)
 
-- `audio.ts`: `play(...clips)` phát lần lượt các clip giọng đọc, lệnh `play` mới sẽ ngắt lệnh cũ. Clip nằm trong 5 gói `public/audio/<nhóm>-<hash>.mp3`; `audioIndex.json` ghi vị trí từng clip trong gói. `warmAudio()` tải trước các gói. `vi(name)` trả về clip tiếng Việt nếu phụ huynh bật.
+- `audio.ts`: `play(...clips)` phát lần lượt các clip giọng đọc, lệnh `play` mới sẽ ngắt lệnh cũ (`cut()` cũng resolve clip đang phát dở, nếu không `await play()` sẽ treo). Clip nằm trong 9 gói `public/audio/<nhóm>-<hash>.mp3`; `audioIndex.json` ghi vị trí từng clip trong gói. `warmAudio()` tải trước các gói. `vi(name)` trả về clip tiếng Việt nếu phụ huynh bật.
 - `music.ts`: nhạc nền tự soạn bằng WebAudio theo từng đảo (`music.start/hold/duck`), hiệu ứng `sfx`, và `startSong(song, {loop, fromLine, speed})` chơi một bài hát (giai điệu + bass + đệm + shaker) trên đồng hồ âm thanh. `SongRun.pos()` là số giây đã chơi: chữ karaoke và động tác đều đọc đồng hồ này nên không lệch nhịp.
 - `ac.ts`: một `AudioContext` dùng chung, chỉ chạy sau lần chạm đầu tiên.
 
@@ -42,8 +42,8 @@ Lưu ở localStorage key `foxy.app.v1`: `stars`, `stickers`, `srs` (ôn giãn c
 
 ## Màn hình (`src/screens/`)
 
-`Home.tsx` (bản đồ quần đảo), `Island.tsx` (con đường 3 chặng), `Lesson.tsx`, `Other.tsx` (tiêu đề, album sticker, góc ba mẹ), `Gallery.tsx` (trang dev xem nhân vật). Điều hướng bằng state trong `App.tsx`, có deep link dev (xem workflow).
+`Home.tsx` (bản đồ quần đảo, có nút Góc chơi và Góc hát), `Play.tsx` (Góc chơi: lưới trò, dựng thẳng component trò với từ bé đã có sticker, không ghi `done`), `Songs.tsx` (Góc hát: kệ bài theo chủ đề), `Island.tsx` (con đường 3 chặng), `Lesson.tsx`, `Other.tsx` (tiêu đề, album sticker, góc ba mẹ), `Gallery.tsx` (trang dev xem nhân vật). Điều hướng bằng state trong `App.tsx`, có deep link dev (xem workflow).
 
 ## Giao diện
 
-Một file `src/styles/app.css`. Font Baloo 2 (tiêu đề) và Nunito (chữ thường) từ `@fontsource`. Bố cục ưu tiên tablet ngang, có quy tắc riêng cho điện thoại dọc (`max-width: 560px` và các khối `portrait`).
+`src/styles/app.css` là nền chung; mỗi nhóm trò có file riêng (`games.css`, `colors.css`, `food.css`, `animals.css`, `toys.css`, `weather.css`, `play.css`, `songs.css`), nạp trong `main.tsx`. Font Baloo 2 (tiêu đề) và Nunito (chữ thường) từ `@fontsource`. Bố cục ưu tiên tablet ngang, có quy tắc riêng cho điện thoại dọc (`max-width: 560px` và các khối `portrait`).

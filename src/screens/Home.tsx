@@ -24,7 +24,7 @@ const Boat = () => (
   </span>
 )
 
-export function Home({ onIsland, onLevel, onAlbum, onParent }: { onIsland: (id: string) => void; onLevel: (id: string) => void; onAlbum: () => void; onParent: () => void }) {
+export function Home({ onIsland, onLevel, onAlbum, onParent, onPlay, onSongs }: { onIsland: (id: string) => void; onLevel: (id: string) => void; onAlbum: () => void; onParent: () => void; onPlay: () => void; onSongs: () => void }) {
   const s = useStore()
   const due = dueWords(s).length
   const [hint, setHint] = useState<string | null>(null)
@@ -87,6 +87,8 @@ export function Home({ onIsland, onLevel, onAlbum, onParent }: { onIsland: (id: 
           <Btn size="lg" icon="play" pulse onClick={() => (cur.next ? onLevel(cur.next.id) : onIsland(cur.i.id))}>
             {cur.i.title}{cur.next && <span className="lv-chip">{'★'.repeat(cur.next.stars)}</span>}
           </Btn>
+          <Btn tone="pink" icon="dice" data-go="play" onClick={onPlay}>Góc chơi</Btn>
+          <Btn tone="sea" icon="mic" data-go="songs" onClick={onSongs}>Góc hát</Btn>
           <Btn tone="paper" icon="book" onClick={onAlbum}>Album ({s.stickers.length}/{TEACHABLE.length})</Btn>
           <button type="button" className={`btn btn-paper btn-md hold ${holding ? 'holding' : ''}`} onPointerDown={down} onPointerUp={up} onPointerLeave={up} onKeyDown={(e) => e.key === 'Enter' && onParent()} aria-label="Góc ba mẹ: nhấn giữ 2 giây">
             <Icon name="users" /> Ba mẹ <small>(nhấn giữ)</small>

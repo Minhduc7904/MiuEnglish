@@ -3,9 +3,14 @@ import { Art, ItemStage } from '../components/Art'
 import { Btn, Coach, Icon } from '../components/ui'
 import { play, useClip, vi } from '../lib/audio'
 import { NumberTile, Thing } from '../characters/props'
+import { Thing as Clay } from '../characters/things'
 import { E, type StepProps } from './shared'
 
 const INTRO: Record<string, string> = { actions: 'learn_act', numbers: 'learn_num', body: 'learn_body', feelings: 'learn_body', animals: 'learn' }
+/** a clay thing (food, toy, colour…) shown big on the stage; it pops each time it is tapped */
+const ThingScene = ({ id, color, pop }: { id: string; color?: string; pop: number }) => (
+  <g transform="translate(0 -84)"><g key={pop} className="tile-pop"><g transform="scale(1.55)"><Clay id={id} color={color} /></g></g></g>
+)
 /** a number with that many apples to count */
 function NumberScene({ n, pop }: { n: number; pop: number }) {
   const cols = n <= 5 ? n : n <= 10 ? 5 : Math.ceil(n / 2), rows = Math.ceil(n / cols)
@@ -31,13 +36,14 @@ export function Learn({ items, onDone }: StepProps) {
   const it = items[i]
   const body = it.topic !== 'animals' // everything the companion or a prop shows (no animal noise)
   const num = it.topic === 'numbers'
+  const prop = it.art.k === 'prop' ? it.art : null
   const all = seen.size === items.length
   const told = useRef(false)
 
   useEffect(() => {
     const last = seen.size === items.length && !told.current
     if (last) told.current = true
-    const intro = i === 0 && seen.size === 1 && vi(INTRO[it.topic])
+    const intro = i === 0 && seen.size === 1 && vi(INTRO[it.topic] ?? 'learn_thing')
     play(intro, it.clip.w, it.clip.n, it.clip.s, body && vi(it.clip.vi.slice(3)), last && vi('learn_all'))
   }, [i]) // eslint-disable-line
 
@@ -48,7 +54,7 @@ export function Learn({ items, onDone }: StepProps) {
     setPhoto(false)
   }
   const tap = () => {
-    if (body) { setKey(key + 1); play(it.clip.w) }
+    if (body) { setKey(key + 1); play(it.clip.w, prop && it.clip.s) }
     else { setCheer(1); setTimeout(() => setCheer(0), 1800); play(it.clip.n, it.clip.w) }
   }
   const action = body ? undefined : clip === it.clip.n ? 'talk' : cheer ? 'cheer' : 'idle'
@@ -57,7 +63,7 @@ export function Learn({ items, onDone }: StepProps) {
     <>
       <div className="learn">
         <div className="scene-card">
-          <ItemStage item={it} action={action} actionKey={key} onTap={tap} k={num ? 1.25 : it.topic === 'feelings' ? 1.55 : body ? 1.35 : 1.5} custom={num ? <NumberScene n={it.n!} pop={key} /> : undefined} />
+          <ItemStage item={it} action={action} actionKey={key} onTap={tap} k={num ? 1.25 : it.topic === 'feelings' ? 1.55 : body ? 1.35 : 1.5} custom={num ? <NumberScene n={it.n!} pop={key} /> : prop ? <ThingScene id={prop.id} color={prop.color} pop={key} /> : undefined} />
           {it.photo && (
             <button type="button" className={`polaroid ${photo ? 'big' : ''}`} onClick={() => setPhoto(!photo)} aria-label="Xem ảnh thật">
               <img src={`${import.meta.env.BASE_URL}photos/${it.id}.jpg`} alt={`Ảnh thật: ${it.en}`} />
@@ -95,10 +101,11 @@ export function Learn({ items, onDone }: StepProps) {
       <Coach onTap={() => play(it.clip.w, it.clip.s)}>
         {all ? <>Bé đã học hết rồi. Bấm <E>Chơi thôi!</E></>
           : num ? <>Đây là <E>{it.vi}</E>. Bé đếm táo rồi nói theo: <E>{it.en}</E>! Còn {items.length - seen.size} số nữa.</>
+          : prop ? <>Đây là <E>{it.vi}</E>. Bé chạm vào hình rồi nói theo: <E>{it.en}</E>! Còn {items.length - seen.size} từ nữa.</>
           : it.topic === 'body' ? <>Bạn nhỏ chỉ vào <E>{it.vi}</E>. Bé chạm vào {it.vi} của mình và nói: <E>{it.en}</E>! Còn {items.length - seen.size} từ nữa.</>
           : it.topic === 'feelings' ? <>Bạn nhỏ đang <E>{it.vi}</E>. Bé làm mặt giống bạn và nói: <E>I'm {it.en}!</E> Còn {items.length - seen.size} từ nữa.</>
           : body ? <>Bạn nhỏ đang <E>{it.vi}</E>. Bé nói theo: <E>{it.en}</E> Còn {items.length - seen.size} động tác nữa.</>
-            : <>Chạm vào bạn <E>{it.en}</E> để nghe bạn ấy kêu nhé! Còn {items.length - seen.size} bạn nữa.</>}
+            : <>Chạm vào bạn <E>{it.en}</E> {it.clip.n ? 'để nghe bạn ấy kêu nhé' : 'rồi nói theo nhé'}! Còn {items.length - seen.size} bạn nữa.</>}
       </Coach>
     </>
   )

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Art } from '../components/Art'
 import { Coach, Icon, type Mood } from '../components/ui'
 import { tileTone } from '../characters/props'
+import { edgeOf } from '../content/topics/colors'
 import type { Item } from '../content/types'
 import { play, sfx, vi } from '../lib/audio'
 import { E, RoundDots, type StepProps, mark, reward, shuffle, useAlive, wait } from './shared'
@@ -54,20 +55,21 @@ export function BalloonPop({ items, pool, act, onDone, miss }: StepProps) {
           <div className="sky-clouds" aria-hidden><i /><i /><i /></div>
           <div className="balloons" key={r}>
             {bals.map((b, bi) => {
-              const [fill, line] = tileTone(b.it.n ?? bi + 1)
+              const paint = b.it.topic === 'colors' ? b.it.color : undefined
+              const [fill, line] = paint ? [paint, edgeOf(paint)] : tileTone(b.it.n ?? bi + 1)
               const popped = gone === b.it.id
               return (
                 <button key={b.it.id} type="button" {...mark(b.it.id === it.id)} className={`balloon ${popped ? 'popped' : ''} ${wrong.includes(b.it.id) ? 'wrong' : ''} ${gone && !popped ? 'fade' : ''}`}
-                  style={{ left: `${b.x}%`, animationDuration: `${b.dur}s`, animationDelay: `${b.delay}s` }} onClick={() => tap(b)} aria-label={num ? `Bóng bay số ${b.it.n}` : `Bóng bay ${bi + 1}`}>
+                  style={{ left: `${b.x}%`, animationDuration: `${b.dur}s`, animationDelay: `${b.delay}s` }} onClick={() => tap(b)} aria-label={num ? `Bóng bay số ${b.it.n}` : paint ? `Bóng bay ${b.it.vi}` : `Bóng bay ${bi + 1}`}>
                   <svg viewBox="-50 -62 100 170" aria-hidden>
                     <path d="M0 52 q-9 16 0 28 t0 24" fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={0.9} />
                     <ellipse rx={44} ry={52} fill={fill} stroke={line} strokeWidth={5} />
                     <path d="M-8 58 l8 -8 8 8z" fill={fill} stroke={line} strokeWidth={4} strokeLinejoin="round" />
                     <ellipse cx={-18} cy={-22} rx={9} ry={16} fill="#fff" opacity={0.45} transform="rotate(22 -18 -22)" />
                     {num ? <text y={20} fontSize={b.it.n! > 9 ? 48 : 58} fontFamily="'Baloo 2', sans-serif" fontWeight={800} textAnchor="middle" fill="#fff" stroke={line} strokeWidth={3} paintOrder="stroke">{b.it.n}</text>
-                      : <circle r={37} fill="#fff" opacity={0.88} />}
+                      : !paint && <circle r={37} fill="#fff" opacity={0.88} />}
                   </svg>
-                  {!num && !popped && <Art art={b.it.art} still className="bal-art" />}
+                  {!num && !paint && !popped && <Art art={b.it.art} still className="bal-art" />}
                   {popped && <span className="burst" aria-hidden>{[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <i key={k} style={{ rotate: `${k * 45}deg`, background: fill }} />)}</span>}
                 </button>
               )

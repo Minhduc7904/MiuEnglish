@@ -1,0 +1,71 @@
+/* Yummy Food island: the feeding game and picture bingo. Both sit on a picnic cloth. */
+.feed-card, .bingo-card { --cloth: #ffe9c9; --check: rgba(255, 111, 94, 0.2);
+  background-color: var(--cloth);
+  background-image: linear-gradient(90deg, var(--check) 50%, transparent 50%), linear-gradient(var(--check) 50%, transparent 50%);
+  background-size: 52px 52px; }
+
+/* ── feed: a hungry animal above, the picnic table with the foods below ── */
+@keyframes feed-fly { from { translate: 0 0; } 55% { translate: calc(var(--dx) * 0.62) calc(var(--dy) - 46px); } }
+@keyframes feed-shrink { from { scale: 1; rotate: 0deg; } }
+@keyframes feed-chomp { 40% { rotate: -14deg; } 70% { rotate: 10deg; } }
+@keyframes feed-crumb { to { translate: var(--cx) var(--cy); opacity: 0; scale: 0.5; } }
+.feed-card { display: flex; flex-direction: column; }
+.feed-stage { position: relative; flex: 1; min-height: 0; background: #cdeeff; }
+.feed-svg { display: block; width: 100%; height: 100%; }
+.feed-table { position: relative; flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, clamp(84px, 17dvh, 150px))); justify-content: center; gap: clamp(8px, 2.6vw, 30px); padding: clamp(10px, 1.6dvh, 16px) 12px clamp(12px, 2dvh, 20px); border-top: 6px solid var(--paper); box-shadow: 0 -5px 0 rgba(120, 60, 30, 0.16); }
+.feed-table.n4 { grid-template-columns: repeat(4, minmax(0, clamp(72px, 17dvh, 150px))); }
+.feed-food { position: relative; aspect-ratio: 1; animation: pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; transition: scale 0.15s, opacity 0.3s, filter 0.3s; }
+.feed-food:active { scale: 0.93; }
+.feed-plate { position: absolute; inset: 3%; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 clamp(5px, 1.1vw, 9px) #fff, inset 0 0 0 clamp(8px, 1.6vw, 13px) #e3e8f2, 0 5px 0 rgba(120, 60, 30, 0.28); }
+.feed-pic { position: absolute; inset: 15%; width: 70%; height: 70%; filter: drop-shadow(0 3px 0 rgba(16, 42, 100, 0.14)); }
+.feed-food.eaten .feed-pic { visibility: hidden; }
+.feed-food.rest { opacity: 0.55; }
+.feed-food.wrong { animation: shake 0.45s; filter: grayscale(0.75); opacity: 0.75; }
+.feed-food .tag { bottom: -6px; white-space: nowrap; z-index: 1; }
+.feed-fly { position: absolute; z-index: 3; pointer-events: none; translate: var(--dx) var(--dy); animation: feed-fly 0.6s cubic-bezier(0.35, 0, 0.3, 1) backwards; }
+.feed-bite { display: block; width: 100%; height: 100%; scale: 0.82; animation: feed-shrink 0.6s ease-in backwards; transition: scale 0.16s cubic-bezier(0.3, 1.6, 0.5, 1); filter: drop-shadow(0 4px 0 rgba(16, 42, 100, 0.16)); }
+.feed-bite svg { width: 100%; height: 100%; }
+.feed-fly.b1 .feed-bite { scale: 0.64; animation: feed-chomp 0.3s; }
+.feed-fly.b2 .feed-bite { scale: 0.44; animation: feed-chomp 0.3s reverse; }
+.feed-fly.b3 .feed-bite { scale: 0; }
+.feed-crumbs { position: absolute; left: 50%; top: 50%; }
+.feed-crumbs i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ffc83a; box-shadow: 0 2px 0 #e0960c; animation: feed-crumb 0.45s ease-out forwards; }
+.feed-crumbs i:nth-child(1) { --cx: -34px; --cy: -20px; }
+.feed-crumbs i:nth-child(2) { --cx: 34px; --cy: -16px; background: #ff8fc0; box-shadow: 0 2px 0 #d6477f; }
+.feed-crumbs i:nth-child(3) { --cx: -24px; --cy: 26px; background: #fff; box-shadow: 0 2px 0 #d9d2bf; }
+.feed-crumbs i:nth-child(4) { --cx: 28px; --cy: 28px; }
+
+/* ── bingo: a square 3 × 3 board of pictures ── */
+@keyframes bingo-line { 50% { scale: 1.09; rotate: -3deg; } }
+@keyframes bingo-shout { from { scale: 0.2; opacity: 0; } 60% { scale: 1.15; } }
+.bingo-wrap { position: absolute; inset: clamp(70px, 12dvh, 96px) 10px 14px; container-type: size; display: grid; place-items: center; }
+.bingo-grid { position: relative; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 3%; padding: 3.4%; border-radius: clamp(24px, 6cqmin, 40px); background: var(--paper); box-shadow: 0 8px 0 var(--paper-edge), var(--shadow); }
+.bingo-tile { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; border-radius: clamp(16px, 4cqmin, 28px); background: #ffe7bf; box-shadow: inset 0 -6px 0 rgba(120, 60, 30, 0.12); transition: scale 0.15s, background 0.25s; }
+.bingo-tile:nth-child(3n + 2) { background: #cdefff; }
+.bingo-tile:nth-child(3n) { background: #dcf6c9; }
+.bingo-tile:nth-child(n + 4):nth-child(-n + 6) { background: #ffd9e6; }
+.bingo-tile:nth-child(5) { background: #ffe7bf; }
+.bingo-tile:nth-child(6) { background: #cdefff; }
+.bingo-tile:active { scale: 0.94; }
+.bingo-pic { width: 82%; height: 82%; filter: drop-shadow(0 3px 0 rgba(16, 42, 100, 0.14)); }
+.bingo-tile.on { box-shadow: inset 0 0 0 5px var(--leaf), inset 0 -6px 0 rgba(120, 60, 30, 0.12); }
+.bingo-tile.wrong { animation: shake 0.45s; }
+.bingo-tile.wrong .bingo-pic { filter: grayscale(0.75); opacity: 0.75; }
+.bingo-tile .tag { bottom: 4%; white-space: nowrap; z-index: 2; font-size: clamp(14px, 4.6cqmin, 24px); }
+.bingo-token { position: absolute; right: -5%; bottom: -5%; z-index: 1; width: 42%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--leaf); border: clamp(3px, 0.9cqmin, 5px) solid #fff; box-shadow: 0 4px 0 var(--leaf-edge), 0 6px 10px rgba(16, 42, 100, 0.2); animation: pop2 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.bingo-token svg { width: 64%; height: 64%; }
+.bingo-tile.line { z-index: 1; background: var(--sun); box-shadow: inset 0 0 0 5px #fff, 0 0 0 5px var(--sun-edge); animation: bingo-line 0.6s ease-in-out 3; }
+.bingo-tile.line .bingo-token { background: var(--pink); box-shadow: 0 4px 0 var(--pink-edge); }
+.bingo-card.won .bingo-tile:not(.line) { opacity: 0.6; }
+.bingo-shout { position: absolute; left: 50%; top: 50%; z-index: 3; translate: -50% -50%; rotate: -8deg; pointer-events: none; font: 800 clamp(54px, 25cqmin, 150px) / 1 var(--display); color: #fff; -webkit-text-stroke: clamp(10px, 3cqmin, 18px) var(--pink-edge); paint-order: stroke fill; text-shadow: 0 8px 0 rgba(74, 11, 38, 0.3); animation: bingo-shout 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) backwards, pulse 0.9s 0.5s 2; }
+
+@media (max-width: 560px) {
+  .feed-card, .bingo-card { background-size: 40px 40px; }
+  .prompt.on-stage.bingo-prompt { top: 40px; }
+  .bingo-wrap { top: 104px; }
+  .prompt.on-stage.feed-prompt { top: 40px; font-size: clamp(16px, 4.7vw, 20px); padding-right: 16px; gap: 8px; }
+  .feed-table { gap: 8px; padding-left: 8px; padding-right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feed-food, .feed-fly, .feed-bite, .feed-fly .feed-bite, .feed-crumbs i, .bingo-token, .bingo-tile.line, .bingo-tile.wrong, .bingo-shout { animation: none !important; }
+}

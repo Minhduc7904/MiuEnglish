@@ -53,6 +53,12 @@ export function reward(item: Item, firstTry: boolean) {
 }
 /** dev builds mark the right answer so the end-to-end script can play every game */
 export const mark = (ok: boolean) => (import.meta.env.DEV && ok ? { 'data-correct': '' } : {})
+/** like mark(), and the other choices carry data-wrong so the script can make one deliberate mistake */
+export const tag = (ok: boolean) => (import.meta.env.DEV ? (ok ? { 'data-correct': '' } : { 'data-wrong': '' }) : {})
+/** stands in for a game that is not written yet */
+export const Stub = ({ name, items, onDone }: StepProps & { name: string }) => (
+  <div className="find"><button type="button" className="prompt" data-correct="" onClick={onDone}><span><b>{name}</b> · {items.length} words · tap to finish</span></button></div>
+)
 export const RoundDots = ({ n, at, won, onStage }: { n: number; at: number; won?: boolean; onStage?: boolean }) => (
   <div className={`round-dots ${onStage ? 'on-stage' : ''}`} aria-label={`Câu ${at + 1} trên ${n}`}>
     {Array.from({ length: n }, (_, k) => <i key={k} className={k < at || (k === at && won) ? 'ok' : k === at ? 'now' : ''} />)}

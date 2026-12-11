@@ -5,12 +5,16 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 
 const SRC = 'audio-src', OUT = 'public/audio'
-const ANIMALS = 'cat|dog|duck|cow|pig|bird|fish|frog|monkey|lion|elephant'
+const ANIMALS = 'cat|dog|duck|cow|pig|bird|fish|frog|monkey|lion|elephant|rabbit|horse|sheep|chicken|tiger|bear|mouse|giraffe'
 const GROUPS = [
   ['move', /^(act_|ss_|ing_|x_|vi_act_|song_happy)/],
   ['numbers', /^(num_|show_|fingers_|pop_|im_|hm_|vi_num_|song_monkeys)/],
   ['body', /^(part_|s_part_|where_|touch_|vi_part_|[ws]_feel_|vi_feel_|robot_|song_hskt)/],
-  ['animals', new RegExp(`^(w|s|n|f|y|m|vi)_(${ANIMALS})$`)],
+  ['animals', new RegExp(`^((w|s|n|f|y|m|vi|isit)_(${ANIMALS})|home_.*)$`)],
+  ['colors', /^((w|s|f|vi|catch)_col_|paint_|wc_|mix_)/],
+  ['food', /^((w|s|f|vi|catch|isit)_food_|feed_|hm_(bananas|oranges|carrots))/],
+  ['toys', /^((w|s|f|vi|catch|isit)_(toy|shape|place)_|put_)/],
+  ['weather', /^((w|s|f|vi)_(wx|clo)_|puton_)/],
   ['core', /./],
 ]
 const names = readdirSync(SRC).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)).sort()

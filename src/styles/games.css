@@ -1,0 +1,38 @@
+/* Shared pieces of the games added in 2026-12 (each island keeps its own file next to this one). */
+
+/* ── peekaboo: friends pop up from behind three bushes ── */
+@keyframes peek-up { from { translate: 0 78%; } 70% { translate: 0 -5%; } to { translate: 0 0; } }
+.peek-card { background: linear-gradient(#8fd8ff 0 46%, #c9f0b4 46% 60%, #7ed36c 60%); }
+.peek-row { position: absolute; inset: clamp(70px, 13dvh, 96px) 3% 5%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2%; align-items: end; }
+.peek { position: relative; width: 100%; aspect-ratio: 1 / 1.2; max-height: 100%; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; border-radius: 0 0 26px 26px; }
+.peek-who { display: block; width: 100%; height: 80%; margin-bottom: 12%; animation: peek-up 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards; transition: translate 0.35s ease-in, filter 0.3s; }
+.peek-who svg { width: 100%; height: 100%; }
+.peek .bush { position: absolute; left: -4%; bottom: 0; width: 108%; height: 36%; pointer-events: none; }
+.peek:active .peek-who { translate: 0 4%; }
+.peek.down .peek-who { translate: 0 80%; filter: grayscale(0.6); }
+.peek.right .peek-who { translate: 0 -6%; }
+.peek .tag { bottom: 3%; white-space: nowrap; z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .peek-who { animation: none; }
+}
+
+/* ── home: four small buttons under the big one on a phone ── */
+@media (max-width: 560px) {
+  .home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+  .home-actions .btn-lg { grid-column: 1 / -1; }
+  .home-actions .btn-md { padding: 0 8px; font-size: 17px; min-height: 48px; }
+  .home-actions .hold small { display: none; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .peek-card { background: linear-gradient(#8fd8ff 0 24%, #c9f0b4 24% 32%, #7ed36c 32%); }
+  .peek-row { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 3% 5%; inset: clamp(70px, 13dvh, 96px) 5% 3%; }
+  .peek { max-height: none; }
+  .peek:last-child { grid-column: 1 / -1; width: 47.5%; justify-self: center; }
+}
+
+/* phone portrait: the round dots would hide behind a wide prompt, so they sit centred right under it */
+@media (max-width: 600px) and (orientation: portrait) {
+  .sort-card .round-dots.on-stage, .mix-card .round-dots.on-stage { top: 86px; left: 50%; translate: -50% 0; }
+  .sort-lay { top: 110px; }
+  .mix-card { padding-top: 110px; }
+}

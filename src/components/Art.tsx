@@ -1,5 +1,6 @@
 import { Animal, type AnimalId } from '../characters'
 import { Hands, NumberTile } from '../characters/props'
+import { ThingSvg } from '../characters/things'
 import { KidFigure, zoomOf } from './KidFigure'
 import type { ArtRef, Item } from '../content/types'
 import { useStore } from '../lib/store'
@@ -27,6 +28,7 @@ export function Art({ art, action, actionKey, still, className }: Props) {
   const a = useActor(art)
   const act = action ?? a.action ?? 'idle'
   if (art.k === 'number') return <svg viewBox="-62 -62 124 124" className={className} aria-hidden><NumberTile n={art.n} /></svg>
+  if (art.k === 'prop') return <ThingSvg id={art.id} color={art.color} className={className} />
   if (art.k === 'hands') return <svg viewBox="-80 -76 160 136" className={className} aria-hidden><Hands n={art.n} /></svg>
   // a body part: the companion with that part ringed; a feeling: a close-up of the face
   if (art.k === 'part') return <KidFigure className={className} glow={art.part} zoom={zoomOf(art.part)} action={art.part === 'teeth' ? 'show:teeth' : 'idle'} still={still ? 0.5 : undefined} />

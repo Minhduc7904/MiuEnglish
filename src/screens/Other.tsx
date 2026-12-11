@@ -137,7 +137,7 @@ export function Parent({ onHome }: { onHome: () => void }) {
         </section>
         <section className="panel">
           <h2>Nguồn tư liệu</h2>
-          <p className="muted">Nhân vật và cảnh nền: vẽ riêng cho ứng dụng này. Nhạc nền: máy tự soạn khi chơi, không dùng bản thu nào. Bài hát: dân ca thiếu nhi thuộc phạm vi công cộng. Giọng tiếng Anh: Microsoft Edge neural TTS. Giọng tiếng Việt: VieNeu-TTS. Ảnh thật: Wikimedia Commons, theo giấy phép ghi bên dưới.</p>
+          <p className="muted">Nhân vật và cảnh nền: vẽ riêng cho ứng dụng này. Nhạc nền: máy tự soạn khi chơi, không dùng bản thu nào. Bài hát: tiếng hát phát từ video chính thức trên YouTube (Super Simple Songs, Noodle & Pals) nên cần có mạng; khi mất mạng, vài bài dân ca thuộc phạm vi công cộng được máy tự chơi nhạc không lời. Giọng tiếng Anh: Microsoft Edge neural TTS. Giọng tiếng Việt: VieNeu-TTS. Ảnh thật: Wikimedia Commons, theo giấy phép ghi bên dưới.</p>
           <ul className="credits">
             {Object.entries(credits).map(([k, c]) => (
               <li key={k}><b>{k}</b>: <a href={c.url} target="_blank" rel="noopener noreferrer">{c.file}</a> · {c.author || 'không rõ'} · {c.license}</li>
