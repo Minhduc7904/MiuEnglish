@@ -31,6 +31,10 @@ Người dùng chốt: mở hết các đảo còn lại trong một đợt (kh�
 - Hình đồ vật: thư viện clay `src/characters/things/` (`THING[id]`). 8 con vật mới là rig có khớp thật (`characters/more.tsx`). Bạn nhỏ mặc được quần áo (`<Wearing>` trong `Biped.tsx`/`Kid.tsx`, đồ gắn vào xương).
 - Sửa lỗi gốc của các lần robot treo ngẫu nhiên: trong `lib/audio.ts`, clip bị một lệnh `play()` mới ngắt thì không bao giờ resolve, nên `await play()` treo. Giờ `cut()` resolve clip đang phát dở.
 
+## Kéo thả (2026-12-11, sau v8)
+
+Người dùng muốn thao tác kéo thay cho bấm chọn. Đã đổi: `puzzle` (kéo mảnh từ khay vào ô trên bảng có hình mờ), `feed` (kéo món vào con vật), `catch` (kéo giỏ qua lại để hứng, né thứ khác), `shapeSorter` (kéo khối vào hộp), `sort` (kéo vật vào giỏ/nhà), `dressUp` (kéo đồ lên người bạn nhỏ), `hideSeek` (kéo đồ chơi tới chỗ in/on/under). Trừ `catch`, chạm vẫn dùng được như cách dự phòng. Phần kéo dùng chung nằm ở `activities/drag.ts`. Lời hướng dẫn tiếng Việt của 10 trò này đã thu lại (nói "kéo"), chạm vào Foxy thì nghe lại lời hướng dẫn. **Chưa thử kéo bằng ngón tay trên iPhone thật**, mới thử bằng chuột trong Chromium; 10 clip mới chưa ai nghe. Chưa đổi: `paint`, `mixColor` (vẫn bấm chọn hũ sơn).
+
 ## Việc kế tiếp
 
 1. **Người dùng nghe và duyệt**: toàn bộ giọng đọc mới, danh sách 45 bài hát (do agent chọn, chưa ai duyệt), thử tiếng hát trên iPhone.
@@ -76,7 +80,7 @@ Người dùng tự triển khai app ở `miuenglish.vercel.app` (agent không c
 
 ## Khác với kế hoạch gốc
 
-- Đợt 2026-12-11: bỏ `story`; mọi trò kéo thả đổi thành chạm (Miu dùng iPhone dọc); Animals ★★★ dùng "Where does it live?" (chưa có "Can it fly?"); Review không còn `match`.
+- Đợt 2026-12-11: bỏ `story`; lúc đầu mọi trò chỉ dùng chạm, sau đó người dùng yêu cầu kéo thả (xem mục "Kéo thả"); Animals ★★★ dùng "Where does it live?" (chưa có "Can it fly?"); Review không còn `match`.
 
 - "Which has **fewer**?" thay cho "less".
 - Thứ tự mở khóa: Move → Numbers → Animals → My Body → Review. Bé mới phải xong Numbers ★ mới mở Animals ★; dữ liệu cũ (`done: {pets: 3}`) được chuyển thành `animals-1`, `animals-2` nên không bị khóa lại.

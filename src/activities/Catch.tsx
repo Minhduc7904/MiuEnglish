@@ -6,9 +6,11 @@ import type { Item } from '../content/types'
 import { play, sfx, vi } from '../lib/audio'
 import { E, RoundDots, type StepProps, pick, reward, shuffle, tag, useAlive, wait } from './shared'
 
-/* "Catch the pink stars!" Things fall slowly from the sky; the child taps the ones Foxy names, three per round.
+/* "Catch the pink stars!" Things fall slowly from the sky; the child slides the basket left and right under the ones
+   Foxy names (three per round) and keeps it away from the others.
    Generic: colour words fall as tinted stars, every other topic as its own picture (food, shapes…). */
 const NEED = 3
+const fast = () => import.meta.env.DEV && location.hash.includes('fast')
 const LANES = [14, 38, 62, 86] // two fallers per lane, half a fall apart, so they never overlap
 type Faller = { k: number; it: Item; x: number; dur: number; delay: number; gen: number; state: '' | 'caught' | 'wrong' }
 const Pic = ({ it, className }: { it: Item; className?: string }) => (it.topic === 'colors'
@@ -27,6 +29,11 @@ export function Catch({ items, pool, act, onDone, miss }: StepProps) {
   const [missed, setMissed] = useState<Item | null>(null)
   const [fallers, setFallers] = useState<Faller[]>([])
   const clean = useRef(true)
+  const sky = useRef<HTMLDivElement>(null)
+  const basket = useRef<HTMLDivElement>(null)
+  const seen = useRef(new Set<string>())
+  const open = useRef(0) // nothing is caught in the first moments of a round
+  const land = useRef<(k: number) => void>(() => {})
   const busy = useRef(false)
   const alive = useAlive()
   const it = rounds[r]
@@ -36,17 +43,40 @@ export function Catch({ items, pool, act, onDone, miss }: StepProps) {
 
   useEffect(() => {
     if (!it) { onDone(); return }
-    setGot(0); setMissed(null); clean.current = true; busy.current = false
+    setGot(0); setMissed(null); clean.current = true; busy.current = false; seen.current.clear(); open.current = performance.now() + (fast() ? 300 : 1800)
     const order = shuffle([0, 1, 2, 3])
     setFallers(Array.from({ length: 8 }, (_, k) => {
-      const lane = k % 4, dur = 10 + lane * 0.9 + (order[lane] % 2) * 1.3
+      const lane = k % 4, dur = (9 + lane * 0.9 + (order[lane] % 2) * 1.3) / (fast() ? 3 : 1)
       // one target and one other thing per lane to start with
       const target = (k < 4) === (order[lane] % 2 === 0)
       return { k, it: target || !others.length ? it : pick(others), x: LANES[lane], dur, delay: -(order[lane] / 4 + (k < 4 ? 0 : 0.5)) * dur, gen: 0, state: '' as const }
     }))
     play(r === 0 && vi('catch'), cue)
   }, [r]) // eslint-disable-line
+  // the basket catches whatever reaches its rim while it is underneath
+  useEffect(() => {
+    let id = 0
+    const tick = () => {
+      id = requestAnimationFrame(tick)
+      const b = basket.current?.querySelector('svg')?.getBoundingClientRect()
+      if (!b || !sky.current) return
+      for (const el of sky.current.querySelectorAll<HTMLElement>('.cat-fall:not(.caught):not(.wrong)')) {
+        const q = el.getBoundingClientRect(), cx = q.left + q.width / 2, cy = q.top + q.height / 2
+        // only the middle of the basket catches, so a basket parked between two lanes catches nothing by accident
+        if (performance.now() > open.current && Math.abs(cx - (b.left + b.width / 2)) < b.width * 0.34 && q.bottom > b.top + b.height * 0.35 && cy < b.top + b.height * 0.7) land.current(Number(el.dataset.k))
+      }
+    }
+    id = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(id)
+  }, [])
   if (!it) return null
+  /** the basket follows the finger (or the mouse) anywhere on the card */
+  const slide = (e: React.PointerEvent<HTMLDivElement>) => {
+    const box = e.currentTarget.getBoundingClientRect(), b = basket.current
+    if (!b || won) return
+    const half = (b.offsetWidth / 2 / box.width) * 100
+    b.style.left = `${Math.max(half + 1, Math.min(99 - half, ((e.clientX - box.left) / box.width) * 100))}%`
+  }
 
   /** a faller left the bottom of the sky: it comes back as something new (always enough targets in the air) */
   const again = (k: number) => setFallers((fs) => {
@@ -74,22 +104,28 @@ export function Catch({ items, pool, act, onDone, miss }: StepProps) {
       play(f.it.clip.w, cue)
     }
   }
+  land.current = (k) => {
+    const f = fallers.find((x) => x.k === k)
+    if (!f || seen.current.has(`${k}-${f.gen}`)) return
+    seen.current.add(`${k}-${f.gen}`)
+    tap(f)
+  }
   const mood: Mood = won ? 'cheer' : missed ? 'oops' : 'idle'
 
   return (
     <>
       <div className="move">
-        <div className={`scene-card wide sky-card cat-card ${won ? 'cat-won' : ''}`}>
+        <div className={`scene-card wide sky-card cat-card ${won ? 'cat-won' : ''}`} onPointerDown={slide} onPointerMove={slide}>
           <div className="sky-clouds" aria-hidden><i /><i /><i /></div>
-          <div className="cat-sky" key={r}>
+          <div className="cat-sky" key={r} ref={sky}>
             {fallers.map((f) => (
-              <button key={f.k} type="button" {...(f.state === 'caught' || won ? {} : tag(f.it.id === it.id))} className={`cat-fall ${f.state}`}
+              <div key={f.k} data-k={f.k} {...(f.state || won ? {} : tag(f.it.id === it.id))} className={`cat-fall ${f.state}`}
                 style={{ left: `${f.x}%`, animationDuration: `${f.dur}s`, animationDelay: `${f.delay}s` }}
-                onClick={() => tap(f)} onAnimationIteration={(e) => { if (e.target === e.currentTarget) again(f.k) }} aria-label={`Vật đang rơi ${f.k + 1}`}>
+                onAnimationIteration={(e) => { if (e.target === e.currentTarget) again(f.k) }}>
                 <span className="cat-pic" style={{ animationDelay: `${-f.k * 0.7}s` }}><Pic it={f.it} /></span>
                 {f.state === 'caught' && <span className="cat-ring" aria-hidden />}
                 {f.state === 'wrong' && <span className="tag">{f.it.en}</span>}
-              </button>
+              </div>
             ))}
           </div>
           <button type="button" className="prompt on-stage" onClick={() => play(cue)}>
@@ -97,7 +133,7 @@ export function Catch({ items, pool, act, onDone, miss }: StepProps) {
             <span className="cat-q">Catch the <b>{what(it)}</b>!</span>
           </button>
           <RoundDots n={rounds.length} at={r} won={won} onStage />
-          <div className={`cat-basket ${won ? 'full' : ''}`} aria-label={`Đã bắt ${got} trên ${NEED}`}>
+          <div ref={basket} className={`cat-basket ${won ? 'full' : ''}`} aria-label={`Đã bắt ${got} trên ${NEED}`}>
             <div className="cat-slots">
               {Array.from({ length: NEED }, (_, k) => <span key={`${r}-${k}`} className={k < got ? 'in' : ''}>{k < got && <Pic it={it} />}</span>)}
             </div>
@@ -109,11 +145,11 @@ export function Catch({ items, pool, act, onDone, miss }: StepProps) {
           </div>
         </div>
       </div>
-      <Coach mood={mood} onTap={() => play(cue)}>
+      <Coach mood={mood} onTap={() => play(vi('catch'), cue)}>
         {won ? <><E>Yes!</E> Bé bắt đủ {NEED} rồi: <E>{it.en}</E> ({it.vi})!</>
-          : missed ? <>Đó là <E>{missed.en}</E>. Foxy cần <E>{what(it)}</E> cơ, bé bắt lại nhé!</>
-            : got ? <>Giỏi lắm! Được {got} rồi, bắt thêm {NEED - got} nữa nhé: <E>{what(it)}</E>.</>
-              : <>Nghe Foxy nhé: <E>Catch the {what(it)}!</E> Bé chạm vào {NEED} thứ đó khi chúng rơi xuống.</>}
+          : missed ? <>Đó là <E>{missed.en}</E>. Foxy cần <E>{what(it)}</E> cơ, bé né thứ khác ra nhé!</>
+            : got ? <>Giỏi lắm! Được {got} rồi, hứng thêm {NEED - got} nữa nhé: <E>{what(it)}</E>.</>
+              : <>Nghe Foxy nhé: <E>Catch the {what(it)}!</E> Bé kéo cái giỏ qua lại để hứng {NEED} thứ đó, né những thứ khác nhé.</>}
       </Coach>
     </>
   )

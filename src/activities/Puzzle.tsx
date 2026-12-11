@@ -3,38 +3,37 @@ import { Art } from '../components/Art'
 import { Coach, Icon, type Mood } from '../components/ui'
 import type { Item } from '../content/types'
 import { play, sfx, vi } from '../lib/audio'
+import { drag } from './drag'
 import { E, RoundDots, type StepProps, reward, shuffle, useAlive, wait } from './shared'
 
-/* "Puzzle": the picture of a word is cut into 2 × 2 pieces and mixed up. The child taps two pieces to swap them;
-   a piece in its place gets a green edge. When all four are home the picture comes alive and its word is spoken. */
+/* "Puzzle": the picture of a word is cut into 2 × 2 pieces. The board shows a faint copy of the picture; the pieces wait
+   in a tray outside it and the child drags each one into its place (or taps a piece, then its place). A piece that is
+   home gets a green edge; when all four are home the picture comes alive and its word is spoken. */
 const fast = () => import.meta.env.DEV && location.hash.includes('fast')
 const ms = (n: number) => (fast() ? n / 4 : n)
 const SOLVED = [0, 1, 2, 3]
-/** a mix-up with at most one piece already in place (so it always takes two swaps or more) */
-const mixUp = () => {
-  for (;;) {
-    const p = shuffle(SOLVED)
-    if (p.filter((h, s) => h === s).length <= 1) return p
-  }
-}
 const Picture = ({ it, live }: { it: Item; live?: boolean }) => (
   <span className={`pz-art ${it.art.k === 'animal' ? '' : 'pz-thing'} ${live ? 'live' : ''}`}>
     {live ? <Art art={it.art} action={it.art.k === 'animal' ? 'cheer' : undefined} /> : <Art art={it.art} still />}
   </span>
 )
 
-export function Puzzle({ items, act, onDone }: StepProps) {
+export function Puzzle({ items, act, onDone, miss }: StepProps) {
   const rounds = useMemo(() => {
     const ok = items.filter((i) => i.topic !== 'places')
     return shuffle(ok.length ? ok : items).slice(0, act.n ?? 3)
   }, [items, act.n])
   const [r, setR] = useState(0)
-  /** at[slot] = the piece lying there (a piece is named after its home slot) */
-  const [at, setAt] = useState(mixUp)
+  /** the pieces already in their place (a piece is named after its home slot) */
+  const [placed, setPlaced] = useState<number[]>([])
+  /** the order of the pieces in the tray */
+  const [tray, setTray] = useState(() => shuffle(SOLVED))
   const [sel, setSel] = useState<number | null>(null)
+  const [bad, setBad] = useState<number | null>(null)
   const [phase, setPhase] = useState<'play' | 'done' | 'live'>('play')
   const alive = useAlive()
   const it = rounds[r]
+  const help = () => play(vi('puzzle'), it.clip.w)
 
   useEffect(() => {
     sfx.pop()
@@ -50,20 +49,25 @@ export function Puzzle({ items, act, onDone }: StepProps) {
     await play(it.clip.w, it.clip.s)
     await wait(ms(1300))
     if (!alive.current) return
-    if (r + 1 < rounds.length) { setAt(mixUp()); setSel(null); setPhase('play'); setR(r + 1) }
+    if (r + 1 < rounds.length) { setPlaced([]); setTray(shuffle(SOLVED)); setSel(null); setPhase('play'); setR(r + 1) }
     else onDone()
   }
-  const tap = (slot: number) => {
-    if (phase !== 'play') return
-    if (sel === null) { setSel(slot); sfx.tap(); return }
-    if (sel === slot) { setSel(null); return }
-    const next = [...at]
-    ;[next[sel], next[slot]] = [next[slot], next[sel]]
-    setAt(next); setSel(null); sfx.pop()
-    if (next.every((h, s) => h === s)) finish()
+  /** piece `home` was let go over `slot` */
+  const put = (home: number, slot: number | null) => {
+    if (phase !== 'play' || slot === null || placed.includes(home)) return false
+    if (slot !== home) {
+      sfx.bad(); miss(); setBad(slot); setSel(null)
+      setTimeout(() => alive.current && setBad((b) => (b === slot ? null : b)), 450)
+      return false
+    }
+    const next = [...placed, home]
+    setPlaced(next); setSel(null); sfx.pop()
+    if (next.length === 4) finish()
+    return true
   }
-  const mood: Mood = phase === 'live' ? 'cheer' : 'idle'
-  const left = at.filter((h, s) => h !== s).length
+  const slotOf = (zone: string | null) => (zone?.startsWith('slot-') ? Number(zone.slice(5)) : null)
+  const mood: Mood = phase === 'live' ? 'cheer' : bad !== null ? 'oops' : 'idle'
+  const style = (home: number) => ({ '--c': home % 2, '--r': home >> 1 }) as CSSProperties
 
   return (
     <>
@@ -77,33 +81,48 @@ export function Puzzle({ items, act, onDone }: StepProps) {
           <div className="pz-lay">
             <div className="pz-stage">
               <div className={`pz-board ${phase}`} key={r}>
-                {phase === 'live' ? <Picture it={it} live /> : SOLVED.map((home) => {
-                  const slot = at.indexOf(home)
-                  const dev = import.meta.env.DEV ? { 'data-tile-home': home, 'data-tile-at': slot } : {}
-                  return (
-                    <button
-                      key={home} type="button" {...dev} onClick={() => tap(slot)} aria-label={`Mảnh ghép ${slot + 1}`}
-                      className={`pz-tile ${sel === slot ? 'sel' : ''} ${home === slot ? 'home' : ''}`}
-                      style={{ left: `${(slot % 2) * 50}%`, top: `${(slot >> 1) * 50}%`, '--c': home % 2, '--r': home >> 1 } as CSSProperties}
-                    >
-                      <span className="pz-face"><span className="pz-pic"><Picture it={it} /></span></span>
-                    </button>
-                  )
-                })}
+                {phase === 'live' ? <Picture it={it} live /> : (
+                  <>
+                    <span className="pz-ghost" aria-hidden><Picture it={it} /></span>
+                    {SOLVED.map((slot) => {
+                      const full = placed.includes(slot)
+                      return (
+                        <button
+                          key={slot} type="button" data-drop={`slot-${slot}`} data-slot={slot} aria-label={`Ô ghép ${slot + 1}`}
+                          className={`pz-tile ${full ? 'home' : 'empty'} ${bad === slot ? 'bad' : ''}`}
+                          style={{ left: `${(slot % 2) * 50}%`, top: `${(slot >> 1) * 50}%`, ...style(slot) }}
+                          onClick={() => { if (sel !== null) put(sel, slot) }}
+                        >
+                          {full && <span className="pz-face"><span className="pz-pic"><Picture it={it} /></span></span>}
+                        </button>
+                      )
+                    })}
+                  </>
+                )}
                 {phase === 'live' && <i className="pz-burst" aria-hidden />}
               </div>
             </div>
-            <button type="button" className="pz-hint" onClick={() => play(it.clip.w)} aria-label={`Hình mẫu: ${it.vi}`}>
-              <Picture it={it} />
-            </button>
+            <div className="pz-tray" key={`t${r}`}>
+              {tray.map((home) => (placed.includes(home) || phase !== 'play' ? <span key={home} className="pz-gap" /> : (
+                <button
+                  key={home} type="button" data-home={home} aria-label={`Mảnh ghép ${home + 1}`}
+                  className={`pz-loose ${sel === home ? 'sel' : ''}`} style={style(home)}
+                  onClick={() => { setSel(sel === home ? null : home); sfx.tap() }}
+                  {...drag({ onStart: () => { setSel(null); sfx.tap() }, onDrop: ({ zone }) => (put(home, slotOf(zone)) ? 'keep' : undefined) })}
+                >
+                  <span className="pz-face"><span className="pz-pic"><Picture it={it} /></span></span>
+                </button>
+              )))}
+            </div>
           </div>
         </div>
       </div>
-      <Coach mood={mood} onTap={() => play(it.clip.w)}>
+      <Coach mood={mood} onTap={help}>
         {phase !== 'play' ? <><E>{it.en}</E>! {it.sentence && <E>{it.sentence}</E>} Bé ghép giỏi quá!</>
-          : sel !== null ? <>Giờ bé chạm mảnh thứ hai để hai mảnh đổi chỗ cho nhau.</>
-            : left < 4 && left > 0 ? <>Sắp xong rồi! Mảnh nào có viền xanh là đã đúng chỗ.</>
-              : <>Ghép hình bạn <E>{it.en}</E> nào! Chạm hai mảnh để đổi chỗ, nhìn hình mẫu nhỏ để ghép cho đúng.</>}
+          : bad !== null ? <>Chưa đúng chỗ rồi. Bé nhìn hình mờ trên bảng rồi thử ô khác nhé!</>
+            : sel !== null ? <>Giờ bé chạm vào ô của mảnh đó trên bảng nhé.</>
+              : placed.length ? <>Giỏi lắm! Còn {4 - placed.length} mảnh nữa, bé kéo tiếp vào bảng nhé.</>
+                : <>Ghép hình bạn <E>{it.en}</E> nào! Bé kéo từng mảnh ở ngoài vào đúng chỗ trên bảng nhé.</>}
       </Coach>
     </>
   )

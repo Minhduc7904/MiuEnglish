@@ -4,10 +4,11 @@ import { ShapeHole } from '../characters/things/toys'
 import { Coach, Icon, type Mood } from '../components/ui'
 import type { Item } from '../content/types'
 import { play, sfx, vi } from '../lib/audio'
+import { drag } from './drag'
 import { E, RoundDots, type StepProps, options, reward, shuffle, tag, useAlive, wait } from './shared'
 
-/* "Find the circle!" A clay shape-sorter box with ONE hole. Three solid shapes wait below; the right one flies up and
-   plops into the hole, a wrong one tries, does not fit and wobbles back. Tap only. */
+/* "Find the circle!" A clay shape-sorter box with ONE hole. Three solid shapes wait below; the child drags one up to
+   the box: the right one plops into the hole, a wrong one does not fit and springs back. (A tap sends the shape up too.) */
 const HOLE = 0.8 // size of the hole on the lid, relative to a shape drawn in its own 112 box
 type Fly = { dx: number; dy: number; sc: number }
 
@@ -26,6 +27,7 @@ export function ShapeSorter({ items, pool, act, onDone, miss }: StepProps) {
   const [fly, setFly] = useState<Fly | null>(null)
   const [won, setWon] = useState(false)
   const [landed, setLanded] = useState(false)
+  const [bump, setBump] = useState(0)
   const alive = useAlive()
   const slot = useRef<SVGRectElement>(null)
   const it = rounds[r]
@@ -33,7 +35,7 @@ export function ShapeSorter({ items, pool, act, onDone, miss }: StepProps) {
   const cue = it.clip.f
 
   useEffect(() => {
-    setWrong([]); setTrying(null); setFly(null); setWon(false); setLanded(false)
+    setWrong([]); setTrying(null); setFly(null); setWon(false); setLanded(false); setBump(0)
     play(r === 0 && vi('shapes'), cue)
   }, [r]) // eslint-disable-line
 
@@ -43,9 +45,16 @@ export function ShapeSorter({ items, pool, act, onDone, miss }: StepProps) {
     if (!a || !b || !a.width) return { dx: 0, dy: -200, sc: 1 }
     return { dx: b.left + b.width / 2 - (a.left + a.width / 2), dy: b.top + b.height / 2 - (a.top + a.height / 2), sc: b.width / a.width }
   }
-  const choose = async (o: Item, tile: HTMLElement) => {
+  const choose = async (o: Item, tile: HTMLElement, off?: { dx: number; dy: number }) => {
     if (won || wrong.includes(o.id) || trying === o.id) return
     const f = path(tile)
+    if (off) { f.dx += off.dx; f.dy += off.dy } // measured while the piece was still under the finger
+    if (off && o.id !== it.id) {
+      // dragged to the box but it does not fit: the box shakes its head, the piece springs back
+      setBump((b) => b + 1); sfx.bad(); miss(); setWrong((w) => [...w, o.id])
+      await play(o.clip.w, vi('wrong'), cue)
+      return
+    }
     if (o.id === it.id) {
       setTrying(null); setFly(f); setWon(true); sfx.tap()
       reward(it, wrong.length === 0)
@@ -79,7 +88,7 @@ export function ShapeSorter({ items, pool, act, onDone, miss }: StepProps) {
           </button>
           <RoundDots n={rounds.length} at={r} won={won} onStage />
           <div className="ss-play" key={r}>
-            <div className={`ss-box ${landed ? 'plop' : ''} ${trying ? 'nope' : ''}`}>
+            <div className={`ss-box ${landed ? 'plop' : ''} ${trying ? 'nope' : ''} ${bump && !won && !trying ? 'nope now' : ''}`} key={bump} data-drop="hole">
               <svg viewBox="-100 -84 200 172" aria-hidden>
                 <ellipse cy={80} rx={86} ry={7} fill="#1b2a4a" opacity={0.14} />
                 {/* body of the box, then the lid with the hole */}
@@ -103,7 +112,8 @@ export function ShapeSorter({ items, pool, act, onDone, miss }: StepProps) {
                 return (
                   <button key={o.id} type="button" {...tag(ok)} style={hit || trying === o.id ? vars : undefined}
                     className={`ss-tile ${hit ? 'right' : ''} ${trying === o.id ? 'try' : ''} ${out ? 'out' : ''} ${won && !ok ? 'fade' : ''}`}
-                    onClick={(e) => choose(o, e.currentTarget)} aria-label={`Hình thứ ${k + 1}`}>
+                    onClick={(e) => choose(o, e.currentTarget)} aria-label={`Hình thứ ${k + 1}`}
+                    {...drag({ part: '.ss-piece', off: won || out || trying === o.id, onStart: sfx.tap, onDrop: ({ zone, el, dx, dy }) => { if (zone !== 'hole') return; choose(o, el as HTMLElement, { dx, dy }); return ok ? 'keep' : undefined } })}>
                     <span className="ss-piece"><ThingSvg id={o.art.k === 'prop' ? o.art.id : o.id} /></span>
                     {(hit && landed || out) && <span className="tag">{o.en}</span>}
                   </button>
@@ -113,10 +123,10 @@ export function ShapeSorter({ items, pool, act, onDone, miss }: StepProps) {
           </div>
         </div>
       </div>
-      <Coach mood={mood} onTap={() => play(cue)}>
+      <Coach mood={mood} onTap={() => play(vi('shapes'), cue)}>
         {won ? <>Vừa khít! <E>{it.sentence}</E></>
           : last ? <>Đó là <E>{last.en}</E>, không vừa lỗ này. Bé nghe lại rồi thử hình khác nhé!</>
-            : <>Nghe kỹ nhé: <E>{it.prompt}</E> Chạm vào hình vừa với cái lỗ trên hộp.</>}
+            : <>Nghe kỹ nhé: <E>{it.prompt}</E> Bé kéo hình vừa với cái lỗ rồi thả vào hộp nhé.</>}
       </Coach>
     </>
   )

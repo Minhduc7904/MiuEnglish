@@ -20,6 +20,8 @@ Tất cả đường dẫn tính từ `app/`.
 
 Bé có thể bấm thanh bước trên header để nhảy tới bước bất kỳ; `fin` giữ danh sách bước đã chơi, xong một bước thì sang bước chưa chơi kế tiếp, đủ hết mới tới màn `Reward`.
 
+Kéo thả: `activities/drag.ts` – `{...drag({ onDrop, part, off })}` gắn vào vật kéo được; vùng thả là phần tử có `data-drop="<tên>"`; `onDrop` trả `'keep'` (để yên chỗ thả), `'glide'` hoặc không trả gì (vật bật về chỗ cũ). Vị trí kéo ghi vào thuộc tính CSS `translate`, nên CSS của trò đừng đặt `translate` cho chính phần tử đó (hoặc dùng `!important` như `.ss-tile.right .ss-piece`).
+
 Trong dev, phương án đúng mang `data-correct` (hàm `mark()` trong `activities/shared.tsx`) để `flow.mjs` tự chơi được.
 
 ## Nhân vật có khớp (`src/rig/`, `src/characters/`)

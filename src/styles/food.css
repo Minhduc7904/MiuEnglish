@@ -19,6 +19,8 @@
 .feed-plate { position: absolute; inset: 3%; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 clamp(5px, 1.1vw, 9px) #fff, inset 0 0 0 clamp(8px, 1.6vw, 13px) #e3e8f2, 0 5px 0 rgba(120, 60, 30, 0.28); }
 .feed-pic { position: absolute; inset: 15%; width: 70%; height: 70%; filter: drop-shadow(0 3px 0 rgba(16, 42, 100, 0.14)); }
 .feed-food.eaten .feed-pic { visibility: hidden; }
+.feed-food.dragging .feed-pic { scale: 1.25; filter: drop-shadow(0 12px 8px rgba(16, 42, 100, 0.3)); }
+.feed-food.dragging { scale: 1 !important; }
 .feed-food.rest { opacity: 0.55; }
 .feed-food.wrong { animation: shake 0.45s; filter: grayscale(0.75); opacity: 0.75; }
 .feed-food .tag { bottom: -6px; white-space: nowrap; z-index: 1; }

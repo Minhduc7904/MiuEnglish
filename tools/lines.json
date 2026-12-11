@@ -5418,49 +5418,49 @@
  },
  {
   "file": "vi_catch",
-  "text": "Trời đang mưa đồ vật kìa! Bé nghe Foxy nói rồi chỉ chạm vào đúng thứ Foxy gọi nhé!",
+  "text": "Trời đang mưa đồ vật kìa! Bé kéo cái giỏ qua lại để hứng đúng thứ Foxy gọi, và tránh những thứ khác nhé!",
   "lang": "vi",
   "voice": "foxy"
  },
  {
   "file": "vi_feed",
-  "text": "Bạn ấy đói bụng rồi! Bé nghe xem bạn muốn ăn gì rồi chạm vào đúng món nhé!",
+  "text": "Bạn ấy đói bụng rồi! Bé nghe xem bạn muốn ăn gì rồi kéo đúng món vào miệng bạn nhé!",
   "lang": "vi",
   "voice": "foxy"
  },
  {
   "file": "vi_sort_home",
-  "text": "Các bạn thú sống ở đâu nhỉ? Bé chạm vào đúng ngôi nhà của từng bạn nhé!",
+  "text": "Các bạn thú sống ở đâu nhỉ? Bé kéo từng bạn về đúng ngôi nhà của mình nhé!",
   "lang": "vi",
   "voice": "foxy"
  },
  {
   "file": "vi_sort_color",
-  "text": "Mình cùng xếp đồ theo màu nhé! Bé nhìn xem đồ vật màu gì rồi chạm vào đúng giỏ.",
+  "text": "Mình cùng xếp đồ theo màu nhé! Bé nhìn xem đồ vật màu gì rồi kéo vào đúng hũ sơn.",
   "lang": "vi",
   "voice": "foxy"
  },
  {
   "file": "vi_sort_wear",
-  "text": "Món đồ này mặc khi trời nóng hay trời lạnh nhỉ? Bé chạm vào ông mặt trời hoặc bông tuyết nhé!",
+  "text": "Món đồ này mặc khi trời nóng hay trời lạnh nhỉ? Bé kéo nó vào ông mặt trời hoặc bông tuyết nhé!",
   "lang": "vi",
   "voice": "foxy"
  },
  {
   "file": "vi_puzzle",
-  "text": "Bức hình bị xáo trộn mất rồi! Bé chạm vào hai mảnh để đổi chỗ, ghép lại cho đúng nhé!",
+  "text": "Bức hình bị tách thành bốn mảnh rồi! Bé kéo từng mảnh vào đúng chỗ trên bảng để ghép lại nhé!",
   "lang": "vi",
   "voice": "foxy"
  },
  {
   "file": "vi_shapes",
-  "text": "Chiếc hộp có một cái lỗ. Bé nghe tên hình rồi chọn đúng khối để thả vào nhé!",
+  "text": "Chiếc hộp có một cái lỗ. Bé nghe tên hình rồi kéo đúng khối thả vào hộp nhé!",
   "lang": "vi",
   "voice": "foxy"
  },
  {
   "file": "vi_hideseek",
-  "text": "Bé nghe Foxy nói rồi đặt đồ chơi vào trong hộp, lên trên hộp, hoặc xuống dưới hộp nhé!",
+  "text": "Bé nghe Foxy nói rồi kéo đồ chơi vào trong hộp, lên trên hộp, hoặc xuống dưới hộp nhé!",
   "lang": "vi",
   "voice": "foxy"
  },
@@ -5472,13 +5472,13 @@
  },
  {
   "file": "vi_dressup",
-  "text": "Mình cùng mặc đồ cho bạn nhỏ nhé! Bé nghe Foxy nói rồi chạm vào đúng món đồ.",
+  "text": "Mình cùng mặc đồ cho bạn nhỏ nhé! Bé nghe Foxy nói rồi kéo đúng món đồ lên người bạn.",
   "lang": "vi",
   "voice": "foxy"
  },
  {
   "file": "vi_dressup_weather",
-  "text": "Bé xem thời tiết hôm nay thế nào, rồi chọn đồ phù hợp cho bạn nhỏ nhé!",
+  "text": "Bé xem thời tiết hôm nay thế nào, rồi kéo món đồ phù hợp lên người bạn nhỏ nhé!",
   "lang": "vi",
   "voice": "foxy"
  },

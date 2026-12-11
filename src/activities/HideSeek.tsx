@@ -6,10 +6,11 @@ import { hasItem, item } from '../content/islands'
 import { HIDERS, PLACES } from '../content/topics/toys'
 import type { Item } from '../content/types'
 import { play, sfx, vi } from '../lib/audio'
+import { drag } from './drag'
 import { E, RoundDots, type StepProps, reward, shuffle, tag, useAlive, wait } from './shared'
 
 /* "Put the teddy bear on the box!" in / on / under. A big toy box (open at the front, standing on legs) in the playroom;
-   the toy waits beside it; the child taps one of three glowing spots and the toy hops there. Tap only. */
+   the toy waits beside it; the child drags the toy to one of three glowing spots (or taps the spot and the toy hops there). */
 type Spot = 'in' | 'on' | 'under'
 const BX = 162, BW = 150, TOP = 96, BH = 112, LEGS = 74, FLOOR = TOP + BH + LEGS
 const S = 0.6 // toys are drawn in a ±48 box
@@ -95,7 +96,7 @@ export function HideSeek({ items, act, onDone, miss }: StepProps) {
               const [x, y, w, h] = ZONE[s], [cx, cy] = AT[s]
               const hit = won && s === goal, bad = wrong.includes(s)
               return (
-                <g key={s} {...tag(s === goal)} className={`hs-spot ${hit ? 'right' : ''} ${bad ? 'wrong' : ''} ${won && !hit ? 'off' : ''}`} role="button" tabIndex={0} aria-label={`Chỗ ${s === 'on' ? 'ở trên' : s === 'in' ? 'ở trong' : 'ở dưới'} cái hộp`}
+                <g key={s} {...tag(s === goal)} data-drop={s} className={`hs-spot ${hit ? 'right' : ''} ${bad ? 'wrong' : ''} ${won && !hit ? 'off' : ''}`} role="button" tabIndex={0} aria-label={`Chỗ ${s === 'on' ? 'ở trên' : s === 'in' ? 'ở trong' : 'ở dưới'} cái hộp`}
                   onClick={() => choose(s)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && choose(s)}>
                   <rect x={x} y={y} width={w} height={h} fill="transparent" />
                   <g className="hs-ring" style={{ transformOrigin: `${cx}px ${cy}px` }}>
@@ -106,7 +107,9 @@ export function HideSeek({ items, act, onDone, miss }: StepProps) {
                 </g>
               )
             })}
-            <g className={`hs-toy ${won ? 'go' : ''}`} style={{ transform: `translate(${tx}px, ${ty}px)` }}>
+            <g className={`hs-toy ${won ? 'go' : ''}`} style={{ transform: `translate(${tx}px, ${ty}px)` }}
+              {...drag({ off: won, onStart: sfx.tap, onDrop: ({ zone }) => { if (zone !== 'on' && zone !== 'in' && zone !== 'under') return; choose(zone); return zone === goal ? 'glide' : undefined } })}>
+              <circle r={34} fill="transparent" />
               <g className="hs-hop"><g transform={`scale(${S})`}><Thing id={toyId} /></g></g>
             </g>
             {won && (
@@ -118,10 +121,10 @@ export function HideSeek({ items, act, onDone, miss }: StepProps) {
           </svg>
         </div>
       </div>
-      <Coach mood={mood} onTap={() => play(cue)}>
+      <Coach mood={mood} onTap={() => play(vi('hideseek'), cue)}>
         {won ? <>Đúng rồi! <E>{toy === 'ball' ? place.sentence : `The ${toyEn} is ${goal} the box.`}</E></>
           : last ? <>Đó là <E>{last}</E> ({last === 'on' ? 'ở trên' : last === 'in' ? 'ở trong' : 'ở dưới'}). Bé nghe lại rồi chọn chỗ khác nhé!</>
-            : <>Nghe kỹ nhé: <E>{text}</E> Chạm vào chỗ đang sáng: trong hộp, trên hộp hay dưới hộp.</>}
+            : <>Nghe kỹ nhé: <E>{text}</E> Bé kéo đồ chơi tới chỗ đang sáng: trong hộp, trên hộp hay dưới hộp.</>}
       </Coach>
     </>
   )

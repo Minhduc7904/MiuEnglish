@@ -4,6 +4,7 @@ import { Coach, Icon, type Mood } from '../components/ui'
 import { WEAR_FOR } from '../content/topics/weather'
 import type { Item } from '../content/types'
 import { play, sfx, vi } from '../lib/audio'
+import { drag } from './drag'
 import { E, RoundDots, type StepProps, reward, shuffle, tag, useAlive, wait } from './shared'
 import { KID_ROOMY, WX_REACT, WxKid, WxScene, wxMs } from './WeatherWheel'
 
@@ -103,7 +104,7 @@ export function DressUp({ items, pool, act, onDone, miss }: StepProps) {
             <span>{wx && <small>{wx.sentence}</small>}<b>{say}</b></span>
           </button>
           <RoundDots n={rounds.length} at={r} won={won} />
-          <div className="du-stage">
+          <div className="du-stage" data-drop="kid">
             {wx && <span className="du-sign" key={wx.id}><ThingSvg id={artId(wx)} /><b>{wx.en}</b></span>}
             <WxKid className="du-kid" worn={worn} action={move.a} actionKey={move.k} box={roomy ? KID_ROOMY : '-80 -204 160 216'} />
             {won && <span className="du-sparks" key={r} aria-hidden>{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <i key={i} style={{ rotate: `${i * 45}deg` }} />)}</span>}
@@ -112,7 +113,8 @@ export function DressUp({ items, pool, act, onDone, miss }: StepProps) {
             {opts.map((o, k) => {
               const hit = won && o.id === clo.id, bad = wrong.includes(o.id)
               return (
-                <button key={o.id} type="button" {...tag(o.id === clo.id)} className={`du-opt ${hit ? 'right' : ''} ${bad ? 'wrong' : ''} ${won && !hit ? 'fade' : ''}`} style={{ animationDelay: `${k * 0.08}s` }} onClick={() => choose(o)} aria-label={`Món đồ ${k + 1}`}>
+                <button key={o.id} type="button" {...tag(o.id === clo.id)} className={`du-opt ${hit ? 'right' : ''} ${bad ? 'wrong' : ''} ${won && !hit ? 'fade' : ''}`} style={{ animationDelay: `${k * 0.08}s` }} onClick={() => choose(o)} aria-label={`Món đồ ${k + 1}`}
+                  {...drag({ part: 'svg', off: won || bad, onStart: sfx.tap, onDrop: ({ zone }) => { if (zone === 'kid') choose(o) } })}>
                   <ThingSvg id={artId(o)} />
                   {(hit || bad) && <span className="tag">{o.en}</span>}
                 </button>
@@ -121,12 +123,12 @@ export function DressUp({ items, pool, act, onDone, miss }: StepProps) {
           </div>
         </div>
       </div>
-      <Coach mood={mood} onTap={() => play(...cue)}>
+      <Coach mood={mood} onTap={() => play(weather ? vi('dressup_weather') : vi('dressup'), ...cue)}>
         {end ? <><E>You look great!</E> Bạn mặc đẹp quá!</>
           : won ? <>Đúng rồi: <E>{clo.en}</E> là {clo.vi}. Đẹp quá!</>
             : last ? <>Đó là <E>{last.en}</E>. Bé nghe lại rồi chọn nhé!</>
-              : wx ? <><E>{wx.sentence}</E> {wx.vi[0].toUpperCase() + wx.vi.slice(1)} rồi. <E>{say}</E> Chạm vào món đồ đúng.</>
-                : <>Nghe kỹ nhé: <E>{say}</E> Chạm vào món đồ đúng để mặc cho bạn.</>}
+              : wx ? <><E>{wx.sentence}</E> {wx.vi[0].toUpperCase() + wx.vi.slice(1)} rồi. <E>{say}</E> Bé kéo món đồ đúng lên người bạn nhé.</>
+                : <>Nghe kỹ nhé: <E>{say}</E> Bé kéo món đồ đúng lên người bạn để mặc nhé.</>}
       </Coach>
     </>
   )

@@ -5,10 +5,11 @@ import { Coach, Icon, type Mood } from '../components/ui'
 import type { Item } from '../content/types'
 import { play, sfx, vi } from '../lib/audio'
 import { Stage } from '../scenes/Stage'
+import { drag } from './drag'
 import { E, RoundDots, type StepProps, options, reward, shuffle, tag, useAlive, wait } from './shared'
 
-/* "I want a banana, please!" A hungry animal asks for a food; the child taps it on the picnic table,
-   the food flies to the animal's mouth and the animal munches it bite by bite, then cheers. */
+/* "I want a banana, please!" A hungry animal asks for a food; the child drags it from the picnic table to the animal
+   (a tap works too), the food flies to the animal's mouth and the animal munches it bite by bite, then cheers. */
 const EATERS: AnimalId[] = ['monkey', 'pig', 'cat', 'dog', 'cow', 'lion'] // the rigs that have a mouth that opens
 const EATER_VI: Partial<Record<AnimalId, string>> = { monkey: 'khỉ', pig: 'lợn', cat: 'mèo', dog: 'cún', cow: 'bò', lion: 'sư tử' }
 const MOUTH = 'ellipse[fill="#7a2335"]' // the inside of every rig's mouth (characters/parts.tsx)
@@ -105,7 +106,7 @@ export function Feed({ items, pool, act, level, onDone, miss }: StepProps) {
     <>
       <div className="move">
         <div className="scene-card wide feed-card" ref={card}>
-          <div className="feed-stage">
+          <div className="feed-stage" data-drop="eater">
             <Stage animal={who} scene={CHARS[who].scene} action={action} actionKey={key} k={k} onTap={() => { if (!won) ask() }} label={who} className="feed-svg" />
           </div>
           <button type="button" className="prompt on-stage feed-prompt" onClick={() => { if (!won) ask() }}>
@@ -118,7 +119,8 @@ export function Feed({ items, pool, act, level, onDone, miss }: StepProps) {
               const eaten = won && o.id === it.id
               const no = wrong.includes(o.id)
               return (
-                <button key={o.id} type="button" {...tag(o.id === it.id)} className={`feed-food ${eaten ? 'eaten right' : ''} ${no ? 'wrong' : ''} ${won && !eaten ? 'rest' : ''}`} style={{ animationDelay: `${k * 0.08}s` }} onClick={(e) => choose(o, e.currentTarget)} aria-label={`Món thứ ${k + 1}`}>
+                <button key={o.id} type="button" {...tag(o.id === it.id)} className={`feed-food ${eaten ? 'eaten right' : ''} ${no ? 'wrong' : ''} ${won && !eaten ? 'rest' : ''}`} style={{ animationDelay: `${k * 0.08}s` }} onClick={(e) => choose(o, e.currentTarget)} aria-label={`Món thứ ${k + 1}`}
+                  {...drag({ part: '.feed-pic', off: won || no, onStart: () => { sfx.tap(); act_('talk') }, onDrop: ({ zone, el }) => { if (zone !== 'eater') { act_('idle'); return } choose(o, el as HTMLElement); return o.id === it.id ? 'keep' : undefined } })}>
                   <span className="feed-plate" aria-hidden />
                   <Art art={o.art} still className="feed-pic" />
                   {no && <span className="tag">{o.en}</span>}
@@ -134,10 +136,10 @@ export function Feed({ items, pool, act, level, onDone, miss }: StepProps) {
           )}
         </div>
       </div>
-      <Coach mood={mood} onTap={() => { if (!won) ask() }}>
+      <Coach mood={mood} onTap={() => { if (!won) ask(true) }}>
         {won ? <><E>Yummy!</E> Bạn {name} ăn <E>{it.en}</E> ngon lành!</>
           : last ? <>Đó là <E>{last.en}</E>. Bạn {name} muốn món khác cơ, bé nghe lại nhé!</>
-            : <>Bạn {name} đói bụng rồi! Nghe xem bạn ấy muốn ăn gì: <E>I want {want}, please!</E> Chạm vào món đó nhé.</>}
+            : <>Bạn {name} đói bụng rồi! Nghe xem bạn ấy muốn ăn gì: <E>I want {want}, please!</E> Bé kéo món đó vào miệng bạn ấy nhé.</>}
       </Coach>
     </>
   )

@@ -20,6 +20,7 @@ App học tiếng Anh cho bé 4–8 tuổi (gia đình người Việt). React 1
 - Không dùng trò lật thẻ (`match`) trong các cấp: Miu không thích. Miu thích `balloonPop` và `find` ô số (xem docs/miu.md).
 - Giữ tiến độ đã lưu: key localStorage `foxy.app.v1` và id của các từ, các cấp đã phát hành không được đổi.
 - Mỗi đảo 3 sao = 3 độ khó; mỗi cấp thêm từ mới **và** ít nhất một trò chơi mới.
+- Trò nào thao tác tự nhiên là kéo thả (ghép hình, cho ăn, hứng đồ, thả hình, phân loại, mặc đồ) thì phải kéo thả được, và mỗi trò có giọng hướng dẫn cách chơi (xem docs/miu.md).
 - Trong một cấp, bé được bấm vào thanh bước ở header để nhảy thẳng tới bước bất kỳ.
 
 ## Cách làm việc

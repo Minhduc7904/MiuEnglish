@@ -6,6 +6,7 @@ import { ITEMS } from '../content/islands'
 import { COLORS, edgeOf } from '../content/topics/colors'
 import type { Item } from '../content/types'
 import { play, sfx, vi } from '../lib/audio'
+import { drag } from './drag'
 import { E, RoundDots, type StepProps, reward, shuffle, tag, useAlive, wait } from './shared'
 
 /* "Sort it!" One friend or thing at a time, and big bins to put it in. Three variants (act.set):
@@ -170,7 +171,7 @@ export function Sort({ items, pool, act, onDone, miss }: StepProps) {
     play(r === 0 && (kind === 'home' ? vi('sort_home') : kind === 'color' ? vi('sort_color') : vi('sort_wear')), it.clip.w, q)
   }, [r]) // eslint-disable-line
 
-  const choose = async (b: Bin) => {
+  const choose = async (b: Bin, off?: { dx: number; dy: number }) => {
     if (won || wrong.includes(b.id)) return
     if (b.id !== right) {
       setWrong((w) => [...w, b.id]); sfx.bad(); miss()
@@ -178,7 +179,7 @@ export function Sort({ items, pool, act, onDone, miss }: StepProps) {
       return
     }
     const from = itemEl.current?.getBoundingClientRect(), to = binEls.current[b.id]?.getBoundingClientRect()
-    if (from && to) setFly({ x: to.left + to.width / 2 - (from.left + from.width / 2), y: to.top + to.height * 0.45 - (from.top + from.height / 2) })
+    if (from && to) setFly({ x: to.left + to.width / 2 - (from.left + from.width / 2) + (off?.dx ?? 0), y: to.top + to.height * 0.45 - (from.top + from.height / 2) + (off?.dy ?? 0) })
     setPhase('go'); sfx.pop(); setTimeout(sfx.ok, 120)
     reward(gets, wrong.length === 0)
     const said = play('e_yes', yes)
@@ -209,6 +210,7 @@ export function Sort({ items, pool, act, onDone, miss }: StepProps) {
               {phase !== 'in' && (
                 <button
                   type="button" ref={itemEl} onClick={ask} aria-label={it.en}
+                  {...drag({ off: won, onStart: sfx.tap, onDrop: ({ zone, dx, dy }) => { const b = bins.find((x) => x.id === zone); if (!b) return; choose(b, { dx, dy }); return b.id === right ? 'keep' : undefined } })}
                   className={`sort-item ${isAnimal ? 'ani' : ''} ${phase === 'go' ? (isAnimal ? 'ok' : 'fly') : ''}`}
                   style={{ '--fx': `${fly.x}px`, '--fy': `${fly.y}px` } as CSSProperties}
                 >
@@ -222,7 +224,7 @@ export function Sort({ items, pool, act, onDone, miss }: StepProps) {
                 const hit = won && b.id === right
                 return (
                   <button
-                    key={b.id} type="button" ref={(el) => { binEls.current[b.id] = el }} {...tag(b.id === right)}
+                    key={b.id} type="button" ref={(el) => { binEls.current[b.id] = el }} {...tag(b.id === right)} data-drop={b.id}
                     className={`sort-bin ${hit ? 'right' : ''} ${wrong.includes(b.id) ? 'wrong' : ''} ${won && !hit ? 'fade' : ''}`}
                     style={b.hex ? ({ '--hex': b.hex } as CSSProperties) : undefined}
                     onClick={() => choose(b)} aria-label={b.vi}
@@ -237,12 +239,12 @@ export function Sort({ items, pool, act, onDone, miss }: StepProps) {
           </div>
         </div>
       </div>
-      <Coach mood={mood} onTap={ask}>
+      <Coach mood={mood} onTap={() => play(kind === 'home' ? vi('sort_home') : kind === 'color' ? vi('sort_color') : vi('sort_wear'), it.clip.w, q)}>
         {won ? <><E>{sentence}</E> {kind === 'home' ? <>Bạn <E>{it.en}</E> sống ở {home.vi}!</> : kind === 'color' ? <><E>{it.en}</E> có {home.vi}!</> : <><E>{it.en}</E> mặc khi {home.vi}!</>}</>
           : last ? <>Đó là <E>{last.en}</E>, chưa đúng rồi. Bé chọn lại nhé!</>
-            : kind === 'home' ? <><E>{ASK.home}</E> Bạn <E>{it.en}</E> sống ở đâu? Chạm vào nhà của bạn ấy nhé.</>
-              : kind === 'color' ? <><E>{ASK.color}</E> <E>{it.en}</E> màu gì? Chạm vào hũ sơn cùng màu nhé.</>
-                : <><E>{ASK.wear}</E> <E>{it.en}</E> mặc khi trời nóng hay trời lạnh?</>}
+            : kind === 'home' ? <><E>{ASK.home}</E> Bạn <E>{it.en}</E> sống ở đâu? Bé kéo bạn ấy về đúng nhà nhé.</>
+              : kind === 'color' ? <><E>{ASK.color}</E> <E>{it.en}</E> màu gì? Bé kéo nó vào hũ sơn cùng màu nhé.</>
+                : <><E>{ASK.wear}</E> <E>{it.en}</E> mặc khi trời nóng hay trời lạnh? Bé kéo nó vào ô đúng nhé.</>}
       </Coach>
     </>
   )

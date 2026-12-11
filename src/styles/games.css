@@ -36,3 +36,7 @@
   .sort-lay { top: 110px; }
   .mix-card { padding-top: 110px; }
 }
+
+/* things the child drags (activities/drag.ts) */
+[data-drag] { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.dragging { z-index: 30 !important; cursor: grabbing; }

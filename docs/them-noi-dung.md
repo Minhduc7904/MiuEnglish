@@ -24,7 +24,7 @@ Nhạc nền của đảo là một mục trong `THEMES` (`src/lib/music.ts`).
 
 Trò `match` (lật thẻ) vẫn còn trong code nhưng không dùng trong cấp nào vì Miu không thích; đừng thêm lại.
 
-Quy ước: chỉ dùng chạm (không kéo thả), thiết kế cho 390×800 trước, vùng chạm ≥ 56 px với trò mới (tối thiểu 44 px), sai thì đọc tên thứ bé vừa chọn và cho thử lại, không trừ điểm, không ép thời gian ở cấp 1.
+Quy ước: thao tác nào tự nhiên là kéo (đưa vật vào chỗ) thì dùng `drag()` trong `activities/drag.ts` và giữ chạm làm dự phòng; robot kéo bằng `tools.drag(from, to)`. Thiết kế cho 390×800 trước, vùng chạm ≥ 56 px với trò mới (tối thiểu 44 px), sai thì đọc tên thứ bé vừa chọn và cho thử lại, không trừ điểm, không ép thời gian ở cấp 1.
 
 ## Thêm một bài hát
 

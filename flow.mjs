@@ -160,7 +160,15 @@ const play = {
   },
 }
 // a game added later brings its own robot: flow/<type>.mjs exports default async (tools) => {…}
-const tools = { page, click, shot, sleep, has, pickRounds: (...a) => play.pickRounds(...a) }
+// drag one thing onto another with the mouse, the way a finger would (fx, fy: where on the target to let go)
+const drag = async (from, to, fx = 0.5, fy = 0.5) => {
+  const a = await page.locator(from).first().boundingBox(), b = await page.locator(to).first().boundingBox()
+  if (!a || !b) throw new Error(`drag: missing ${a ? to : from}`)
+  await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2); await page.mouse.down()
+  await page.mouse.move(b.x + b.width * fx, b.y + b.height * fy, { steps: 8 }); await sleep(60)
+  await page.mouse.up()
+}
+const tools = { page, click, shot, sleep, has, drag, pickRounds: (...a) => play.pickRounds(...a) }
 const robot = async (step) => {
   if (play[step]) return play[step]()
   const f = new URL(`./flow/${step}.mjs`, import.meta.url)

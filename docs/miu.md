@@ -68,3 +68,8 @@ Các luật chung của dự án (nhân vật tự vẽ có khớp, không emoji
 Tên và thông tin của Miu chỉ nằm trong tài liệu nội bộ này. Không đưa vào bản publish, câu thoại, hay yêu cầu gửi tới dịch vụ bên ngoài, trừ khi người dùng bảo làm vậy.
 
 Đã làm trong đợt 2026-12-11: mở hết 9 đảo, Góc chơi, Góc hát 45 bài, trò chọn chữ `readPick` ở các cấp ★★★. Chờ người dùng nghe thử và duyệt danh sách bài hát (xem HANDOFF).
+
+## Người dùng nói thêm (2026-12-11, sau khi xem bản v8)
+
+- Trò nào kéo thả được thì cho **kéo thả**, bấm để chọn "không hay": ghép hình phải kéo mảnh từ ngoài vào bảng, cho ăn thì kéo đồ ăn vào miệng, hứng đồ thì kéo cái giỏ đi hứng, thả hình thì kéo hình vào hộp. Điều này thay cho quy ước "chỉ dùng chạm" của đợt trước.
+- Mỗi trò phải có **giọng hướng dẫn** để bé hiểu cách chơi (lời tiếng Việt của Foxy khi vào trò; chạm vào Foxy thì nghe lại).

@@ -17,7 +17,7 @@ Khi kiểm tra tự động, chạy dev server ở cổng cố định: `npx vit
 
 Cần Playwright Chromium đã cài trên máy (`playwright-core` dùng bản trong `%LOCALAPPDATA%\ms-playwright`).
 
-- `node flow.mjs http://localhost:5199/ <levelId> [outDir] [savedJson]`: tự chơi trọn một cấp (ví dụ `numbers-2`), cố ý sai một lần ở mỗi trò, in tiến độ đã lưu và lỗi console. Ảnh chụp vào `.shots/`. Chỉ chạy được trên dev server vì cần `data-correct`. Trò không có handler trong object `play` sẽ dùng `flow/<type>.mjs` nếu có, nếu không thì dùng kiểu mặc định (mỗi vòng bấm `[data-wrong]` một lần rồi `[data-correct]`).
+- `node flow.mjs http://localhost:5199/ <levelId> [outDir] [savedJson]`: tự chơi trọn một cấp (ví dụ `numbers-2`), cố ý sai một lần ở mỗi trò, in tiến độ đã lưu và lỗi console. Ảnh chụp vào `.shots/`. Chỉ chạy được trên dev server vì cần `data-correct`. Trò không có handler trong object `play` sẽ dùng `flow/<type>.mjs` nếu có, robot trong đó có `drag(from, to)` để kéo thả bằng chuột; nếu không thì dùng kiểu mặc định (mỗi vòng bấm `[data-wrong]` một lần rồi `[data-correct]`).
 - `node shot.mjs <url> <out.png> [w] [h] [waitMs] [selector…]`: chụp một màn hình; các selector được bấm lần lượt **sau** khi chờ. Ghi ảnh vào `.shots/` hoặc thư mục tạm, không ghi vào gốc dự án.
 - Deep link dev: `#dev-<levelId>-<bước>` (bước tính từ 0, ví dụ `#dev-numbers-3-1`), `#dev-island-<id>`, `#dev-album`, `#dev-home`, `#dev-play`, `#dev-songs`, `#gallery`, `#gallery-kid`, `#gallery-body`. Thêm `fast` vào hash để bài hát và freeze dance chạy nhanh, không tiếng.
 - Kiểm tra dữ liệu cũ: truyền `savedJson` dạng `{"done":{"pets":3},"stickers":[…]}` cho `flow.mjs`.
