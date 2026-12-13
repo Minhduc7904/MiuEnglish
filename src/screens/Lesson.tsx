@@ -33,6 +33,7 @@ import { ReadPick } from '../activities/ReadPick'
 import { YesNo } from '../activities/YesNo'
 import { OddOne } from '../activities/OddOne'
 import { Quickfire } from '../activities/Quickfire'
+import { Flashcards } from '../activities/Flashcards'
 import { Peekaboo } from '../activities/Peekaboo'
 import { type StepProps, shuffle } from '../activities/shared'
 import { TopBar } from '../components/ui'
@@ -46,6 +47,7 @@ const GAMES: Record<ActivityType, (p: StepProps) => React.ReactNode> = {
   learn: Learn, find: Find, copyMe: CopyMe, match: Match, simonSays: SimonSays, rhythm: Rhythm, whatDoing: WhatDoing, freezeDance: FreezeDance, song: Song,
   howMany: HowMany, balloonPop: BalloonPop, connectDots: ConnectDots, follow: Follow, whichMore: WhichMore, howOld: HowOld, whereIs: WhereIs, howFeel: HowFeel, build: Build,
   peekaboo: Peekaboo, paint: Paint, whatColor: WhatColor, mixColor: MixColor, catch: Catch, feed: Feed, bingo: Bingo, sort: Sort, puzzle: Puzzle, shapeSorter: ShapeSorter, hideSeek: HideSeek, weatherWheel: WeatherWheel, dressUp: DressUp, readPick: ReadPick, yesNo: YesNo, oddOne: OddOne, quickfire: Quickfire,
+  flashcards: Flashcards,
 }
 
 /** One level = one short lesson: its steps come from the content data, then the star. */

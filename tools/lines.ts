@@ -12,6 +12,7 @@ import { COLORS, MIXES, WHAT_COLOR } from '../src/content/topics/colors'
 import { COUNT_FOOD, FOOD } from '../src/content/topics/food'
 import { HIDERS, PLACES, SHAPES, TOYS } from '../src/content/topics/toys'
 import { CLOTHES, WEATHER } from '../src/content/topics/weather'
+import { VERB_ITEMS, verbIng } from '../src/content/topics/verbs'
 
 type Line = { file: string; text: string; lang: 'en' | 'vi'; voice: 'teach' | 'foxy'; rate?: string }
 const L: Line[] = []
@@ -189,6 +190,17 @@ vi('perfect', 'Bé không sai lần nào. Hoàn hảo!')
 vi('island', 'Mỗi ngôi sao là một chặng khó hơn. Bé chọn một chặng để chơi nhé!')
 vi('soon', 'Chỗ này sắp mở rồi. Bé chờ thêm một chút nhé!')
 vi('lock_level', 'Bé chơi xong chặng trước để mở chặng này nhé!')
+
+/* ── action words (talking flashcards), 2026-12-13 ── */
+for (const v of VERB_ITEMS) {
+  teach(v.clip.w, `${v.en[0].toUpperCase()}${v.en.slice(1)}.`, '-20%')
+  vi(v.clip.vi.slice(3), sayVi(v.vi))
+  teach(v.more!.he, verbIng(v.ing!, 'he'))
+  teach(v.more!.she, verbIng(v.ing!, 'she'))
+  if (v.move) foxy(v.move.clip, v.move.en, '-8%')
+}
+vi('flash', 'Mình cùng xem thẻ biết nói nhé! Bé nghe rồi nói theo thật to.')
+vi('flash_done', 'Bé giỏi quá! Giờ mình chơi với các từ này nhé.')
 
 const AUDIO = 'audio-src'
 if (process.argv.includes('--check')) {

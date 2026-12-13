@@ -1,7 +1,7 @@
 import type { AnimalId, SceneId } from '../characters'
 
 /* Content engine: every lesson is built from data, so new topics need no new screens. */
-export type TopicId = 'animals' | 'actions' | 'numbers' | 'body' | 'feelings' | 'colors' | 'food' | 'toys' | 'shapes' | 'places' | 'weather' | 'clothes'
+export type TopicId = 'animals' | 'actions' | 'numbers' | 'body' | 'feelings' | 'colors' | 'food' | 'toys' | 'shapes' | 'places' | 'weather' | 'clothes' | 'verbs'
 export type ArtRef =
   | { k: 'animal'; id: AnimalId }
   /** the child's companion (boy or girl, chosen by parents) performing a rig action */
@@ -13,6 +13,8 @@ export type ArtRef =
   | { k: 'hands'; n: number }
   /** the companion touching one of its body parts */
   | { k: 'part'; part: string }
+  /** an action word: the companion in its own little animated scene (characters/verbs) */
+  | { k: 'verb'; id: string }
 
 export type Item = {
   id: string
@@ -43,6 +45,8 @@ export type Item = {
   home?: 'farm' | 'jungle' | 'water'
   /** clothes: the weather they are worn in (sort and dress-up games) */
   wear?: 'hot' | 'cold'
+  /** action words: when the card comes in the talking-flashcard video (s) */
+  at?: number
   /** more clips by role: catch, feed, paint, puton, isit… */
   more?: Record<string, string>
 }
@@ -51,7 +55,7 @@ export type ActivityType =
   | 'learn' | 'find' | 'copyMe' | 'match' | 'simonSays' | 'rhythm' | 'whatDoing' | 'freezeDance' | 'song'
   | 'howMany' | 'balloonPop' | 'connectDots' | 'follow' | 'whichMore' | 'howOld' | 'whereIs' | 'howFeel' | 'build'
   | 'peekaboo' | 'paint' | 'whatColor' | 'mixColor' | 'catch' | 'feed' | 'sort' | 'puzzle' | 'shapeSorter' | 'hideSeek'
-  | 'weatherWheel' | 'dressUp' | 'readPick' | 'yesNo' | 'bingo' | 'oddOne' | 'quickfire'
+  | 'weatherWheel' | 'dressUp' | 'readPick' | 'yesNo' | 'bingo' | 'oddOne' | 'quickfire' | 'flashcards'
 export type Activity = {
   type: ActivityType
   /** new = this level's words, mix = new words + a few from earlier levels (spiral review), all = every word of the island so far */
@@ -72,7 +76,7 @@ export type Level = {
   newGames: ActivityType[]
   soon?: boolean
 }
-export type ThemeId = 'map' | 'move' | 'numbers' | 'animals' | 'body' | 'colors' | 'food' | 'toys' | 'weather' | 'review'
+export type ThemeId = 'map' | 'move' | 'numbers' | 'animals' | 'body' | 'colors' | 'food' | 'toys' | 'weather' | 'verbs' | 'review'
 export type Island = {
   id: string
   title: string
@@ -122,4 +126,5 @@ export const GAME: Record<ActivityType, { vi: string; icon: string }> = {
   bingo: { vi: 'Bingo', icon: 'grid' },
   oddOne: { vi: 'Bạn nào khác?', icon: 'odd' },
   quickfire: { vi: 'Thật nhanh', icon: 'bolt' },
+  flashcards: { vi: 'Thẻ biết nói', icon: 'cards' },
 }

@@ -6,9 +6,10 @@ import { PLACES, SHAPES, TOYS, placeIds, shapeIds, toyIds } from './topics/toys'
 import { CLOTHES, WEATHER, cloIds, wxIds } from './topics/weather'
 import { BODY, FEELINGS, bodyIds, feelIds } from './topics/body'
 import { NUMBERS, numIds } from './topics/numbers'
+import { VERB_ITEMS, verbIds } from './topics/verbs'
 import type { Activity, ActivityType, Island, Item, Level } from './types'
 
-export const ITEMS: Item[] = [...ACTIONS, ...NUMBERS, ...ANIMALS, ...BODY, ...FEELINGS, ...COLORS, ...FOOD, ...TOYS, ...SHAPES, ...PLACES, ...WEATHER, ...CLOTHES]
+export const ITEMS: Item[] = [...ACTIONS, ...NUMBERS, ...ANIMALS, ...BODY, ...FEELINGS, ...COLORS, ...FOOD, ...TOYS, ...SHAPES, ...PLACES, ...WEATHER, ...CLOTHES, ...VERB_ITEMS]
 const BY_ID = new Map(ITEMS.map((i) => [i.id, i]))
 export const item = (id: string) => BY_ID.get(id)!
 export const hasItem = (id: string) => BY_ID.has(id)
@@ -102,6 +103,18 @@ export const ISLANDS: Island[] = [
         [{ type: 'learn' }, { type: 'dressUp', n: 6 }, { type: 'balloonPop', n: 5 }, { type: 'find', from: 'mix', n: 6 }], ['dressUp', 'balloonPop']),
       lv('weather', 3, [...cloIds('dress', 'boots', 'umbrella', 'scarf'), ...wxIds('cloudy', 'hot', 'cold')],
         [{ type: 'learn' }, { type: 'dressUp', set: 'weather', n: 5 }, { type: 'sort', set: 'wear', n: 6 }, { type: 'readPick', from: 'all', n: 5 }, { type: 'song', song: 'rain' }], ['dressUp', 'sort', 'readPick']),
+    ],
+  },
+  {
+    // learned with talking flashcards: the video's sound, the app's own animated scenes
+    id: 'verbs', title: 'Action Words', vi: 'Bé làm gì nào?', tone: 'lemon', host: { k: 'verb', id: 'bike' }, scene: 'playground', music: 'verbs',
+    levels: [
+      lv('verbs', 1, verbIds(0, 10),
+        [{ type: 'flashcards' }, { type: 'find', n: 6 }, { type: 'copyMe', n: 4 }, { type: 'balloonPop', n: 6 }], ['flashcards', 'find', 'copyMe', 'balloonPop']),
+      lv('verbs', 2, verbIds(10, 17),
+        [{ type: 'flashcards' }, { type: 'peekaboo', n: 5 }, { type: 'whatDoing', from: 'mix', n: 5 }, { type: 'balloonPop', from: 'mix', n: 6 }], ['peekaboo', 'whatDoing']),
+      lv('verbs', 3, verbIds(17, 24),
+        [{ type: 'flashcards' }, { type: 'readPick', from: 'all', n: 5 }, { type: 'bingo', from: 'all' }, { type: 'find', from: 'mix', n: 6 }], ['readPick', 'bingo']),
     ],
   },
   {

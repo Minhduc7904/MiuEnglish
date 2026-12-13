@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 import { B } from '../rig/Rig'
 import type { Animator } from '../rig/core'
 import { type BSpec, Wearing, useWorn } from './Biped'
@@ -159,7 +159,7 @@ function LegLow() {
   if (on('socks')) return <path d="M-7.5 7.2 h15 v2.4 h-15z M-7.5 11.4 h15 v2.4 h-15z" fill="#fff" />
   return null
 }
-function Foot() {
+function Shoe() {
   const on = useOn()
   if (on('boots')) return (
     <>
@@ -178,6 +178,11 @@ function Foot() {
   )
   return null
 }
+/** shoes, then whatever the scene puts on both feet (skis, rollerblades) */
+function Foot() {
+  const h = useContext(HoldCtx)
+  return <><Shoe />{h?.feet}</>
+}
 /* The umbrella is drawn upright for the arm pose of holdAnim() (hand frame turned -165°), leaning a little over the head. */
 const RIBS = [-62, -37, -12, 12, 37, 62]
 export const Umbrella = () => (
@@ -194,7 +199,14 @@ export const Umbrella = () => (
 )
 function Held({ side }: { side: -1 | 1 }) {
   const on = useOn()
-  return side === 1 && on('umbrella') ? <g transform="rotate(157)"><Umbrella /></g> : null
+  const h = useContext(HoldCtx)
+  const thing = side === 1 ? h?.R : h?.L
+  return (
+    <>
+      {side === 1 && on('umbrella') && <g transform="rotate(157)"><Umbrella /></g>}
+      {thing && <B id={side < 0 ? 'heldL' : 'heldR'}>{thing}</B>}
+    </>
+  )
 }
 /** The arm pose for holding the umbrella up, laid over any action: wrap the kid's animator with it while the umbrella is worn. */
 export const holdAnim = (base: Animator): Animator => (t, at, action) => {
@@ -205,6 +217,12 @@ export const holdAnim = (base: Animator): Animator => (t, at, action) => {
   return p
 }
 const WEAR = { ArmLow, Held, LegLow, Foot }
+
+/* Things a scene puts in the companion's hands (toothbrush, microphone, ski poles…) or on both feet. A held thing sits in
+   its own bone (heldL / heldR) inside the hand, so it follows every joint; the animator may turn that bone to keep it upright. */
+export type Hold = { L?: ReactNode; R?: ReactNode; feet?: ReactNode }
+const HoldCtx = createContext<Hold | null>(null)
+export const Holding = ({ hold, children }: { hold: Hold | null; children: ReactNode }) => <HoldCtx.Provider value={hold}>{children}</HoldCtx.Provider>
 
 const star = 'M0 -9 l2.7 5.6 6.1 .8 -4.5 4.2 1.1 6 -5.4 -3 -5.4 3 1.1 -6 -4.5 -4.2 6.1 -.8z'
 const heart = 'M0 7 c-13 -9 -8 -17 0 -11 c8 -6 13 2 0 11z'

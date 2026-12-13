@@ -7,6 +7,7 @@ import { play, vi } from '../lib/audio'
 import { music } from '../lib/music'
 import { dueWords, levelOpen, nextLevel, useStore } from '../lib/store'
 import { Stage } from '../scenes/Stage'
+import { VerbStage } from '../characters/verbs'
 
 /* One island = a path of three stops. Each star is a harder level with new words and a new game. */
 const NAMES = ['Khởi động', 'Tăng tốc', 'Thử thách']
@@ -30,7 +31,9 @@ export function IslandScreen({ id, onBack, onLevel }: { id: string; onBack: () =
       <TopBar onHome={onBack} title={island.title} />
       <main className="content">
         <div className="scene-card banner">
-          <Stage animal={host.id} scene={island.scene} action={host.action ?? 'idle'} k={1.05} className="stage" label={island.title} />
+          {island.host.k === 'verb'
+            ? <VerbStage id={island.host.id} kid={s.kid === 'boy' ? 'boy' : 'girl'} className="stage" label={island.title} />
+            : <Stage animal={host.id} scene={island.scene} action={host.action ?? 'idle'} k={1.05} className="stage" label={island.title} />}
           <div className="banner-plate">
             <b>{island.title}</b>
             <small>{island.vi}</small>

@@ -36,7 +36,7 @@ Bài hát không có clip giọng: chúng là dữ liệu nốt nhạc trong `sr
 
 ## Publish
 
-Bản dùng thử nằm trên một artifact claude.ai riêng tư, slug `dedcb13d-c0e8-4b01-8899-372695d05c5c`. Publish bằng công cụ `publish_files` của MCP server `claude-artifacts`:
+Bản dùng thử nằm trên một artifact claude.ai riêng tư, slug `e091ae62-eb82-4cac-a2ec-81eedb5b36a4` (tạo 2026-12-13; artifact cũ `dedcb13d-…` không còn truy cập được). Publish bằng công cụ `publish_files` của MCP server `claude-artifacts`:
 
 1. `npm run build`.
 2. `get_artifact` để lấy `version` hiện tại làm `base_version`.

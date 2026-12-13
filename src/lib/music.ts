@@ -32,6 +32,7 @@ const THEMES: Record<ThemeId, Theme> = {
   food: { bpm: 86, root: 60, voice: 'steel', seed: 71 },
   toys: { bpm: 78, root: 65, voice: 'box', seed: 83, oct: 12 },
   weather: { bpm: 70, root: 62, voice: 'bell', seed: 97, pad: true },
+  verbs: { bpm: 92, root: 64, voice: 'marimba', seed: 113 },
   review: { bpm: 80, root: 67, voice: 'celesta', seed: 101 },
 }
 

@@ -353,6 +353,13 @@ button:active > .say { transform: translateY(3px); }
 .song-sound.armed { pointer-events: auto; z-index: 3; }
 .song-sound iframe { width: 100%; height: 100%; border: 0; }
 .tap-cta { position: absolute; left: 50%; top: 29%; translate: -50% -50%; z-index: 2; pointer-events: none; }
+.tap-cta.live { pointer-events: auto; z-index: 4; }
+
+/* ── talking flashcards ── */
+.flash-word { position: absolute; left: 50%; bottom: clamp(12px, 3dvh, 26px); translate: -50% 0; z-index: 4; padding: 4px 30px 8px; border-radius: 26px; background: var(--paper); border: 4px solid #ffd34d; box-shadow: 0 7px 0 var(--paper-edge), var(--shadow); font: 800 clamp(32px, 5.4vw, 60px) / 1.05 var(--display); color: var(--ink); white-space: nowrap; pointer-events: none; animation: pop 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.flash-word.ready { color: #e2571c; border-color: #ff9a8f; }
+.flash-ctl { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.flash .dots button:disabled { cursor: default; }
 .sung .move-ctl, .sung .lyrics, .sung .prompt.on-stage, .sung .round-dots { z-index: 4; }
 
 /* ── what is he doing? ── */

@@ -35,17 +35,17 @@ type Spec = {
   tone: [string, string, string]
 }
 const SPECS: Spec[] = [
-  { type: 'balloonPop', game: BalloonPop, topics: [...PICTURES, 'actions', 'body'], n: 6, tone: ['#ff8fb4', '#d6477f', '#5a0f2e'] },
-  { type: 'find', game: Find, topics: ['numbers', 'animals', 'colors', 'food', 'toys', 'shapes', 'clothes', 'weather', 'actions'], n: 6, tone: ['#ffc83a', '#e0960c', '#5a3a00'] },
-  { type: 'peekaboo', game: Peekaboo, topics: ['animals', 'food', 'toys', 'colors', 'numbers', 'shapes', 'clothes'], n: 6, tone: ['#5fd08a', '#1b9a54', '#073d22'] },
+  { type: 'balloonPop', game: BalloonPop, topics: [...PICTURES, 'actions', 'body', 'verbs'], n: 6, tone: ['#ff8fb4', '#d6477f', '#5a0f2e'] },
+  { type: 'find', game: Find, topics: ['numbers', 'animals', 'colors', 'food', 'toys', 'shapes', 'clothes', 'weather', 'actions', 'verbs'], n: 6, tone: ['#ffc83a', '#e0960c', '#5a3a00'] },
+  { type: 'peekaboo', game: Peekaboo, topics: ['animals', 'food', 'toys', 'colors', 'numbers', 'shapes', 'clothes', 'verbs'], n: 6, tone: ['#5fd08a', '#1b9a54', '#073d22'] },
   { type: 'catch', game: Catch, topics: ['colors', 'food', 'shapes'], ok: (i) => !!i.more?.catch, n: 3, tone: ['#ffa65c', '#d9741c', '#5a2a00'] },
   { type: 'feed', game: Feed, topics: ['food'], ok: (i) => !!i.more?.feed, n: 6, tone: ['#ff7d6e', '#d2493c', '#5a120b'] },
-  { type: 'bingo', game: Bingo, topics: ['animals', 'food', 'toys', 'colors', 'numbers', 'clothes'], n: 6, tone: ['#a78bff', '#6b4be0', '#24126b'] },
+  { type: 'bingo', game: Bingo, topics: ['animals', 'food', 'toys', 'colors', 'numbers', 'clothes', 'verbs'], n: 6, tone: ['#a78bff', '#6b4be0', '#24126b'] },
   { type: 'puzzle', game: Puzzle, topics: ['animals', 'toys'], n: 3, tone: ['#5cc8ff', '#1f8fd6', '#06375a'] },
   { type: 'quickfire', game: Quickfire, topics: PICTURES, n: 12, tone: ['#ffd84d', '#e0a80c', '#5a4200'] },
   { type: 'oddOne', game: OddOne, topics: ['animals'], n: 5, tone: ['#7fe0d2', '#2aa898', '#07433b'] },
   { type: 'yesNo', game: YesNo, topics: ['animals', 'food', 'toys'], ok: (i) => !!i.more?.isit, n: 6, tone: ['#9be36a', '#5aae24', '#1f4a05'] },
-  { type: 'readPick', game: ReadPick, topics: ['animals', 'colors', 'food', 'toys', 'numbers', 'clothes'], n: 5, tone: ['#8fb4ff', '#3f6fe0', '#0f2a6b'] },
+  { type: 'readPick', game: ReadPick, topics: ['animals', 'colors', 'food', 'toys', 'numbers', 'clothes', 'verbs'], n: 5, tone: ['#8fb4ff', '#3f6fe0', '#0f2a6b'] },
   { type: 'paint', game: Paint, topics: ['colors'], ok: (i) => !!i.more?.paint, n: 4, tone: ['#ff9ad8', '#d94fa8', '#5a0f43'] },
   { type: 'shapeSorter', game: ShapeSorter, topics: ['shapes'], n: 6, tone: ['#ffb37a', '#e07a2e', '#5a2a05'] },
 ]

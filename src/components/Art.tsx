@@ -2,6 +2,7 @@ import { Animal, type AnimalId } from '../characters'
 import { Hands, NumberTile } from '../characters/props'
 import { ThingSvg } from '../characters/things'
 import { KidFigure, zoomOf } from './KidFigure'
+import { VerbArt, VerbStage } from '../characters/verbs'
 import type { ArtRef, Item } from '../content/types'
 import { useStore } from '../lib/store'
 import { Stage } from '../scenes/Stage'
@@ -19,6 +20,7 @@ export function useActor(art: ArtRef): { id: AnimalId; action?: string } {
   if (art.k === 'animal') return { id: art.id }
   if (art.k === 'kid') return { id: kid, action: art.action }
   if (art.k === 'part') return { id: kid, action: `touch:${art.part}` }
+  if (art.k === 'verb') return { id: kid }
   return { id: 'fox' }
 }
 
@@ -27,6 +29,7 @@ type Props = { art: ArtRef; action?: string; actionKey?: number; still?: boolean
 export function Art({ art, action, actionKey, still, className }: Props) {
   const a = useActor(art)
   const act = action ?? a.action ?? 'idle'
+  if (art.k === 'verb') return <VerbArt id={art.id} kid={a.id === 'boy' ? 'boy' : 'girl'} still={still} className={className} />
   if (art.k === 'number') return <svg viewBox="-62 -62 124 124" className={className} aria-hidden><NumberTile n={art.n} /></svg>
   if (art.k === 'prop') return <ThingSvg id={art.id} color={art.color} className={className} />
   if (art.k === 'hands') return <svg viewBox="-80 -76 160 136" className={className} aria-hidden><Hands n={art.n} /></svg>
@@ -39,5 +42,7 @@ export function Art({ art, action, actionKey, still, className }: Props) {
 /** The item on its own habitat stage. */
 export function ItemStage({ item, action, actionKey, onTap, k, className = 'stage', custom }: { item: Item; action?: string; actionKey?: number; onTap?: () => void; k?: number; className?: string; custom?: React.ReactNode }) {
   const a = useActor(item.art)
+  // an action word plays its own scene; 'idle' holds it on its poster moment
+  if (item.art.k === 'verb') return <VerbStage id={item.art.id} kid={a.id === 'boy' ? 'boy' : 'girl'} playing={(action ?? 'go') !== 'idle'} actionKey={actionKey} onTap={onTap} label={item.en} className={className} />
   return <Stage animal={a.id} scene={item.scene} action={action ?? a.action ?? 'idle'} actionKey={actionKey} onTap={onTap} k={k} label={item.en} className={className} custom={custom} />
 }

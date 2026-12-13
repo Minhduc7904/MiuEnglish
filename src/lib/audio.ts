@@ -32,6 +32,8 @@ async function urlOf(name: string) {
     return url
   } catch { return null }
 }
+/** cut these clips out of their packs now, so the first one is not late */
+export const preload = (names: string[]) => { names.forEach((n) => { void urlOf(n) }) }
 /** fetch every pack in the background, the shared one first, so no game waits for its voices */
 export function warmAudio() {
   const order = [IX.packs.length - 1, ...IX.packs.map((_, i) => i).slice(0, -1)]
@@ -46,7 +48,11 @@ let cur: HTMLAudioElement | null = null
 let done: (() => void) | null = null
 const cut = () => { cur?.pause(); done?.(); done = null }
 let clip: string | null = null
-const setClip = (c: string | null) => { clip = c; subs.forEach((f) => f()) }
+const setClip = (c: string | null) => {
+  clip = c; subs.forEach((f) => f())
+  // dev: the end-to-end checks read when each clip really started
+  if (import.meta.env.DEV && c) { const w = window as unknown as { __clips?: [number, string][] }; (w.__clips ??= []).push([Math.round(performance.now()), c]) }
+}
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 function one(name: string, url: string) {
@@ -89,6 +95,6 @@ export function stop() { token++; cut(); setClip(null); music.duck(false) }
 /** Vietnamese guidance clip, or nothing when parents switched it off. */
 export const vi = (name: string): Clip => (getState().viVoice ? `vi_${name}` : null)
 export const useClip = () => useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => clip)
-export const isFoxy = (c: string | null) => !!c && /^(vi|e|f|y|m|ss|x|q|song|show|fingers|pop|hm|where|touch|robot|paint|wc|mix|catch|feed|home|put|puton|isit)_/.test(c)
+export const isFoxy = (c: string | null) => !!c && /^(vi|e|f|y|m|ss|x|q|song|show|fingers|pop|hm|where|touch|robot|paint|wc|mix|catch|feed|home|put|puton|isit|go)_/.test(c)
 
 export { sfx } from './music'

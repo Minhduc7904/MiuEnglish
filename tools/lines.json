@@ -5757,5 +5757,735 @@
   "text": "Bé chơi xong chặng trước để mở chặng này nhé!",
   "lang": "vi",
   "voice": "foxy"
+ },
+ {
+  "file": "vb_swim",
+  "text": "Swim.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_swim",
+  "text": "Bơi.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_swim_he",
+  "text": "He is swimming.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_swim_she",
+  "text": "She is swimming.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_swim",
+  "text": "Let's swim!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_jump",
+  "text": "Jump.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_jump",
+  "text": "Nhảy.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_jump_he",
+  "text": "He is jumping.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_jump_she",
+  "text": "She is jumping.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_jump",
+  "text": "Let's jump!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_walk",
+  "text": "Walk.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_walk",
+  "text": "Đi bộ.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_walk_he",
+  "text": "He is walking.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_walk_she",
+  "text": "She is walking.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_walk",
+  "text": "Let's walk!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_run",
+  "text": "Run.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_run",
+  "text": "Chạy.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_run_he",
+  "text": "He is running.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_run_she",
+  "text": "She is running.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_run",
+  "text": "Let's run!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_fly",
+  "text": "Fly.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_fly",
+  "text": "Bay.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_fly_he",
+  "text": "He is flying.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_fly_she",
+  "text": "She is flying.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_fly",
+  "text": "Let's fly!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_dance",
+  "text": "Dance.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_dance",
+  "text": "Nhảy múa.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_dance_he",
+  "text": "He is dancing.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_dance_she",
+  "text": "She is dancing.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_dance",
+  "text": "Let's dance!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_sing",
+  "text": "Sing a song.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_sing",
+  "text": "Hát một bài.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_sing_he",
+  "text": "He is singing a song.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_sing_she",
+  "text": "She is singing a song.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_sing",
+  "text": "Let's sing a song!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_ski",
+  "text": "Ski.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_ski",
+  "text": "Trượt tuyết.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_ski_he",
+  "text": "He is skiing.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_ski_she",
+  "text": "She is skiing.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_ski",
+  "text": "Let's ski!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_sleep",
+  "text": "Sleep.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_sleep",
+  "text": "Ngủ.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_sleep_he",
+  "text": "He is sleeping.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_sleep_she",
+  "text": "She is sleeping.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_sleep",
+  "text": "Let's sleep!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_hug",
+  "text": "Hug.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_hug",
+  "text": "Ôm.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_hug_he",
+  "text": "He is hugging.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_hug_she",
+  "text": "She is hugging.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_hug",
+  "text": "Let's hug!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_bike",
+  "text": "Ride a bike.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_bike",
+  "text": "Đạp xe đạp.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_bike_he",
+  "text": "He is riding a bike.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_bike_she",
+  "text": "She is riding a bike.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vb_catch",
+  "text": "Catch a ball.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_catch",
+  "text": "Bắt bóng.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_catch_he",
+  "text": "He is catching a ball.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_catch_she",
+  "text": "She is catching a ball.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vb_climb",
+  "text": "Climb a tree.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_climb",
+  "text": "Trèo cây.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_climb_he",
+  "text": "He is climbing a tree.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_climb_she",
+  "text": "She is climbing a tree.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vb_kite",
+  "text": "Fly a kite.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_kite",
+  "text": "Thả diều.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_kite_he",
+  "text": "He is flying a kite.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_kite_she",
+  "text": "She is flying a kite.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vb_drive",
+  "text": "Drive a car.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_drive",
+  "text": "Lái ô tô.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_drive_he",
+  "text": "He is driving a car.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_drive_she",
+  "text": "She is driving a car.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vb_unicycle",
+  "text": "Ride a unicycle.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_unicycle",
+  "text": "Đạp xe một bánh.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_unicycle_he",
+  "text": "He is riding a unicycle.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_unicycle_she",
+  "text": "She is riding a unicycle.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vb_rollerblade",
+  "text": "Rollerblade.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_rollerblade",
+  "text": "Trượt patin.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_rollerblade_he",
+  "text": "He is rollerblading.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_rollerblade_she",
+  "text": "She is rollerblading.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vb_bath",
+  "text": "Take a bath.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_bath",
+  "text": "Tắm.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_bath_he",
+  "text": "He is taking a bath.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_bath_she",
+  "text": "She is taking a bath.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vb_tv",
+  "text": "Watch TV.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_tv",
+  "text": "Xem ti vi.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_tv_he",
+  "text": "He is watching TV.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_tv_she",
+  "text": "She is watching TV.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vb_read",
+  "text": "Read a book.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_read",
+  "text": "Đọc sách.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_read_he",
+  "text": "He is reading a book.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_read_she",
+  "text": "She is reading a book.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vb_clean",
+  "text": "Clean my room.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_clean",
+  "text": "Dọn phòng.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_clean_he",
+  "text": "He is cleaning his room.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_clean_she",
+  "text": "She is cleaning her room.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vb_brush",
+  "text": "Brush my teeth.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_brush",
+  "text": "Đánh răng.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_brush_he",
+  "text": "He is brushing his teeth.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_brush_she",
+  "text": "She is brushing her teeth.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vb_wash",
+  "text": "Wash my face.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_wash",
+  "text": "Rửa mặt.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_wash_he",
+  "text": "He is washing his face.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_wash_she",
+  "text": "She is washing her face.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vb_comb",
+  "text": "Comb my hair.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "vi_vb_comb",
+  "text": "Chải tóc.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "ing_vb_comb_he",
+  "text": "He is combing his hair.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_comb_she",
+  "text": "She is combing her hair.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "vi_flash",
+  "text": "Mình cùng xem thẻ biết nói nhé! Bé nghe rồi nói theo thật to.",
+  "lang": "vi",
+  "voice": "foxy"
+ },
+ {
+  "file": "vi_flash_done",
+  "text": "Bé giỏi quá! Giờ mình chơi với các từ này nhé.",
+  "lang": "vi",
+  "voice": "foxy"
  }
 ]

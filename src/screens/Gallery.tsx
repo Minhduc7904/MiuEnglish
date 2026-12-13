@@ -1,12 +1,14 @@
 import { Animal, CHARS, type AnimalId } from '../characters'
 import { TOUCH } from '../characters/kidParts'
 import { ACTIONS } from '../content/topics/actions'
+import { VERBS, VerbStage } from '../characters/verbs'
 
 const cell = { background: '#fff', borderRadius: 10, font: '11px sans-serif', textAlign: 'center' as const }
 /** Dev contact sheet (#gallery): every animal frozen at several moments of its movement. */
 export function Gallery() {
   if (location.hash === '#gallery-kid') return <KidGallery />
   if (location.hash === '#gallery-body') return <BodyGallery />
+  if (location.hash.startsWith('#gallery-verbs')) return <VerbGallery />
   const ids = (Object.keys(CHARS) as AnimalId[]).filter((i) => i !== 'boy' && i !== 'girl')
   return (
     <div style={{ background: '#dff3ff', padding: 12, display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 6 }}>
@@ -69,6 +71,23 @@ export function AppIcon() {
       <div style={{ position: 'absolute', left: -150, top: 40, width: 812 }}>
         <Animal id="fox" action="idle" still={0.5} />
       </div>
+    </div>
+  )
+}
+
+/** Dev contact sheet (#gallery-verbs[-name]): each action-word scene at 4 moments (one scene: 12 moments). */
+function VerbGallery() {
+  const one = /#gallery-verbs-(\w+)/.exec(location.hash)?.[1]
+  const ids = one ? [one] : Object.keys(VERBS)
+  const ts = one ? [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75] : [-1, 0.3, 0.9, 1.6]
+  return (
+    <div style={{ background: '#dff3ff', padding: 6, display: 'grid', gridTemplateColumns: `repeat(${one ? 4 : 8}, 1fr)`, gap: 4, height: '100vh', overflow: 'auto' }}>
+      {ids.flatMap((id, n) => ts.map((t) => (
+        <div key={id + t} style={cell}>
+          <VerbStage id={id} kid={n % 2 ? 'boy' : 'girl'} still={t < 0 ? true : t} className="" />
+          {id} {t < 0 ? 'poster' : t}
+        </div>
+      )))}
     </div>
   )
 }

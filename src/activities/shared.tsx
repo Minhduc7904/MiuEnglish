@@ -27,7 +27,7 @@ export type StepProps = {
 }
 
 /** Pairs that look alike on screen and must never be offered together. */
-const ALIKE = [['act_up', 'act_down'], ['act_sit', 'act_stand'], ['act_sleep', 'act_wake'], ['act_run', 'act_walk', 'act_march'], ['act_dance', 'act_wiggle'], ['act_jump', 'act_hop']]
+const ALIKE = [['act_up', 'act_down'], ['act_sit', 'act_stand'], ['act_sleep', 'act_wake'], ['act_run', 'act_walk', 'act_march'], ['act_dance', 'act_wiggle'], ['act_jump', 'act_hop'], ['vb_run', 'vb_walk'], ['vb_bike', 'vb_unicycle'], ['vb_bath', 'vb_wash']]
 export const alike = (a: string, b: string) => ALIKE.some((g) => g.includes(a) && g.includes(b))
 /** the target plus n wrong options from the same topic */
 export function options(target: Item, pool: Item[], n = 2, ok: (i: Item) => boolean = () => true) {

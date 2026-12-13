@@ -12,7 +12,7 @@ export function Find({ items, pool, act, level, onDone, miss }: StepProps) {
   const [won, setWon] = useState(false)
   const [mood, setMood] = useState<Mood>('idle')
   const it = rounds[r]
-  const body = it.topic === 'actions'
+  const body = it.topic === 'actions' || it.topic === 'verbs'
   const hands = act.as === 'hands'
   const cue = hands ? `fingers_${it.n}` : it.clip.f
   const say = hands ? `Show me ${it.en} fingers!` : it.prompt

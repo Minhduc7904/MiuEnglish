@@ -1,7 +1,8 @@
 import { CHARS } from '../characters'
 import type { ArtRef } from '../content/types'
 import { Rig } from '../rig/Rig'
-import { useActor } from './Art'
+import { useActor, useKid } from './Art'
+import { VerbFigure } from '../characters/verbs'
 
 /* A little clay island with its host on top. Used on the map and on the island screen. */
 export const TONES: Record<string, [top: string, side: string, sand: string]> = {
@@ -12,6 +13,7 @@ export const TONES: Record<string, [top: string, side: string, sand: string]> = 
   sky: ['#8fd6ff', '#4aa8ee', '#ffe9a8'],
   pink: ['#ffb1d0', '#f277a8', '#ffe9a8'],
   teal: ['#7fe0cf', '#35b3a2', '#ffe9a8'],
+  lemon: ['#ffe66d', '#f2bf2f', '#fff3c4'],
   mist: ['#cfe0ee', '#a9c0d4', '#e9eff5'],
 }
 const PROPS: Record<string, React.ReactNode> = {
@@ -73,7 +75,8 @@ const PROPS: Record<string, React.ReactNode> = {
 export function IslandArt({ tone, host, locked, className = 'island-art' }: { tone: string; host: ArtRef; locked?: boolean; className?: string }) {
   const [top, side, sand] = TONES[locked ? 'mist' : tone] ?? TONES.green
   const actor = useActor(host)
-  const d = host.k === 'prop' ? null : CHARS[actor.id]
+  const kid = useKid()
+  const d = host.k === 'prop' || host.k === 'verb' ? null : CHARS[actor.id]
   return (
     <svg viewBox="0 0 200 170" className={className} aria-hidden style={{ overflow: 'visible' }}>
       <ellipse cx={100} cy={142} rx={96} ry={20} fill="#fff" opacity={0.35} />
@@ -83,6 +86,7 @@ export function IslandArt({ tone, host, locked, className = 'island-art' }: { to
       <ellipse cx={74} cy={103} rx={30} ry={7} fill="#fff" opacity={0.22} />
       <g opacity={locked ? 0.5 : 1} style={locked ? { filter: 'grayscale(0.85)' } : undefined}>
         {host.k === 'prop' && PROPS[host.id]}
+        {host.k === 'verb' && <g transform="translate(100 118) scale(0.62)"><VerbFigure id={host.id} kid={kid === 'boy' ? 'boy' : 'girl'} playing={!locked} /></g>}
         {d && (
           <g transform="translate(100 118) scale(0.62)">
             <Rig animator={d.animate} action={locked ? 'idle' : actor.action ?? 'idle'}>

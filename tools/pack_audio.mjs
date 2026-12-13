@@ -7,6 +7,7 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'nod
 const SRC = 'audio-src', OUT = 'public/audio'
 const ANIMALS = 'cat|dog|duck|cow|pig|bird|fish|frog|monkey|lion|elephant|rabbit|horse|sheep|chicken|tiger|bear|mouse|giraffe'
 const GROUPS = [
+  ['verbs', /^((vi_)?vb_|go_vb_|ing_vb_)/],
   ['move', /^(act_|ss_|ing_|x_|vi_act_|song_happy)/],
   ['numbers', /^(num_|show_|fingers_|pop_|im_|hm_|vi_num_|song_monkeys)/],
   ['body', /^(part_|s_part_|where_|touch_|vi_part_|[ws]_feel_|vi_feel_|robot_|song_hskt)/],
