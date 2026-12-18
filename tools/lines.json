@@ -14,12 +14,6 @@
   "rate": "-5%"
  },
  {
-  "file": "vi_act_stand",
-  "text": "Đứng lên nào!",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "ing_stand_he",
   "text": "He is standing up.",
   "lang": "en",
@@ -46,12 +40,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-5%"
- },
- {
-  "file": "vi_act_sit",
-  "text": "Ngồi xuống nào!",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_sit_he",
@@ -82,12 +70,6 @@
   "rate": "-5%"
  },
  {
-  "file": "vi_act_jump",
-  "text": "Nhảy lên thật cao nào!",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "ing_jump_he",
   "text": "He is jumping.",
   "lang": "en",
@@ -114,12 +96,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-5%"
- },
- {
-  "file": "vi_act_clap",
-  "text": "Vỗ tay nào!",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_clap_he",
@@ -150,12 +126,6 @@
   "rate": "-5%"
  },
  {
-  "file": "vi_act_wave",
-  "text": "Vẫy tay chào nào!",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "ing_wave_he",
   "text": "He is waving.",
   "lang": "en",
@@ -184,12 +154,6 @@
   "rate": "-5%"
  },
  {
-  "file": "vi_act_up",
-  "text": "Giơ hai tay lên cao nào!",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "act_down",
   "text": "Hands down!",
   "lang": "en",
@@ -204,12 +168,6 @@
   "rate": "-5%"
  },
  {
-  "file": "vi_act_down",
-  "text": "Bỏ hai tay xuống nào!",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "act_turn",
   "text": "Turn around!",
   "lang": "en",
@@ -222,12 +180,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-5%"
- },
- {
-  "file": "vi_act_turn",
-  "text": "Xoay một vòng nào!",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_turn_he",
@@ -258,12 +210,6 @@
   "rate": "-5%"
  },
  {
-  "file": "vi_act_toes",
-  "text": "Cúi xuống chạm ngón chân nào!",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "act_stomp",
   "text": "Stomp your feet!",
   "lang": "en",
@@ -276,12 +222,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-5%"
- },
- {
-  "file": "vi_act_stomp",
-  "text": "Dậm chân thật mạnh nào!",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_stomp_he",
@@ -312,12 +252,6 @@
   "rate": "-5%"
  },
  {
-  "file": "vi_act_nod",
-  "text": "Gật đầu nào!",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "ing_nod_he",
   "text": "He is nodding.",
   "lang": "en",
@@ -346,12 +280,6 @@
   "rate": "-5%"
  },
  {
-  "file": "vi_act_shake",
-  "text": "Lắc đầu nào!",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "act_run",
   "text": "Run!",
   "lang": "en",
@@ -364,12 +292,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-5%"
- },
- {
-  "file": "vi_act_run",
-  "text": "Chạy tại chỗ thật nhanh nào!",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_run_he",
@@ -400,12 +322,6 @@
   "rate": "-5%"
  },
  {
-  "file": "vi_act_walk",
-  "text": "Đi bộ tại chỗ nào!",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "ing_walk_he",
   "text": "He is walking.",
   "lang": "en",
@@ -432,12 +348,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-5%"
- },
- {
-  "file": "vi_act_hop",
-  "text": "Nhảy lò cò một chân nào!",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_hop_he",
@@ -468,12 +378,6 @@
   "rate": "-5%"
  },
  {
-  "file": "vi_act_dance",
-  "text": "Nhảy múa thật vui nào!",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "ing_dance_he",
   "text": "He is dancing.",
   "lang": "en",
@@ -500,12 +404,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-5%"
- },
- {
-  "file": "vi_act_stretch",
-  "text": "Vươn vai thật cao nào!",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_stretch_he",
@@ -536,12 +434,6 @@
   "rate": "-5%"
  },
  {
-  "file": "vi_act_sleep",
-  "text": "Nhắm mắt ngủ nào!",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "ing_sleep_he",
   "text": "He is sleeping.",
   "lang": "en",
@@ -570,12 +462,6 @@
   "rate": "-5%"
  },
  {
-  "file": "vi_act_wake",
-  "text": "Thức dậy thôi nào!",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "act_march",
   "text": "March!",
   "lang": "en",
@@ -588,12 +474,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-5%"
- },
- {
-  "file": "vi_act_march",
-  "text": "Đi đều bước nào!",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_march_he",
@@ -624,12 +504,6 @@
   "rate": "-5%"
  },
  {
-  "file": "vi_act_wiggle",
-  "text": "Lắc lư cả người nào!",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "ing_wiggle_he",
   "text": "He is wiggling.",
   "lang": "en",
@@ -656,12 +530,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-5%"
- },
- {
-  "file": "vi_act_freeze",
-  "text": "Đứng im như tượng nào!",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "num_1",
@@ -881,12 +749,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_num_1",
-  "text": "Số một.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "show_2",
   "text": "Show me two!",
   "lang": "en",
@@ -906,12 +768,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_num_2",
-  "text": "Số hai.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "show_3",
@@ -942,12 +798,6 @@
   "rate": "-15%"
  },
  {
-  "file": "vi_num_3",
-  "text": "Số ba.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "show_4",
   "text": "Show me four!",
   "lang": "en",
@@ -974,12 +824,6 @@
   "lang": "en",
   "voice": "teach",
   "rate": "-15%"
- },
- {
-  "file": "vi_num_4",
-  "text": "Số bốn.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "show_5",
@@ -1010,12 +854,6 @@
   "rate": "-15%"
  },
  {
-  "file": "vi_num_5",
-  "text": "Số năm.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "show_6",
   "text": "Show me six!",
   "lang": "en",
@@ -1042,12 +880,6 @@
   "lang": "en",
   "voice": "teach",
   "rate": "-15%"
- },
- {
-  "file": "vi_num_6",
-  "text": "Số sáu.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "show_7",
@@ -1078,12 +910,6 @@
   "rate": "-15%"
  },
  {
-  "file": "vi_num_7",
-  "text": "Số bảy.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "show_8",
   "text": "Show me eight!",
   "lang": "en",
@@ -1112,12 +938,6 @@
   "rate": "-15%"
  },
  {
-  "file": "vi_num_8",
-  "text": "Số tám.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "show_9",
   "text": "Show me nine!",
   "lang": "en",
@@ -1137,12 +957,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_num_9",
-  "text": "Số chín.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "show_10",
@@ -1166,12 +980,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_num_10",
-  "text": "Số mười.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "num_11",
   "text": "Eleven!",
   "lang": "en",
@@ -1184,12 +992,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_num_11",
-  "text": "Số mười một.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "num_12",
@@ -1206,12 +1008,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_num_12",
-  "text": "Số mười hai.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "num_13",
   "text": "Thirteen!",
   "lang": "en",
@@ -1224,12 +1020,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_num_13",
-  "text": "Số mười ba.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "num_14",
@@ -1246,12 +1036,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_num_14",
-  "text": "Số mười bốn.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "num_15",
   "text": "Fifteen!",
   "lang": "en",
@@ -1264,12 +1048,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_num_15",
-  "text": "Số mười lăm.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "num_16",
@@ -1286,12 +1064,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_num_16",
-  "text": "Số mười sáu.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "num_17",
   "text": "Seventeen!",
   "lang": "en",
@@ -1304,12 +1076,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_num_17",
-  "text": "Số mười bảy.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "num_18",
@@ -1326,12 +1092,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_num_18",
-  "text": "Số mười tám.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "num_19",
   "text": "Nineteen!",
   "lang": "en",
@@ -1346,12 +1106,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_num_19",
-  "text": "Số mười chín.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "num_20",
   "text": "Twenty!",
   "lang": "en",
@@ -1364,12 +1118,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_num_20",
-  "text": "Số hai mươi.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "hm_apples",
@@ -1505,12 +1253,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_part_head",
-  "text": "Cái đầu.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "part_hair",
   "text": "Hair.",
   "lang": "en",
@@ -1537,12 +1279,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_part_hair",
-  "text": "Tóc.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "part_eyes",
@@ -1573,12 +1309,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_part_eyes",
-  "text": "Đôi mắt.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "part_ears",
   "text": "Ears.",
   "lang": "en",
@@ -1605,12 +1335,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_part_ears",
-  "text": "Đôi tai.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "part_nose",
@@ -1641,12 +1365,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_part_nose",
-  "text": "Cái mũi.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "part_mouth",
   "text": "Mouth.",
   "lang": "en",
@@ -1673,12 +1391,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_part_mouth",
-  "text": "Cái miệng.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "part_face",
@@ -1709,12 +1421,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_part_face",
-  "text": "Khuôn mặt.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "part_teeth",
   "text": "Teeth.",
   "lang": "en",
@@ -1741,12 +1447,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_part_teeth",
-  "text": "Hàm răng.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "part_neck",
@@ -1777,12 +1477,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_part_neck",
-  "text": "Cái cổ.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "part_shoulders",
   "text": "Shoulders.",
   "lang": "en",
@@ -1809,12 +1503,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_part_shoulders",
-  "text": "Đôi vai.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "part_arms",
@@ -1845,12 +1533,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_part_arms",
-  "text": "Cánh tay.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "part_hands",
   "text": "Hands.",
   "lang": "en",
@@ -1877,12 +1559,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_part_hands",
-  "text": "Bàn tay.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "part_fingers",
@@ -1913,12 +1589,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_part_fingers",
-  "text": "Ngón tay.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "part_tummy",
   "text": "Tummy.",
   "lang": "en",
@@ -1945,12 +1615,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_part_tummy",
-  "text": "Cái bụng.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "part_legs",
@@ -1981,12 +1645,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_part_legs",
-  "text": "Đôi chân.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "part_knees",
   "text": "Knees.",
   "lang": "en",
@@ -2013,12 +1671,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_part_knees",
-  "text": "Đầu gối.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "part_feet",
@@ -2049,12 +1701,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_part_feet",
-  "text": "Bàn chân.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "part_toes",
   "text": "Toes.",
   "lang": "en",
@@ -2083,12 +1729,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_part_toes",
-  "text": "Ngón chân.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "w_feel_happy",
   "text": "Happy.",
   "lang": "en",
@@ -2101,12 +1741,6 @@
   "lang": "en",
   "voice": "teach",
   "rate": "-15%"
- },
- {
-  "file": "vi_feel_happy",
-  "text": "Vui vẻ.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "w_feel_sad",
@@ -2123,12 +1757,6 @@
   "rate": "-15%"
  },
  {
-  "file": "vi_feel_sad",
-  "text": "Buồn.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "w_feel_angry",
   "text": "Angry.",
   "lang": "en",
@@ -2141,12 +1769,6 @@
   "lang": "en",
   "voice": "teach",
   "rate": "-15%"
- },
- {
-  "file": "vi_feel_angry",
-  "text": "Tức giận.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "w_feel_scared",
@@ -2163,12 +1785,6 @@
   "rate": "-15%"
  },
  {
-  "file": "vi_feel_scared",
-  "text": "Sợ hãi.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "w_feel_tired",
   "text": "Tired.",
   "lang": "en",
@@ -2181,12 +1797,6 @@
   "lang": "en",
   "voice": "teach",
   "rate": "-15%"
- },
- {
-  "file": "vi_feel_tired",
-  "text": "Mệt.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "w_feel_hungry",
@@ -2203,12 +1813,6 @@
   "rate": "-15%"
  },
  {
-  "file": "vi_feel_hungry",
-  "text": "Đói bụng.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "w_feel_surprised",
   "text": "Surprised.",
   "lang": "en",
@@ -2221,12 +1825,6 @@
   "lang": "en",
   "voice": "teach",
   "rate": "-15%"
- },
- {
-  "file": "vi_feel_surprised",
-  "text": "Ngạc nhiên.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "robot_head",
@@ -2383,12 +1981,6 @@
   "rate": "-8%"
  },
  {
-  "file": "vi_rabbit",
-  "text": "Con thỏ.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "w_horse",
   "text": "Horse.",
   "lang": "en",
@@ -2429,12 +2021,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-8%"
- },
- {
-  "file": "vi_horse",
-  "text": "Con ngựa.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "w_sheep",
@@ -2479,12 +2065,6 @@
   "rate": "-8%"
  },
  {
-  "file": "vi_sheep",
-  "text": "Con cừu.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "w_chicken",
   "text": "Chicken.",
   "lang": "en",
@@ -2525,12 +2105,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-8%"
- },
- {
-  "file": "vi_chicken",
-  "text": "Con gà.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "w_tiger",
@@ -2575,12 +2149,6 @@
   "rate": "-8%"
  },
  {
-  "file": "vi_tiger",
-  "text": "Con hổ.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "w_bear",
   "text": "Bear.",
   "lang": "en",
@@ -2621,12 +2189,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-8%"
- },
- {
-  "file": "vi_bear",
-  "text": "Con gấu.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "w_mouse",
@@ -2671,12 +2233,6 @@
   "rate": "-8%"
  },
  {
-  "file": "vi_mouse",
-  "text": "Con chuột.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "w_giraffe",
   "text": "Giraffe.",
   "lang": "en",
@@ -2710,12 +2266,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-8%"
- },
- {
-  "file": "vi_giraffe",
-  "text": "Hươu cao cổ.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "isit_cat",
@@ -2893,14 +2443,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_col_red",
-  "text": "Màu đỏ.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_col_red",
-  "text": "Catch the red stars!",
+  "file": "train_col_red",
+  "text": "Put the red star on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -2934,14 +2478,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_col_blue",
-  "text": "Màu xanh dương.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_col_blue",
-  "text": "Catch the blue stars!",
+  "file": "train_col_blue",
+  "text": "Put the blue star on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -2975,14 +2513,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_col_yellow",
-  "text": "Màu vàng.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_col_yellow",
-  "text": "Catch the yellow stars!",
+  "file": "train_col_yellow",
+  "text": "Put the yellow star on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3016,14 +2548,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_col_green",
-  "text": "Màu xanh lá.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_col_green",
-  "text": "Catch the green stars!",
+  "file": "train_col_green",
+  "text": "Put the green star on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3057,14 +2583,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_col_orange",
-  "text": "Màu cam.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_col_orange",
-  "text": "Catch the orange stars!",
+  "file": "train_col_orange",
+  "text": "Put the orange star on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3098,14 +2618,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_col_purple",
-  "text": "Màu tím.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_col_purple",
-  "text": "Catch the purple stars!",
+  "file": "train_col_purple",
+  "text": "Put the purple star on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3139,14 +2653,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_col_pink",
-  "text": "Màu hồng.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_col_pink",
-  "text": "Catch the pink stars!",
+  "file": "train_col_pink",
+  "text": "Put the pink star on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3180,14 +2688,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_col_brown",
-  "text": "Màu nâu.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_col_brown",
-  "text": "Catch the brown stars!",
+  "file": "train_col_brown",
+  "text": "Put the brown star on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3221,14 +2723,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_col_black",
-  "text": "Màu đen.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_col_black",
-  "text": "Catch the black stars!",
+  "file": "train_col_black",
+  "text": "Put the black star on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3262,14 +2758,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_col_white",
-  "text": "Màu trắng.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_col_white",
-  "text": "Catch the white stars!",
+  "file": "train_col_white",
+  "text": "Put the white star on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3303,14 +2793,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_col_grey",
-  "text": "Màu xám.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_col_grey",
-  "text": "Catch the grey stars!",
+  "file": "train_col_grey",
+  "text": "Put the grey star on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3456,14 +2940,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_food_apple",
-  "text": "Quả táo.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_food_apple",
-  "text": "Catch the apples!",
+  "file": "train_food_apple",
+  "text": "Put the apple on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3504,14 +2982,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_food_banana",
-  "text": "Quả chuối.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_food_banana",
-  "text": "Catch the bananas!",
+  "file": "train_food_banana",
+  "text": "Put the banana on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3559,14 +3031,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_food_orange",
-  "text": "Quả cam.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_food_orange",
-  "text": "Catch the oranges!",
+  "file": "train_food_orange",
+  "text": "Put the orange on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3614,14 +3080,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_food_grapes",
-  "text": "Chùm nho.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_food_grapes",
-  "text": "Catch the grapes!",
+  "file": "train_food_grapes",
+  "text": "Put the grapes on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3662,14 +3122,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_food_carrot",
-  "text": "Củ cà rốt.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_food_carrot",
-  "text": "Catch the carrots!",
+  "file": "train_food_carrot",
+  "text": "Put the carrot on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3717,14 +3171,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_food_bread",
-  "text": "Bánh mì.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_food_bread",
-  "text": "Catch the bread!",
+  "file": "train_food_bread",
+  "text": "Put the bread on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3765,14 +3213,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_food_egg",
-  "text": "Quả trứng.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_food_egg",
-  "text": "Catch the eggs!",
+  "file": "train_food_egg",
+  "text": "Put the egg on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3813,14 +3255,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_food_milk",
-  "text": "Sữa.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_food_milk",
-  "text": "Catch the milk!",
+  "file": "train_food_milk",
+  "text": "Put the milk on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3861,14 +3297,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_food_juice",
-  "text": "Nước ép.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_food_juice",
-  "text": "Catch the juice!",
+  "file": "train_food_juice",
+  "text": "Put the juice on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3909,14 +3339,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_food_rice",
-  "text": "Cơm.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_food_rice",
-  "text": "Catch the rice!",
+  "file": "train_food_rice",
+  "text": "Put the rice on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -3957,14 +3381,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_food_watermelon",
-  "text": "Dưa hấu.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_food_watermelon",
-  "text": "Catch the watermelon!",
+  "file": "train_food_watermelon",
+  "text": "Put the watermelon on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -4005,14 +3423,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_food_cake",
-  "text": "Bánh kem.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_food_cake",
-  "text": "Catch the cake!",
+  "file": "train_food_cake",
+  "text": "Put the cake on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -4053,14 +3465,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_food_icecream",
-  "text": "Kem.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_food_icecream",
-  "text": "Catch the ice cream!",
+  "file": "train_food_icecream",
+  "text": "Put the ice cream on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -4101,14 +3507,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_food_pizza",
-  "text": "Bánh pizza.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_food_pizza",
-  "text": "Catch the pizza!",
+  "file": "train_food_pizza",
+  "text": "Put the pizza on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -4149,10 +3549,11 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_toy_ball",
-  "text": "Quả bóng.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "train_toy_ball",
+  "text": "Put the ball on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
   "file": "isit_toy_ball",
@@ -4183,10 +3584,11 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_toy_doll",
-  "text": "Búp bê.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "train_toy_doll",
+  "text": "Put the doll on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
   "file": "isit_toy_doll",
@@ -4217,10 +3619,11 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_toy_teddy",
-  "text": "Gấu bông.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "train_toy_teddy",
+  "text": "Put the teddy bear on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
   "file": "isit_toy_teddy",
@@ -4251,10 +3654,11 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_toy_car",
-  "text": "Ô tô.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "train_toy_car",
+  "text": "Put the car on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
   "file": "isit_toy_car",
@@ -4285,10 +3689,11 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_toy_kite",
-  "text": "Con diều.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "train_toy_kite",
+  "text": "Put the kite on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
   "file": "isit_toy_kite",
@@ -4319,12 +3724,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_toy_train",
-  "text": "Tàu hỏa.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "isit_toy_train",
   "text": "Is it a train?",
   "lang": "en",
@@ -4353,10 +3752,11 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_toy_robot",
-  "text": "Rô-bốt.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "train_toy_robot",
+  "text": "Put the robot on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
   "file": "isit_toy_robot",
@@ -4387,10 +3787,11 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_toy_blocks",
-  "text": "Khối xếp hình.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "train_toy_blocks",
+  "text": "Put the blocks on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
   "file": "isit_toy_blocks",
@@ -4421,10 +3822,11 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_toy_puzzle",
-  "text": "Bộ xếp hình.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "train_toy_puzzle",
+  "text": "Put the puzzle on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
   "file": "isit_toy_puzzle",
@@ -4455,10 +3857,11 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_toy_balloon",
-  "text": "Bóng bay.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "train_toy_balloon",
+  "text": "Put the balloon on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
   "file": "isit_toy_balloon",
@@ -4489,14 +3892,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_shape_circle",
-  "text": "Hình tròn.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_shape_circle",
-  "text": "Catch the circles!",
+  "file": "train_shape_circle",
+  "text": "Put the circle on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -4523,14 +3920,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_shape_square",
-  "text": "Hình vuông.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_shape_square",
-  "text": "Catch the squares!",
+  "file": "train_shape_square",
+  "text": "Put the square on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -4557,14 +3948,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_shape_triangle",
-  "text": "Hình tam giác.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_shape_triangle",
-  "text": "Catch the triangles!",
+  "file": "train_shape_triangle",
+  "text": "Put the triangle on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -4591,14 +3976,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_shape_rectangle",
-  "text": "Hình chữ nhật.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_shape_rectangle",
-  "text": "Catch the rectangles!",
+  "file": "train_shape_rectangle",
+  "text": "Put the rectangle on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -4625,14 +4004,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_shape_star",
-  "text": "Ngôi sao.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_shape_star",
-  "text": "Catch the stars!",
+  "file": "train_shape_star",
+  "text": "Put the star on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -4659,14 +4032,8 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_shape_heart",
-  "text": "Trái tim.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
-  "file": "catch_shape_heart",
-  "text": "Catch the hearts!",
+  "file": "train_shape_heart",
+  "text": "Put the heart on the train!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
@@ -4686,12 +4053,6 @@
   "rate": "-15%"
  },
  {
-  "file": "vi_place_in",
-  "text": "Ở trong.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "w_place_on",
   "text": "On.",
   "lang": "en",
@@ -4706,12 +4067,6 @@
   "rate": "-15%"
  },
  {
-  "file": "vi_place_on",
-  "text": "Ở trên.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "w_place_under",
   "text": "Under.",
   "lang": "en",
@@ -4724,12 +4079,6 @@
   "lang": "en",
   "voice": "teach",
   "rate": "-15%"
- },
- {
-  "file": "vi_place_under",
-  "text": "Ở dưới.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "put_ball_in",
@@ -4809,12 +4158,6 @@
   "rate": "-15%"
  },
  {
-  "file": "vi_wx_sunny",
-  "text": "Trời nắng.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "w_wx_rainy",
   "text": "Rainy.",
   "lang": "en",
@@ -4827,12 +4170,6 @@
   "lang": "en",
   "voice": "teach",
   "rate": "-15%"
- },
- {
-  "file": "vi_wx_rainy",
-  "text": "Trời mưa.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "w_wx_windy",
@@ -4849,12 +4186,6 @@
   "rate": "-15%"
  },
  {
-  "file": "vi_wx_windy",
-  "text": "Trời gió.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "w_wx_snowy",
   "text": "Snowy.",
   "lang": "en",
@@ -4867,12 +4198,6 @@
   "lang": "en",
   "voice": "teach",
   "rate": "-15%"
- },
- {
-  "file": "vi_wx_snowy",
-  "text": "Trời tuyết.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "w_wx_cloudy",
@@ -4889,12 +4214,6 @@
   "rate": "-15%"
  },
  {
-  "file": "vi_wx_cloudy",
-  "text": "Trời nhiều mây.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "w_wx_hot",
   "text": "Hot.",
   "lang": "en",
@@ -4909,12 +4228,6 @@
   "rate": "-15%"
  },
  {
-  "file": "vi_wx_hot",
-  "text": "Trời nóng.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "w_wx_cold",
   "text": "Cold.",
   "lang": "en",
@@ -4927,12 +4240,6 @@
   "lang": "en",
   "voice": "teach",
   "rate": "-15%"
- },
- {
-  "file": "vi_wx_cold",
-  "text": "Trời lạnh.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "w_clo_hat",
@@ -4954,12 +4261,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_clo_hat",
-  "text": "Cái mũ.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "puton_hat",
@@ -4990,12 +4291,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_clo_coat",
-  "text": "Áo khoác.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "puton_coat",
   "text": "Put on your coat!",
   "lang": "en",
@@ -5022,12 +4317,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_clo_tshirt",
-  "text": "Áo phông.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "puton_tshirt",
@@ -5058,12 +4347,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_clo_shorts",
-  "text": "Quần đùi.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "puton_shorts",
   "text": "Put on your shorts!",
   "lang": "en",
@@ -5090,12 +4373,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_clo_shoes",
-  "text": "Đôi giày.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "puton_shoes",
@@ -5126,12 +4403,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_clo_socks",
-  "text": "Đôi tất.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "puton_socks",
   "text": "Put on your socks!",
   "lang": "en",
@@ -5158,12 +4429,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_clo_dress",
-  "text": "Cái váy.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "puton_dress",
@@ -5194,12 +4459,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_clo_boots",
-  "text": "Đôi ủng.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "puton_boots",
   "text": "Put on your boots!",
   "lang": "en",
@@ -5228,12 +4487,6 @@
   "rate": "-10%"
  },
  {
-  "file": "vi_clo_umbrella",
-  "text": "Cái ô.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "puton_umbrella",
   "text": "Put on your umbrella!",
   "lang": "en",
@@ -5260,12 +4513,6 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
- },
- {
-  "file": "vi_clo_scarf",
-  "text": "Khăn quàng.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "puton_scarf",
@@ -5387,376 +4634,445 @@
   "rate": "-5%"
  },
  {
-  "file": "vi_learn_thing",
-  "text": "Mình cùng học từ mới nhé! Bé chạm vào hình để nghe, rồi nói theo Foxy.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_learn_thing",
+  "text": "Let's learn new words! Tap the picture to hear it. Then say it with me.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_peekaboo",
-  "text": "Ú òa! Các bạn đang trốn sau bụi cây. Bé nghe Foxy gọi tên rồi chạm vào đúng bạn nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_peekaboo",
+  "text": "Peekaboo! Who is hiding? Listen, then tap the right friend.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_paint",
-  "text": "Mình cùng tô màu nhé! Bé nghe Foxy nói màu gì rồi chạm vào đúng hũ sơn.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_paint",
+  "text": "Let's paint! Listen for the color. Then tap the right paint pot.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_whatcolor",
-  "text": "Bạn này màu gì nhỉ? Bé nhìn kỹ rồi chạm vào đúng màu nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_whatcolor",
+  "text": "What color is it? Look, then tap the right color.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_mixcolor",
-  "text": "Mình cùng pha màu nhé! Hai màu trộn vào nhau sẽ ra màu gì? Bé chọn màu đúng nào.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_mixcolor",
+  "text": "Let's mix colors! What color do they make? Tap it.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_catch",
-  "text": "Trời đang mưa đồ vật kìa! Bé kéo cái giỏ qua lại để hứng đúng thứ Foxy gọi, và tránh những thứ khác nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_train",
+  "text": "The train is here! Listen, then drag the right thing onto the train.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_feed",
-  "text": "Bạn ấy đói bụng rồi! Bé nghe xem bạn muốn ăn gì rồi kéo đúng món vào miệng bạn nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "e_allaboard",
+  "text": "All aboard! Choo choo!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
  },
  {
-  "file": "vi_sort_home",
-  "text": "Các bạn thú sống ở đâu nhỉ? Bé kéo từng bạn về đúng ngôi nhà của mình nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_feed",
+  "text": "Your friend is hungry! Listen, then drag the right food to the mouth.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_sort_color",
-  "text": "Mình cùng xếp đồ theo màu nhé! Bé nhìn xem đồ vật màu gì rồi kéo vào đúng hũ sơn.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_sort_home",
+  "text": "Where do the animals live? Drag each animal to its home.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_sort_wear",
-  "text": "Món đồ này mặc khi trời nóng hay trời lạnh nhỉ? Bé kéo nó vào ông mặt trời hoặc bông tuyết nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_sort_color",
+  "text": "Let's sort by color! Drag each thing to the right paint pot.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_puzzle",
-  "text": "Bức hình bị tách thành bốn mảnh rồi! Bé kéo từng mảnh vào đúng chỗ trên bảng để ghép lại nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_sort_wear",
+  "text": "Is it for a hot day or a cold day? Drag it to the sun or to the snowflake.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_shapes",
-  "text": "Chiếc hộp có một cái lỗ. Bé nghe tên hình rồi kéo đúng khối thả vào hộp nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_puzzle",
+  "text": "Oh no! The picture is in four pieces. Drag each piece to its place.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_hideseek",
-  "text": "Bé nghe Foxy nói rồi kéo đồ chơi vào trong hộp, lên trên hộp, hoặc xuống dưới hộp nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_shapes",
+  "text": "The box has a hole. Listen, then drag the right shape into the box.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_wheel",
-  "text": "Bé chạm vào vòng quay để xem thời tiết hôm nay, rồi chọn câu trả lời đúng nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_hideseek",
+  "text": "Listen to me. Drag the toy in the box, on the box, or under the box.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_dressup",
-  "text": "Mình cùng mặc đồ cho bạn nhỏ nhé! Bé nghe Foxy nói rồi kéo đúng món đồ lên người bạn.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_wheel",
+  "text": "Tap the wheel to see the weather. Then tap the right answer.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_dressup_weather",
-  "text": "Bé xem thời tiết hôm nay thế nào, rồi kéo món đồ phù hợp lên người bạn nhỏ nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_dressup",
+  "text": "Let's get dressed! Listen, then drag the clothes to your friend.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_readpick",
-  "text": "Bé nhìn hình rồi chọn đúng chữ nhé! Chạm vào cái loa nếu bé muốn nghe đọc.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_dressup_weather",
+  "text": "Look at the weather. Then drag the right clothes to your friend.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_yesno",
-  "text": "Foxy hỏi, bé trả lời nhé! Đúng thì bấm Yes, sai thì bấm No.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_readpick",
+  "text": "Look at the picture. Then tap the right word. Tap the speaker to hear it.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_bingo",
-  "text": "Mình chơi Bingo nhé! Bé nghe Foxy đọc rồi chạm vào đúng hình. Đủ một hàng là thắng!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_yesno",
+  "text": "I ask, you answer! Tap Yes, or tap No.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_oddone",
-  "text": "Có một bạn khác với các bạn còn lại. Bé tìm xem bạn nào nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_bingo",
+  "text": "Let's play Bingo! Listen, then tap the picture. Fill one line to win!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_quickfire",
-  "text": "Thử thách thật nhanh! Bé nghe rồi chạm thật nhanh vào hình đúng nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_oddone",
+  "text": "One is different. Can you find it? Tap it!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_howmany_food",
-  "text": "Có bao nhiêu quả nhỉ? Bé chạm vào từng quả để đếm, rồi chọn số đúng nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_quickfire",
+  "text": "Quick, quick! Listen, and tap the right picture fast!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_playroom",
-  "text": "Đây là góc chơi! Bé chọn trò mình thích rồi chơi thỏa thích nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_howmany_food",
+  "text": "How many are there? Tap each one to count. Then tap the number.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_songroom",
-  "text": "Đây là góc hát! Bé chọn một bài rồi hát và nhảy cùng các bạn nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_playroom",
+  "text": "This is the play corner! Pick a game you like.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_need_net",
-  "text": "Bài hát này cần có mạng. Bé nhờ ba mẹ bật mạng giúp nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_songroom",
+  "text": "This is the song corner! Pick a song. Sing and dance with us!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_try_again",
-  "text": "Chưa đúng rồi. Bé thử lại nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_need_net",
+  "text": "This song needs the internet. Ask Mom or Dad for help.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_learn_act",
-  "text": "Bé xem bạn nhỏ làm động tác, rồi nói theo nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_try_again",
+  "text": "Not quite. Try again!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_find_act",
-  "text": "Nghe Foxy nói, rồi chạm vào bạn đang làm đúng nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_learn_act",
+  "text": "Watch your friend move. Then say it too!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_copy",
-  "text": "Bé đứng dậy, xem bạn làm mẫu rồi làm theo nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_find_act",
+  "text": "Listen to me. Then tap the friend who is doing it.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_simon",
-  "text": "Khi nghe Simon says thì bé làm theo. Không nghe Simon says thì bé đứng im nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_copy",
+  "text": "Stand up! Watch your friend. Then do the same!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_simon_no",
-  "text": "Foxy chưa nói Simon says, nên mình đứng im nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_simon",
+  "text": "Listen for Simon says. Then you do it. No Simon says? Then stay still!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_simon_yes",
-  "text": "Có Simon says rồi, bé làm theo nào!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_simon_no",
+  "text": "I did not say Simon says. So we stay still!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_rhythm",
-  "text": "Bé gõ vào trống đúng số lần Foxy nói nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_simon_yes",
+  "text": "I said Simon says. So do it!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_rhythm_no",
-  "text": "Chưa đúng số lần rồi. Bé đếm lại nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_rhythm",
+  "text": "Listen for the number. Then tap the drum that many times.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_doing",
-  "text": "Bạn nhỏ đang làm gì nhỉ? Bé chọn câu đúng nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_rhythm_no",
+  "text": "Not quite. Count again!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_freeze",
-  "text": "Nhạc bật thì bé nhảy. Nhạc tắt thì bé đứng im như tượng, rồi chạm vào bông tuyết nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_doing",
+  "text": "What is your friend doing? Tap the right answer.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_song",
-  "text": "Mình cùng hát và làm động tác theo bạn nhỏ nào!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_freeze",
+  "text": "Music on, you dance! Music off, you freeze! Then tap the snowflake.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_learn_num",
-  "text": "Mình cùng học số nhé! Bé chạm vào từng số để nghe, rồi đếm táo cùng Foxy.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_song",
+  "text": "Let's sing and move with our friend!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_learn_body",
-  "text": "Mình cùng xem bạn nhỏ nhé! Bé nghe rồi làm theo bạn nào.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_learn_num",
+  "text": "Let's learn numbers! Tap each number to hear it. Then count the apples with me.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_find_num",
-  "text": "Bé nghe Foxy đọc số rồi chạm vào ô số đúng nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_learn_body",
+  "text": "Look at your friend! Listen, then do the same.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_fingers",
-  "text": "Bé chạm vào bàn tay giơ đúng số ngón nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_find_num",
+  "text": "Listen for the number. Then tap it.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_howmany",
-  "text": "Có bao nhiêu nhỉ? Bé chạm vào từng hình để đếm, rồi chọn số đúng nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_fingers",
+  "text": "Tap the hands that show the right number of fingers.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_howmany_body",
-  "text": "Bạn nhỏ có mấy mắt, mấy tai nhỉ? Bé chạm để đếm rồi chọn số đúng nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_howmany",
+  "text": "How many are there? Tap each one to count. Then tap the number.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_count_again",
-  "text": "Chưa đúng rồi. Bé đếm lại thật chậm nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_howmany_body",
+  "text": "How many eyes? How many ears? Tap to count. Then tap the number.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_pop",
-  "text": "Bé nghe Foxy đọc số rồi chạm vào quả bóng bay có số đó nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_count_again",
+  "text": "Not quite. Count again, slowly.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_pop_any",
-  "text": "Bé nghe Foxy nói rồi chạm vào đúng quả bóng bay nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_pop",
+  "text": "Listen for the number. Then pop the balloon with that number.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_dots",
-  "text": "Bé chạm vào các số theo thứ tự từ một đến mười để nối thành hình nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_pop_any",
+  "text": "Listen to me. Then pop the right balloon.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_dots_no",
-  "text": "Chưa đúng thứ tự rồi. Bé tìm số tiếp theo nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_dots",
+  "text": "Tap the numbers in order, from one to ten, to make a picture.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_follow",
-  "text": "Bé giúp bạn ếch nhảy qua ao nhé! Chạm vào lá sen theo đúng thứ tự các số.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_dots_no",
+  "text": "Not that one. Find the next number!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_more",
-  "text": "Bé đếm hai nhóm rồi chạm vào nhóm Foxy hỏi nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_follow",
+  "text": "Help the frog cross the pond! Tap the lily pads in number order.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_more_no",
-  "text": "Chưa đúng. Bé tìm nhóm nhiều hơn nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_more",
+  "text": "Count the two groups. Then tap the one I ask for.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_fewer_no",
-  "text": "Chưa đúng. Bé tìm nhóm ít hơn nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_more_no",
+  "text": "Not quite. Find the group with more.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_howold",
-  "text": "Bạn ấy mấy tuổi nhỉ? Bé đếm số nến trên bánh rồi chọn câu trả lời nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_fewer_no",
+  "text": "Not quite. Find the group with fewer.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_where",
-  "text": "Bé nghe Foxy hỏi rồi chạm vào đúng chỗ trên bạn nhỏ nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_howold",
+  "text": "How old is your friend? Count the candles on the cake. Then tap the answer.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_touch",
-  "text": "Bé nghe rồi chạm vào đúng chỗ trên người mình giống bạn nhỏ nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_where",
+  "text": "Listen to me. Then tap the right place on your friend.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_feel",
-  "text": "Bạn nhỏ đang thấy thế nào nhỉ? Bé nhìn khuôn mặt bạn rồi chọn câu đúng nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_touch",
+  "text": "Listen, then touch your own body, just like your friend!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_build",
-  "text": "Mình cùng lắp rô bốt nhé! Bé nghe xem rô bốt cần gì rồi chọn đúng bộ phận.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_feel",
+  "text": "How does your friend feel? Look at the face. Then tap the answer.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_star",
-  "text": "Bé vừa nhận thêm một ngôi sao của đảo rồi!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_build",
+  "text": "Let's build a robot! Listen. What does the robot need? Tap it.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_perfect",
-  "text": "Bé không sai lần nào. Hoàn hảo!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_star",
+  "text": "You got a new star!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_island",
-  "text": "Mỗi ngôi sao là một chặng khó hơn. Bé chọn một chặng để chơi nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_perfect",
+  "text": "No mistakes. Perfect!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_soon",
-  "text": "Chỗ này sắp mở rồi. Bé chờ thêm một chút nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_island",
+  "text": "Each star is a level with new games. Pick one to play!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
-  "file": "vi_lock_level",
-  "text": "Bé chơi xong chặng trước để mở chặng này nhé!",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "how_soon",
+  "text": "This one is coming soon. Please wait a little!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_lock_level",
+  "text": "Finish the level before this one first!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  },
  {
   "file": "vb_swim",
@@ -5764,12 +5080,6 @@
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_swim",
-  "text": "Bơi.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_swim_he",
@@ -5800,12 +5110,6 @@
   "rate": "-20%"
  },
  {
-  "file": "vi_vb_jump",
-  "text": "Nhảy.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "ing_vb_jump_he",
   "text": "He is jumping.",
   "lang": "en",
@@ -5832,12 +5136,6 @@
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_walk",
-  "text": "Đi bộ.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_walk_he",
@@ -5868,12 +5166,6 @@
   "rate": "-20%"
  },
  {
-  "file": "vi_vb_run",
-  "text": "Chạy.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "ing_vb_run_he",
   "text": "He is running.",
   "lang": "en",
@@ -5900,12 +5192,6 @@
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_fly",
-  "text": "Bay.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_fly_he",
@@ -5936,12 +5222,6 @@
   "rate": "-20%"
  },
  {
-  "file": "vi_vb_dance",
-  "text": "Nhảy múa.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "ing_vb_dance_he",
   "text": "He is dancing.",
   "lang": "en",
@@ -5968,12 +5248,6 @@
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_sing",
-  "text": "Hát một bài.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_sing_he",
@@ -6004,12 +5278,6 @@
   "rate": "-20%"
  },
  {
-  "file": "vi_vb_ski",
-  "text": "Trượt tuyết.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "ing_vb_ski_he",
   "text": "He is skiing.",
   "lang": "en",
@@ -6036,12 +5304,6 @@
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_sleep",
-  "text": "Ngủ.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_sleep_he",
@@ -6072,12 +5334,6 @@
   "rate": "-20%"
  },
  {
-  "file": "vi_vb_hug",
-  "text": "Ôm.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "ing_vb_hug_he",
   "text": "He is hugging.",
   "lang": "en",
@@ -6106,12 +5362,6 @@
   "rate": "-20%"
  },
  {
-  "file": "vi_vb_bike",
-  "text": "Đạp xe đạp.",
-  "lang": "vi",
-  "voice": "foxy"
- },
- {
   "file": "ing_vb_bike_he",
   "text": "He is riding a bike.",
   "lang": "en",
@@ -6126,17 +5376,18 @@
   "rate": "-15%"
  },
  {
+  "file": "go_vb_bike",
+  "text": "Let's ride a bike!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
   "file": "vb_catch",
   "text": "Catch a ball.",
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_catch",
-  "text": "Bắt bóng.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_catch_he",
@@ -6153,17 +5404,18 @@
   "rate": "-15%"
  },
  {
+  "file": "go_vb_catch",
+  "text": "Let's catch a ball!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
   "file": "vb_climb",
   "text": "Climb a tree.",
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_climb",
-  "text": "Trèo cây.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_climb_he",
@@ -6180,17 +5432,18 @@
   "rate": "-15%"
  },
  {
+  "file": "go_vb_climb",
+  "text": "Let's climb a tree!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
   "file": "vb_kite",
   "text": "Fly a kite.",
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_kite",
-  "text": "Thả diều.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_kite_he",
@@ -6207,17 +5460,18 @@
   "rate": "-15%"
  },
  {
+  "file": "go_vb_kite",
+  "text": "Let's fly a kite!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
   "file": "vb_drive",
   "text": "Drive a car.",
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_drive",
-  "text": "Lái ô tô.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_drive_he",
@@ -6234,17 +5488,18 @@
   "rate": "-15%"
  },
  {
+  "file": "go_vb_drive",
+  "text": "Let's drive a car!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
   "file": "vb_unicycle",
   "text": "Ride a unicycle.",
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_unicycle",
-  "text": "Đạp xe một bánh.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_unicycle_he",
@@ -6261,17 +5516,18 @@
   "rate": "-15%"
  },
  {
+  "file": "go_vb_unicycle",
+  "text": "Let's ride a unicycle!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
   "file": "vb_rollerblade",
   "text": "Rollerblade.",
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_rollerblade",
-  "text": "Trượt patin.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_rollerblade_he",
@@ -6288,17 +5544,18 @@
   "rate": "-15%"
  },
  {
+  "file": "go_vb_rollerblade",
+  "text": "Let's rollerblade!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
   "file": "vb_bath",
   "text": "Take a bath.",
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_bath",
-  "text": "Tắm.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_bath_he",
@@ -6315,17 +5572,18 @@
   "rate": "-15%"
  },
  {
+  "file": "go_vb_bath",
+  "text": "Let's take a bath!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
   "file": "vb_tv",
   "text": "Watch TV.",
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_tv",
-  "text": "Xem ti vi.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_tv_he",
@@ -6342,17 +5600,18 @@
   "rate": "-15%"
  },
  {
+  "file": "go_vb_tv",
+  "text": "Let's watch TV!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
   "file": "vb_read",
   "text": "Read a book.",
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_read",
-  "text": "Đọc sách.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_read_he",
@@ -6369,17 +5628,18 @@
   "rate": "-15%"
  },
  {
+  "file": "go_vb_read",
+  "text": "Let's read a book!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
   "file": "vb_clean",
   "text": "Clean my room.",
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_clean",
-  "text": "Dọn phòng.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_clean_he",
@@ -6396,17 +5656,18 @@
   "rate": "-15%"
  },
  {
+  "file": "go_vb_clean",
+  "text": "Let's clean my room!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
   "file": "vb_brush",
   "text": "Brush my teeth.",
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_brush",
-  "text": "Đánh răng.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_brush_he",
@@ -6423,17 +5684,18 @@
   "rate": "-15%"
  },
  {
+  "file": "go_vb_brush",
+  "text": "Let's brush my teeth!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
   "file": "vb_wash",
   "text": "Wash my face.",
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_wash",
-  "text": "Rửa mặt.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_wash_he",
@@ -6450,17 +5712,18 @@
   "rate": "-15%"
  },
  {
+  "file": "go_vb_wash",
+  "text": "Let's wash my face!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
   "file": "vb_comb",
   "text": "Comb my hair.",
   "lang": "en",
   "voice": "teach",
   "rate": "-20%"
- },
- {
-  "file": "vi_vb_comb",
-  "text": "Chải tóc.",
-  "lang": "vi",
-  "voice": "foxy"
  },
  {
   "file": "ing_vb_comb_he",
@@ -6477,15 +5740,444 @@
   "rate": "-15%"
  },
  {
-  "file": "vi_flash",
-  "text": "Mình cùng xem thẻ biết nói nhé! Bé nghe rồi nói theo thật to.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "go_vb_comb",
+  "text": "Let's comb my hair!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
  },
  {
-  "file": "vi_flash_done",
-  "text": "Bé giỏi quá! Giờ mình chơi với các từ này nhé.",
-  "lang": "vi",
-  "voice": "foxy"
+  "file": "vb_piano",
+  "text": "Play the piano.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "ing_vb_piano_he",
+  "text": "He is playing the piano.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_piano_she",
+  "text": "She is playing the piano.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_piano",
+  "text": "Let's play the piano!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_guitar",
+  "text": "Play the guitar.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "ing_vb_guitar_he",
+  "text": "He is playing the guitar.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_guitar_she",
+  "text": "She is playing the guitar.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_guitar",
+  "text": "Let's play the guitar!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_baseball",
+  "text": "Play baseball.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "ing_vb_baseball_he",
+  "text": "He is playing baseball.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_baseball_she",
+  "text": "She is playing baseball.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_baseball",
+  "text": "Let's play baseball!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_golf",
+  "text": "Play golf.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "ing_vb_golf_he",
+  "text": "He is playing golf.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_golf_she",
+  "text": "She is playing golf.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_golf",
+  "text": "Let's play golf!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_speak",
+  "text": "Speak English.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "ing_vb_speak_he",
+  "text": "He is speaking English.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_speak_she",
+  "text": "She is speaking English.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_speak",
+  "text": "Let's speak English!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_draw",
+  "text": "Draw a picture.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "ing_vb_draw_he",
+  "text": "He is drawing a picture.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_draw_she",
+  "text": "She is drawing a picture.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_draw",
+  "text": "Let's draw a picture!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_photo",
+  "text": "Take a picture.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "ing_vb_photo_he",
+  "text": "He is taking a picture.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_photo_she",
+  "text": "She is taking a picture.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_photo",
+  "text": "Let's take a picture!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_jumprope",
+  "text": "Jump rope.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "ing_vb_jumprope_he",
+  "text": "He is jumping rope.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_jumprope_she",
+  "text": "She is jumping rope.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_jumprope",
+  "text": "Let's jump rope!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_pizza",
+  "text": "Eat pizza.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "ing_vb_pizza_he",
+  "text": "He is eating pizza.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_pizza_she",
+  "text": "She is eating pizza.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_pizza",
+  "text": "Let's eat pizza!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_milk",
+  "text": "Drink milk.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "ing_vb_milk_he",
+  "text": "He is drinking milk.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_milk_she",
+  "text": "She is drinking milk.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_milk",
+  "text": "Let's drink milk!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "vb_medicine",
+  "text": "Take medicine.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-20%"
+ },
+ {
+  "file": "ing_vb_medicine_he",
+  "text": "He is taking medicine.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "ing_vb_medicine_she",
+  "text": "She is taking medicine.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "go_vb_medicine",
+  "text": "Let's take medicine!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "how_flash",
+  "text": "Let's watch the talking cards! Listen, then say it out loud.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_flash_done",
+  "text": "Great job! Now let's play with these words.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_title",
+  "text": "Let's learn English together!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_pick",
+  "text": "Pick an island to play!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_locked",
+  "text": "This island is locked. First, get a star on the island before this one!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_wrong",
+  "text": "Oops! Try again!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_sticker",
+  "text": "You got new stickers!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_learn",
+  "text": "Tap the animal to hear it. Then say its name with me!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_learn_all",
+  "text": "You saw them all! Now tap Play.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_find",
+  "text": "Listen to me. Then tap the right picture.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_review",
+  "text": "Let's play with the old words too! Listen, then tap the right picture.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_go",
+  "text": "Stand up! Watch, then move like that too!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_move_done",
+  "text": "Great moving! Now tap Done.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_memory",
+  "text": "Flip two cards. Find the picture and its word.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_mem_ok",
+  "text": "It's a match!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_mem_wrong",
+  "text": "Not a match. Try again!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_album",
+  "text": "These are your stickers! Tap one to hear it.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_album_empty",
+  "text": "No stickers yet. Play a level to get some!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
  }
 ]

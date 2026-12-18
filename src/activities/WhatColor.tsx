@@ -3,7 +3,7 @@ import { Art } from '../components/Art'
 import { Coach, Icon, type Mood } from '../components/ui'
 import { WHAT_COLOR } from '../content/topics/colors'
 import type { Item } from '../content/types'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { E, RoundDots, type StepProps, options, reward, shuffle, tag, useAlive, wait } from './shared'
 
 /* "What color is the frog?" A friend or a thing stands in the spotlight; the child taps the splat of its colour.
@@ -29,7 +29,7 @@ export function WhatColor({ items, pool, act, onDone, miss }: StepProps) {
   useEffect(() => {
     if (!q) { onDone(); return }
     setWrong([]); setWon(false); sfx.pop()
-    play(r === 0 && vi('whatcolor'), cue)
+    play(r === 0 && how('whatcolor'), cue)
   }, [r]) // eslint-disable-line
   if (!q) return null
 
@@ -45,7 +45,7 @@ export function WhatColor({ items, pool, act, onDone, miss }: StepProps) {
       else onDone()
     } else {
       setWrong((w) => [...w, o.id]); sfx.bad(); miss()
-      await play(o.clip.w, vi('wrong'), cue)
+      await play(o.clip.w, how('wrong'), cue)
     }
   }
   const mood: Mood = won ? 'cheer' : wrong.length ? 'oops' : 'idle'
@@ -67,7 +67,7 @@ export function WhatColor({ items, pool, act, onDone, miss }: StepProps) {
           </div>
           <div className="wcl-opts" key={`o${r}`}>
             {opts.map((o) => (
-              <button key={o.id} type="button" {...tag(o.id === it.id)} className={`wcl-opt ${won && o.id === it.id ? 'right' : ''} ${wrong.includes(o.id) ? 'wrong' : ''} ${won && o.id !== it.id ? 'fade' : ''}`} onClick={() => choose(o)} aria-label={`Màu thứ ${opts.indexOf(o) + 1}`}>
+              <button key={o.id} type="button" {...tag(o.id === it.id)} className={`wcl-opt ${won && o.id === it.id ? 'right' : ''} ${wrong.includes(o.id) ? 'wrong' : ''} ${won && o.id !== it.id ? 'fade' : ''}`} onClick={() => choose(o)} aria-label={`Color ${opts.indexOf(o) + 1}`}>
                 <Art art={o.art} />
                 {(wrong.includes(o.id) || (won && o.id === it.id)) && <span className="tag">{o.en}</span>}
               </button>
@@ -76,9 +76,9 @@ export function WhatColor({ items, pool, act, onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={mood} onTap={() => play(cue)}>
-        {won ? <>Đúng rồi! <E>It's {it.en}.</E> ({it.vi})</>
-          : last ? <>Đó là <E>{last.en}</E>. Bé nhìn kỹ rồi chọn lại nhé!</>
-            : <>Foxy hỏi: <E>What color is the {q.en}?</E> Bé chạm vào đúng màu nhé.</>}
+        {won ? <>Yes! <E>It's {it.en}.</E></>
+          : last ? <>That is <E>{last.en}</E>. Look again!</>
+            : <><E>What color is the {q.en}?</E> Tap the right color.</>}
       </Coach>
     </>
   )

@@ -1,19 +1,19 @@
 import type { Item } from '../types'
 
 /* Colours. ★ red blue yellow green · ★★ orange purple pink brown · ★★★ black white grey */
-type Row = [id: string, vi: string, hex: string]
+type Row = [id: string, hex: string]
 const ROWS: Row[] = [
-  ['red', 'màu đỏ', '#ff5a52'], ['blue', 'màu xanh dương', '#3b9eff'], ['yellow', 'màu vàng', '#ffd23a'], ['green', 'màu xanh lá', '#3ccf7e'],
-  ['orange', 'màu cam', '#ff9a3c'], ['purple', 'màu tím', '#9b6bff'], ['pink', 'màu hồng', '#ff8fc0'], ['brown', 'màu nâu', '#a8672f'],
-  ['black', 'màu đen', '#3a3346'], ['white', 'màu trắng', '#ffffff'], ['grey', 'màu xám', '#9aa5b8'],
+  ['red', '#ff5a52'], ['blue', '#3b9eff'], ['yellow', '#ffd23a'], ['green', '#3ccf7e'],
+  ['orange', '#ff9a3c'], ['purple', '#9b6bff'], ['pink', '#ff8fc0'], ['brown', '#a8672f'],
+  ['black', '#3a3346'], ['white', '#ffffff'], ['grey', '#9aa5b8'],
 ]
-export const COLORS: Item[] = ROWS.map(([c, vi, hex]) => ({
-  id: `col_${c}`, topic: 'colors', en: c, vi, scene: 'meadow', color: hex, plural: `${c} stars`,
+export const COLORS: Item[] = ROWS.map(([c, hex]) => ({
+  id: `col_${c}`, topic: 'colors', en: c, scene: 'meadow', color: hex, plural: `${c} stars`,
   art: { k: 'prop', id: 'splat', color: hex },
   sentence: `It's ${c}.`,
   prompt: `Show me ${c}!`,
-  clip: { w: `w_col_${c}`, s: `s_col_${c}`, f: `f_col_${c}`, vi: `vi_col_${c}` },
-  more: { catch: `catch_col_${c}`, paint: `paint_${c}` },
+  clip: { w: `w_col_${c}`, s: `s_col_${c}`, f: `f_col_${c}` },
+  more: { train: `train_col_${c}`, paint: `paint_${c}` },
 }))
 export const colIds = (...c: string[]) => c.map((x) => `col_${x}`)
 export const hexOf = (id: string) => COLORS.find((c) => c.id === id)?.color ?? '#ccc'

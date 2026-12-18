@@ -1,4 +1,4 @@
-/* colors island: paint, what colour, mix colours, and the generic catch game */
+/* colors island: paint, what colour, mix colours, mix colours */
 
 /* ── shared: a pot of paint as a choice tile ── */
 @keyframes pnt-fly { to { transform: translateY(var(--fly, -92px)) scale(0.35); opacity: 0; } }
@@ -71,40 +71,14 @@
 .mix-lab .mix-tag { bottom: 2%; font-size: clamp(20px, 3vw, 30px); padding: 4px 22px; animation: pop 0.25s ease-out; }
 .mix-opts { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 3%, 20px); width: min(90%, 420px, 44dvh); }
 
-/* ── catch: things fall from the sky, tap the ones Foxy names ── */
-@keyframes cat-drop { from { top: -26%; } to { top: 102%; } }
-@keyframes cat-sway { 50% { rotate: 9deg; translate: 5px 0; } }
-@keyframes cat-ring { from { scale: 0.5; opacity: 1; } to { scale: 1.7; opacity: 0; } }
-@keyframes cat-in { from { translate: 0 -140%; scale: 1.4; opacity: 0; } 70% { translate: 0 8%; } }
-.cat-sky { position: absolute; inset: 0; overflow: hidden; }
-.cat-fall { position: absolute; top: -26%; width: clamp(84px, 23%, 124px); aspect-ratio: 1; margin-left: calc(clamp(84px, 23%, 124px) / -2); animation: cat-drop linear infinite; pointer-events: none; }
-.cat-pic { display: block; width: 100%; height: 100%; rotate: -9deg; animation: cat-sway 3.4s ease-in-out infinite; filter: drop-shadow(0 7px 5px rgba(16, 42, 100, 0.2)); }
-.cat-pic svg { display: block; width: 100%; height: 100%; }
-.cat-fall.wrong .cat-pic { animation: shake 0.45s; filter: grayscale(0.9) opacity(0.55); }
-.cat-fall.caught { pointer-events: none; }
-.cat-fall.caught .cat-pic { animation: popout 0.25s ease-out forwards; }
-.cat-ring { position: absolute; inset: 8%; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 0 0 5px var(--leaf); animation: cat-ring 0.45s ease-out forwards; pointer-events: none; }
-.cat-fall .tag { bottom: -6px; white-space: nowrap; font-size: clamp(14px, 2vw, 20px); }
-.cat-won .cat-fall { opacity: 0.25; transition: opacity 0.3s; pointer-events: none; }
-.cat-q { white-space: nowrap; }
-.cat-card .prompt.on-stage, .cat-card .round-dots { z-index: 2; }
-.cat-card { touch-action: none; cursor: ew-resize; }
-.cat-basket { position: absolute; z-index: 2; left: 50%; bottom: 2.5%; translate: -50% 0; width: clamp(112px, 31%, 190px); pointer-events: none; transition: left 0.08s linear; filter: drop-shadow(0 6px 5px rgba(16, 42, 100, 0.22)); }
-.cat-basket > svg { display: block; width: 100%; height: clamp(46px, 8dvh, 66px); }
-.cat-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3%; padding: 0 7%; margin-bottom: -9%; }
-.cat-slots span { aspect-ratio: 1; border-radius: 50%; border: 3px dashed rgba(255, 255, 255, 0.9); background: rgba(255, 255, 255, 0.28); }
-.cat-slots span.in { border-color: transparent; background: none; animation: cat-in 0.4s cubic-bezier(0.3, 1.3, 0.5, 1); }
-.cat-slots svg { display: block; width: 100%; height: 100%; }
-.cat-basket.full { animation: pop2 0.45s ease-out; }
-
 @media (max-width: 560px) {
-  .wcl-q, .cat-q { font-size: 19px; }
+  .wcl-q { font-size: 19px; }
   /* long questions: the round dots sit above the prompt pill instead of beside it */
-  .wcl-card .round-dots.on-stage, .cat-card .round-dots.on-stage { top: 9px; left: 50%; translate: -50% 0; }
-  .wcl-card .prompt.on-stage, .cat-card .prompt.on-stage { top: 32px; }
+  .wcl-card .round-dots.on-stage { top: 9px; left: 50%; translate: -50% 0; }
+  .wcl-card .prompt.on-stage { top: 32px; }
   .wcl-card { padding-top: 104px; }
   .pnt-pot, .wcl-opt { border-radius: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cat-pic, .mix-pot.l, .mix-pot.r, .mix-swirl, .mix-stream, .pnt-board, .wcl-who, .wcl-opt { animation: none; }
+  .mix-pot.l, .mix-pot.r, .mix-swirl, .mix-stream, .pnt-board, .wcl-who, .wcl-opt { animation: none; }
 }

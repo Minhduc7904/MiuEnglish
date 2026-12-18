@@ -26,3 +26,6 @@ dist-ssr
 # dev screenshots (flow.mjs, shot.mjs)
 .shots
 flow-*.png
+
+# captions of the song videos (third-party lyrics; see tools/song_cues.mjs)
+tools/captions

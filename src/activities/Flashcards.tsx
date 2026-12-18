@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Art, ItemStage } from '../components/Art'
 import { Btn, Coach, Icon } from '../components/ui'
 import { SongSound } from '../components/YouTube'
-import { FLASH_SEG, FLASH_VIDEO, LABEL_AFTER } from '../content/topics/verbs'
-import { play, preload, sfx, stop, vi } from '../lib/audio'
+import { LABEL_AFTER, deckOf } from '../content/topics/verbs'
+import { play, preload, sfx, stop, how } from '../lib/audio'
 import { music } from '../lib/music'
 import { actions } from '../lib/store'
 import { E, RoundDots, type StepProps } from './shared'
@@ -18,10 +18,16 @@ const fast = () => import.meta.env.DEV && location.hash.includes('fast')
 type Phase = 'ready' | 'play' | 'done'
 
 export function Flashcards({ items, level, onDone }: StepProps) {
-  const cards = useMemo(() => [...items].filter((i) => i.at !== undefined).sort((a, b) => a.at! - b.at!), [items])
-  const first = cards[0].at!, last = cards[cards.length - 1].at!
-  const seg = FLASH_SEG[level.id] ?? { start: Math.floor(first) - 1, end: Math.ceil(last + LABEL_AFTER + 3) }
-  const [video, setVideo] = useState(() => navigator.onLine && !fast())
+  // the level's deck: its cards in the order of the video; without one (the play corner) the words come every 5.5 s
+  const deck = useMemo(() => deckOf(level.id), [level.id])
+  const cards = useMemo(() => {
+    const timed = deck ? deck.cards.flatMap(([id, at]) => { const it = items.find((i) => i.id === id); return it ? [{ ...it, at }] : [] }) : []
+    return timed.length ? timed : items.map((it, k) => ({ ...it, at: 3 + k * 5.5 }))
+  }, [deck, items])
+  const first = cards[0].at, last = cards[cards.length - 1].at
+  const seg = deck && cards.length === deck.cards.length ? deck : { start: Math.floor(first) - 1, end: Math.ceil(last + LABEL_AFTER + 3) }
+  const videoId = seg === deck ? deck.video : undefined
+  const [video, setVideo] = useState(() => !!videoId && navigator.onLine && !fast())
   const [phase, setPhase] = useState<Phase>('ready')
   const [idx, setIdx] = useState(-1)
   const [label, setLabel] = useState(false)
@@ -38,7 +44,7 @@ export function Flashcards({ items, level, onDone }: StepProps) {
   const said = useRef(new Set<string>())
   const cur = cards[Math.max(0, idx)]
 
-  useEffect(() => { play(vi('flash')); preload(cards.map((c) => c.clip.w)); return () => { music.hold(false); stop() } }, []) // eslint-disable-line
+  useEffect(() => { play(how('flash')); preload(cards.map((c) => c.clip.w)); return () => { music.hold(false); stop() } }, []) // eslint-disable-line
 
   // one clock for everything: each frame asks where the sound is, and the card and its word follow
   useEffect(() => {
@@ -49,8 +55,8 @@ export function Flashcards({ items, level, onDone }: StepProps) {
       if (video && clock.current.run && reported.current && performance.now() - reported.current > 6000) { takeOver(); return }
       const t = now()
       let k = -1
-      cards.forEach((c, i) => { if (c.at! <= t) k = i })
-      const lab = k >= 0 && t >= cards[k].at! + LABEL_AFTER
+      cards.forEach((c, i) => { if (c.at <= t) k = i })
+      const lab = k >= 0 && t >= cards[k].at + LABEL_AFTER
       setIdx(k); setLabel(lab)
       if (k >= 0) setSeen((s) => (s.has(k) ? s : new Set(s).add(k)))
       if (!video && k >= 0) {
@@ -104,7 +110,7 @@ export function Flashcards({ items, level, onDone }: StepProps) {
   const finish = () => {
     clock.current.run = false
     music.hold(false)
-    if (phaseRef.current === 'play') { sfx.win(); actions.addStars(3); play('e_super', vi('flash_done')) }
+    if (phaseRef.current === 'play') { sfx.win(); actions.addStars(3); play('e_super', how('flash_done')) }
     phaseRef.current = 'done'
     setPhase('done')
     setIdx(cards.length - 1); setLabel(true)
@@ -113,7 +119,7 @@ export function Flashcards({ items, level, onDone }: StepProps) {
   const takeOver = () => {
     const t = now()
     // what was already said on screen is not said again
-    cards.forEach((c, i) => { if (c.at! <= t) said.current.add(`${i}:0`); if (c.at! + LABEL_AFTER <= t) said.current.add(`${i}:1`) })
+    cards.forEach((c, i) => { if (c.at <= t) said.current.add(`${i}:0`); if (c.at + LABEL_AFTER <= t) said.current.add(`${i}:1`) })
     clock.current = { base: t, at: performance.now(), run: true, speed: 1, cap: Infinity }
     setVideo(false)
   }
@@ -133,14 +139,14 @@ export function Flashcards({ items, level, onDone }: StepProps) {
     if (clock.current.run) reported.current = performance.now()
     clock.current = { ...clock.current, base: t, at: performance.now() }
   }
-  const again = () => { setTake(take + 1); heard.current = false; setPhase('ready'); setIdx(-1); setLabel(false); setVideo(navigator.onLine && !fast()) }
+  const again = () => { setTake(take + 1); heard.current = false; setPhase('ready'); setIdx(-1); setLabel(false); setVideo(!!videoId && navigator.onLine && !fast()) }
 
   // not running: a card can be looked at and heard on its own
   const show = (k: number) => {
     if (phase === 'play') return
     setIdx(k); setLabel(true)
     setSeen((s) => new Set(s).add(k))
-    play(cards[k].clip.w, vi(cards[k].clip.vi.slice(3)))
+    play(cards[k].clip.w)
   }
   const tapStage = () => { if (phase !== 'play' && idx >= 0) play(cur.clip.w) }
   const running = phase === 'play'
@@ -155,23 +161,18 @@ export function Flashcards({ items, level, onDone }: StepProps) {
           {running && idx < 0 && <div className="flash-word ready">Here we go!</div>}
           {phase === 'ready' && (
             <div className={`tap-cta ${video ? '' : 'live'}`}>
-              <Btn size="lg" icon="play" pulse tabIndex={video ? -1 : undefined} onClick={video ? undefined : () => begin(false)}>Bắt đầu!</Btn>
+              <Btn size="lg" icon="play" pulse tabIndex={video ? -1 : undefined} onClick={video ? undefined : () => begin(false)}>Go!</Btn>
             </div>
           )}
-          {video && <SongSound key={`yt${take}`} armed={phase === 'ready'} id={FLASH_VIDEO} title="Thẻ biết nói" start={seg.start} end={seg.end} onState={onState} onTime={onTime} />}
+          {video && <SongSound key={`yt${take}`} armed={phase === 'ready'} id={videoId!} title="Talking cards" start={seg.start} end={seg.end} onState={onState} onTime={onTime} />}
           <RoundDots n={cards.length} at={phase === 'done' ? cards.length : Math.max(0, idx)} won={label || phase === 'done'} onStage />
         </div>
         <div className="word-panel">
-          <button type="button" className="word" onClick={() => idx >= 0 && !running && play(cur.clip.w)} aria-label={idx >= 0 ? `Nghe: ${cur.en}` : 'Thẻ biết nói'}>
+          <button type="button" className="word" onClick={() => idx >= 0 && !running && play(cur.clip.w)} aria-label={idx >= 0 ? `Listen: ${cur.en}` : 'Talking cards'}>
             <span className={`word-txt ${idx < 0 ? 'xlong' : cur.en.length > 13 ? 'xlong' : cur.en.length > 8 ? 'long' : ''}`}>{idx < 0 ? 'Ready?' : label ? cur.en : '…'}</span>
             {idx >= 0 && <span className="say"><Icon name="speaker" size={30} /></span>}
           </button>
-          {idx >= 0 && label && (
-            <div className="chips">
-              <button type="button" className="chip chip-vi" onClick={() => !running && play(cur.clip.vi)}><b>VI</b> {cur.vi}</button>
-            </div>
-          )}
-          <div className="dots" role="tablist" aria-label="Các thẻ">
+          <div className="dots" role="tablist" aria-label="Cards">
             {cards.map((x, k) => (
               <button key={x.id} type="button" role="tab" aria-selected={k === idx} aria-label={x.en} disabled={running} className={`${seen.has(k) ? 'seen' : ''} ${k === idx ? 'cur' : ''}`} onClick={() => show(k)}>
                 <Art art={x.art} still />
@@ -179,16 +180,16 @@ export function Flashcards({ items, level, onDone }: StepProps) {
             ))}
           </div>
           <div className="flash-ctl">
-            {phase === 'done' && <Btn tone="paper" icon="replay" onClick={again}>Xem lại</Btn>}
-            {running && <Btn tone="paper" icon="right" onClick={finish}>Bỏ qua</Btn>}
-            {!running && <Btn tone="leaf" size="lg" icon="play" disabled={!all} pulse={all} onClick={onDone} {...(import.meta.env.DEV && all ? { 'data-correct': '' } : {})}>Chơi thôi!</Btn>}
+            {phase === 'done' && <Btn tone="paper" icon="replay" onClick={again}>Again</Btn>}
+            {running && <Btn tone="paper" icon="right" onClick={finish}>Skip</Btn>}
+            {!running && <Btn tone="leaf" size="lg" icon="play" disabled={!all} pulse={all} onClick={onDone} {...(import.meta.env.DEV && all ? { 'data-correct': '' } : {})}>Play!</Btn>}
           </div>
         </div>
       </div>
       <Coach mood={phase === 'done' ? 'cheer' : 'idle'} onTap={() => idx >= 0 && !running && play(cur.clip.w)}>
-        {phase === 'done' ? <>Bé xem hết thẻ rồi! Chạm vào từng thẻ để nghe lại, rồi bấm <E>Chơi thôi!</E></>
-          : running ? <>Bé nghe rồi <E>nói theo thật to</E> nhé!</>
-            : <>Mình cùng xem <E>thẻ biết nói</E> nhé. Bấm <E>Bắt đầu!</E></>}
+        {phase === 'done' ? <>You saw all the cards! Tap a card to hear it again. Then tap <E>Play!</E></>
+          : running ? <>Listen, then <E>say it out loud</E>!</>
+            : <>Let's watch the <E>talking cards</E>. Tap <E>Go!</E></>}
       </Coach>
     </>
   )

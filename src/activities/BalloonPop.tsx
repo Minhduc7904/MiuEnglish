@@ -4,7 +4,7 @@ import { Coach, Icon, type Mood } from '../components/ui'
 import { tileTone } from '../characters/props'
 import { edgeOf } from '../content/topics/colors'
 import type { Item } from '../content/types'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { E, RoundDots, type StepProps, mark, reward, shuffle, useAlive, wait } from './shared'
 
 /* "Pop number seven!" Balloons drift up the sky; the child pops the right one. Numbers ride on the balloon as a
@@ -28,7 +28,7 @@ export function BalloonPop({ items, pool, act, onDone, miss }: StepProps) {
 
   useEffect(() => {
     setGone(null); setWrong([])
-    play(r === 0 && vi(num ? 'pop' : 'pop_any'), clip)
+    play(r === 0 && how(num ? 'pop' : 'pop_any'), clip)
   }, [r]) // eslint-disable-line
 
   const tap = async (b: Bal) => {
@@ -43,7 +43,7 @@ export function BalloonPop({ items, pool, act, onDone, miss }: StepProps) {
       else onDone()
     } else if (!wrong.includes(b.it.id)) {
       setWrong((w) => [...w, b.it.id]); sfx.bad(); miss()
-      await play(b.it.clip.w, vi('wrong'), clip)
+      await play(b.it.clip.w, how('wrong'), clip)
     }
   }
   const mood: Mood = gone ? 'cheer' : wrong.length ? 'oops' : 'idle'
@@ -60,7 +60,7 @@ export function BalloonPop({ items, pool, act, onDone, miss }: StepProps) {
               const popped = gone === b.it.id
               return (
                 <button key={b.it.id} type="button" {...mark(b.it.id === it.id)} className={`balloon ${popped ? 'popped' : ''} ${wrong.includes(b.it.id) ? 'wrong' : ''} ${gone && !popped ? 'fade' : ''}`}
-                  style={{ left: `${b.x}%`, animationDuration: `${b.dur}s`, animationDelay: `${b.delay}s` }} onClick={() => tap(b)} aria-label={num ? `Bóng bay số ${b.it.n}` : paint ? `Bóng bay ${b.it.vi}` : `Bóng bay ${bi + 1}`}>
+                  style={{ left: `${b.x}%`, animationDuration: `${b.dur}s`, animationDelay: `${b.delay}s` }} onClick={() => tap(b)} aria-label={num ? `Balloon number ${b.it.n}` : paint ? `${b.it.en} balloon` : `Balloon ${bi + 1}`}>
                   <svg viewBox="-50 -62 100 170" aria-hidden>
                     <path d="M0 52 q-9 16 0 28 t0 24" fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={0.9} />
                     <ellipse rx={44} ry={52} fill={fill} stroke={line} strokeWidth={5} />
@@ -83,9 +83,9 @@ export function BalloonPop({ items, pool, act, onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={mood} onTap={() => play(clip)}>
-        {gone ? <><E>Pop!</E> Đúng rồi: <E>{it.en}</E>!</>
-          : wrong.length ? <>Chưa phải bóng đó. Bé nghe lại rồi chọn nhé: <E>{it.en}</E></>
-            : <>Nghe kỹ nhé! Chạm vào quả bóng bay <E>{num ? `số ${it.en}` : it.en}</E>.</>}
+        {gone ? <><E>Pop!</E> Yes: <E>{it.en}</E>!</>
+          : wrong.length ? <>Not that one. Listen again: <E>{it.en}</E></>
+            : <>Listen! Pop the balloon: <E>{num ? `number ${it.en}` : it.en}</E>.</>}
       </Coach>
     </>
   )

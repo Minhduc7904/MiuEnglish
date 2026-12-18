@@ -8,7 +8,7 @@ import { COUNT_FOOD } from '../content/topics/food'
 import { spotsOf } from '../characters/kidParts'
 import { hasItem, item } from '../content/islands'
 import { NUM_EN, THINGS } from '../content/topics/numbers'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { actions } from '../lib/store'
 import { E, RoundDots, type StepProps, mark, pick, reward, shuffle, useAlive, wait } from './shared'
 
@@ -46,7 +46,7 @@ export function HowMany({ items, act, onDone, miss }: StepProps) {
 
   useEffect(() => {
     setCounted([]); setWrong([]); setWon(false)
-    play(r === 0 && vi(act.set === 'body' ? 'howmany_body' : act.set === 'food' ? 'howmany_food' : 'howmany'), clip)
+    play(r === 0 && how(act.set === 'body' ? 'howmany_body' : act.set === 'food' ? 'howmany_food' : 'howmany'), clip)
   }, [r]) // eslint-disable-line
 
   const count = (i: number) => {
@@ -70,7 +70,7 @@ export function HowMany({ items, act, onDone, miss }: StepProps) {
       else onDone()
     } else {
       setWrong((w) => [...w, n]); sfx.bad(); miss(); setCounted([])
-      await play(`num_${n}`, vi('count_again'), clip)
+      await play(`num_${n}`, how('count_again'), clip)
     }
   }
   const mood: Mood = won ? 'cheer' : wrong.length ? 'oops' : 'idle'
@@ -96,7 +96,7 @@ export function HowMany({ items, act, onDone, miss }: StepProps) {
             </div>
           )}
           {q.kind === 'fingers' && (
-            <svg className="big-hands" viewBox="-84 -78 168 136" key={r} role="img" aria-label="Bàn tay">
+            <svg className="big-hands" viewBox="-84 -78 168 136" key={r} role="img" aria-label="Hands">
               <Hands n={q.n} lit={counted.length} onFinger={countNext} />
             </svg>
           )}
@@ -114,7 +114,7 @@ export function HowMany({ items, act, onDone, miss }: StepProps) {
         </div>
         <div className="num-opts">
           {opts.map((n) => (
-            <button key={n} type="button" {...mark(n === q.n)} className={`num-opt ${wrong.includes(n) ? 'wrong' : ''} ${won && n === q.n ? 'right' : ''} ${won && n !== q.n ? 'fade' : ''}`} onClick={() => choose(n)} aria-label={`Số ${n}`}>
+            <button key={n} type="button" {...mark(n === q.n)} className={`num-opt ${wrong.includes(n) ? 'wrong' : ''} ${won && n === q.n ? 'right' : ''} ${won && n !== q.n ? 'fade' : ''}`} onClick={() => choose(n)} aria-label={`Number ${n}`}>
               <Art art={{ k: 'number', n }} />
               {(won && n === q.n) && <span className="tag">{NUM_EN[n]}</span>}
             </button>
@@ -122,9 +122,9 @@ export function HowMany({ items, act, onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={mood} onTap={() => play(clip)}>
-        {won ? <><E>Yes! {NUM_EN[q.n]} {q.n === 1 ? name.replace(/e?s$/, '') : name}!</E> Bé đếm giỏi quá!</>
-          : wrong.length ? <>Chưa đúng rồi. Bé chạm vào từng {q.kind === 'thing' ? 'hình' : 'chỗ'} để <E>đếm lại</E> nhé!</>
-            : <><E>How many {name}?</E> Chạm vào từng {q.kind === 'fingers' ? 'ngón tay' : q.kind === 'part' ? 'chỗ trên bạn nhỏ' : 'hình'} để đếm, rồi <E>chọn số đúng</E>.</>}
+        {won ? <><E>Yes! {NUM_EN[q.n]} {q.n === 1 ? name.replace(/e?s$/, '') : name}!</E> Great counting!</>
+          : wrong.length ? <>Not quite. Tap each one and <E>count again</E>!</>
+            : <><E>How many {name}?</E> Tap each one to count. Then <E>tap the number</E>.</>}
       </Coach>
     </>
   )

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Art } from '../components/Art'
 import { Coach, Icon, type Mood } from '../components/ui'
 import type { Item } from '../content/types'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { getState } from '../lib/store'
 import { E, RoundDots, type StepProps, options, reward, shuffle, tag, useAlive, wait } from './shared'
 
@@ -54,7 +54,7 @@ export function Quickfire({ items, pool, act, onDone, miss }: StepProps) {
     if (!rounds.length) { onDone(); return }
     let on = true
     // the sand starts to run when Foxy has finished explaining (or the child has already started tapping)
-    play(vi('quickfire'), 'e_ready', 'e_go', it.clip.f).then(() => { if (on) setRunning(true) })
+    play(how('quickfire'), 'e_ready', 'e_go', it.clip.f).then(() => { if (on) setRunning(true) })
     return () => { on = false }
   }, []) // eslint-disable-line
   useEffect(() => {
@@ -99,7 +99,7 @@ export function Quickfire({ items, pool, act, onDone, miss }: StepProps) {
             <svg viewBox="0 0 24 24" width="26" height="26"><path d="M7 3.5h10M7 20.500h10M8 3.500c0 5 8 5.500 8 8.500s-8 3.500-8 8.500M16 3.500c0 5-8 5.500-8 8.500s8 3.500 8 8.500" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" /></svg>
             <span className="qf-bar"><i style={{ animationDuration: `${SECONDS}s` }} /></span>
           </div>
-          <div className="qf-streak" aria-label={`${streak} câu đúng ngay`}>
+          <div className="qf-streak" aria-label={`${streak} right first time`}>
             <span className="qf-star" key={streak}><Icon name="star" size={26} /></span>
             <b>{streak}</b>
           </div>
@@ -112,7 +112,7 @@ export function Quickfire({ items, pool, act, onDone, miss }: StepProps) {
           {opts.map((o, k) => {
             const hit = won && o.id === it.id
             return (
-              <button key={o.id} type="button" {...tag(o.id === it.id)} className={`qf-opt tint${k} ${hit ? 'right' : ''} ${bad === o.id ? 'wrong' : ''} ${won && !hit ? 'fade' : ''}`} onClick={() => choose(o)} aria-label={`Hình ${k + 1}`}>
+              <button key={o.id} type="button" {...tag(o.id === it.id)} className={`qf-opt tint${k} ${hit ? 'right' : ''} ${bad === o.id ? 'wrong' : ''} ${won && !hit ? 'fade' : ''}`} onClick={() => choose(o)} aria-label={`Picture ${k + 1}`}>
                 <Art art={o.art} action={hit && o.art.k === 'animal' ? 'cheer' : undefined} />
                 {(hit || bad === o.id) && <span className="tag">{o.en}</span>}
               </button>
@@ -128,10 +128,10 @@ export function Quickfire({ items, pool, act, onDone, miss }: StepProps) {
         <RoundDots n={rounds.length} at={r} won={won} />
       </div>
       <Coach mood={mood} onTap={() => play(it.clip.f)}>
-        {end ? <><E>So fast!</E> Bé trả lời đúng ngay {streak} câu. Giỏi quá!</>
-          : won ? <>Đúng rồi: <E>{it.en}</E>!</>
-            : wrongOne ? <>Đó là <E>{wrongOne.en}</E>. Bé chạm hình còn lại nhé!</>
-              : <>Nghe rồi chạm thật nhanh: <E>{it.prompt}</E></>}
+        {end ? <><E>So fast!</E> {streak} right the first time. Great job!</>
+          : won ? <>Yes: <E>{it.en}</E>!</>
+            : wrongOne ? <>That one is <E>{wrongOne.en}</E>. Tap the other one!</>
+              : <>Listen and tap fast: <E>{it.prompt}</E></>}
       </Coach>
     </>
   )

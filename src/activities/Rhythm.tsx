@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useKid } from '../components/Art'
 import { Btn, Coach, Icon, type Mood } from '../components/ui'
 import { BEATS, BEATS_BIG, NUM } from '../content/topics/actions'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { actions } from '../lib/store'
 import { Stage } from '../scenes/Stage'
 import { E, RoundDots, type StepProps, shuffle, useAlive, wait } from './shared'
@@ -27,7 +27,7 @@ export function Rhythm({ level, onDone, miss }: StepProps) {
 
   useEffect(() => {
     setCount(0); setState('play')
-    play(r === 0 && 'e_count', r === 0 && vi('rhythm'), b.clip)
+    play(r === 0 && 'e_count', r === 0 && how('rhythm'), b.clip)
   }, [r]) // eslint-disable-line
 
   const win = async () => {
@@ -49,7 +49,7 @@ export function Rhythm({ level, onDone, miss }: StepProps) {
   const check = () => {
     if (count === b.n) return win()
     setState('oops'); setCount(0); sfx.bad(); miss()
-    play(vi('rhythm_no'), b.clip)
+    play(how('rhythm_no'), b.clip)
   }
   const mood: Mood = state === 'won' ? 'cheer' : state === 'oops' ? 'oops' : 'idle'
 
@@ -68,7 +68,7 @@ export function Rhythm({ level, onDone, miss }: StepProps) {
               : <b className={count ? 'pop' : ''} key={count}>{count}</b>}
           </div>
           <div className="move-ctl side">
-            <button type="button" className={`drum ${state === 'play' && !count ? 'pulse' : ''}`} data-drum onClick={tap} disabled={state === 'won'} aria-label="Gõ trống">
+            <button type="button" className={`drum ${state === 'play' && !count ? 'pulse' : ''}`} data-drum onClick={tap} disabled={state === 'won'} aria-label="Tap the drum">
               <svg viewBox="-60 -50 120 100" aria-hidden>
                 <ellipse cy={26} rx={50} ry={16} fill="#b53a30" />
                 <rect x={-50} y={-14} width={100} height={40} fill="#e8574a" />
@@ -77,16 +77,16 @@ export function Rhythm({ level, onDone, miss }: StepProps) {
                 <ellipse cx={-14} cy={-18} rx={18} ry={5} fill="#fff" opacity={0.7} />
               </svg>
             </button>
-            {!guided && <Btn tone="leaf" size="lg" icon="check" disabled={!count || state === 'won'} data-check data-need={import.meta.env.DEV ? b.n : undefined} onClick={check}>Xong!</Btn>}
+            {!guided && <Btn tone="leaf" size="lg" icon="check" disabled={!count || state === 'won'} data-check data-need={import.meta.env.DEV ? b.n : undefined} onClick={check}>Done!</Btn>}
           </div>
           <RoundDots n={rounds.length} at={r} won={state === 'won'} onStage />
         </div>
       </div>
       <Coach mood={mood} onTap={() => play(b.clip)}>
-        {state === 'won' ? <><E>{NUM[b.n]}!</E> Bé đếm giỏi quá!</>
-          : state === 'oops' ? <>Chưa đúng số lần. Nghe lại: <E>{b.en}</E></>
-            : guided ? <><E>{b.en}</E> Gõ vào trống cho đủ các ô tròn nhé!</>
-              : <><E>{b.en}</E> Gõ đủ số lần rồi bấm <E>Xong!</E></>}
+        {state === 'won' ? <><E>{NUM[b.n]}!</E> Great counting!</>
+          : state === 'oops' ? <>Not quite. Listen again: <E>{b.en}</E></>
+            : guided ? <><E>{b.en}</E> Tap the drum to fill all the dots!</>
+              : <><E>{b.en}</E> Tap the drum that many times. Then tap <E>Done!</E></>}
       </Coach>
     </>
   )

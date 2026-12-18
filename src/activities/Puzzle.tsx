@@ -2,7 +2,7 @@ import { type CSSProperties, useEffect, useMemo, useState } from 'react'
 import { Art } from '../components/Art'
 import { Coach, Icon, type Mood } from '../components/ui'
 import type { Item } from '../content/types'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { drag } from './drag'
 import { E, RoundDots, type StepProps, reward, shuffle, useAlive, wait } from './shared'
 
@@ -33,11 +33,11 @@ export function Puzzle({ items, act, onDone, miss }: StepProps) {
   const [phase, setPhase] = useState<'play' | 'done' | 'live'>('play')
   const alive = useAlive()
   const it = rounds[r]
-  const help = () => play(vi('puzzle'), it.clip.w)
+  const help = () => play(how('puzzle'), it.clip.w)
 
   useEffect(() => {
     sfx.pop()
-    play(r === 0 && vi('puzzle'), it.clip.w)
+    play(r === 0 && how('puzzle'), it.clip.w)
   }, [r]) // eslint-disable-line
 
   const finish = async () => {
@@ -88,7 +88,7 @@ export function Puzzle({ items, act, onDone, miss }: StepProps) {
                       const full = placed.includes(slot)
                       return (
                         <button
-                          key={slot} type="button" data-drop={`slot-${slot}`} data-slot={slot} aria-label={`Ô ghép ${slot + 1}`}
+                          key={slot} type="button" data-drop={`slot-${slot}`} data-slot={slot} aria-label={`Place ${slot + 1}`}
                           className={`pz-tile ${full ? 'home' : 'empty'} ${bad === slot ? 'bad' : ''}`}
                           style={{ left: `${(slot % 2) * 50}%`, top: `${(slot >> 1) * 50}%`, ...style(slot) }}
                           onClick={() => { if (sel !== null) put(sel, slot) }}
@@ -105,7 +105,7 @@ export function Puzzle({ items, act, onDone, miss }: StepProps) {
             <div className="pz-tray" key={`t${r}`}>
               {tray.map((home) => (placed.includes(home) || phase !== 'play' ? <span key={home} className="pz-gap" /> : (
                 <button
-                  key={home} type="button" data-home={home} aria-label={`Mảnh ghép ${home + 1}`}
+                  key={home} type="button" data-home={home} aria-label={`Piece ${home + 1}`}
                   className={`pz-loose ${sel === home ? 'sel' : ''}`} style={style(home)}
                   onClick={() => { setSel(sel === home ? null : home); sfx.tap() }}
                   {...drag({ onStart: () => { setSel(null); sfx.tap() }, onDrop: ({ zone }) => (put(home, slotOf(zone)) ? 'keep' : undefined) })}
@@ -118,11 +118,11 @@ export function Puzzle({ items, act, onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={mood} onTap={help}>
-        {phase !== 'play' ? <><E>{it.en}</E>! {it.sentence && <E>{it.sentence}</E>} Bé ghép giỏi quá!</>
-          : bad !== null ? <>Chưa đúng chỗ rồi. Bé nhìn hình mờ trên bảng rồi thử ô khác nhé!</>
-            : sel !== null ? <>Giờ bé chạm vào ô của mảnh đó trên bảng nhé.</>
-              : placed.length ? <>Giỏi lắm! Còn {4 - placed.length} mảnh nữa, bé kéo tiếp vào bảng nhé.</>
-                : <>Ghép hình bạn <E>{it.en}</E> nào! Bé kéo từng mảnh ở ngoài vào đúng chỗ trên bảng nhé.</>}
+        {phase !== 'play' ? <><E>{it.en}</E>! {it.sentence && <E>{it.sentence}</E>} Great job!</>
+          : bad !== null ? <>Not there. Look at the faded picture and try a new place!</>
+            : sel !== null ? <>Now tap the place for that piece on the board.</>
+              : placed.length ? <>Great! {4 - placed.length} more to go. Drag them to the board.</>
+                : <>Let's make the <E>{it.en}</E>! Drag each piece to its place on the board.</>}
       </Coach>
     </>
   )

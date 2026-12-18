@@ -21,23 +21,22 @@ export type Item = {
   topic: TopicId
   /** the word or command as shown on screen */
   en: string
-  vi: string
   art: ArtRef
   scene: SceneId
   /** model sentence, e.g. "This is a cat." */
   sentence?: string
   /** listening prompt, e.g. "Find the cat!" */
   prompt: string
-  /** pre-recorded clips: word, sentence, noise, find prompt, praise, Vietnamese meaning */
-  clip: { w: string; s?: string; n?: string; f: string; y?: string; vi: string }
+  /** pre-recorded clips: word, sentence, noise, find prompt, praise */
+  clip: { w: string; s?: string; n?: string; f: string; y?: string }
   /** Total Physical Response: the movement the child copies */
-  move?: { en: string; vi: string; action: string; clip: string }
+  move?: { en: string; action: string; clip: string }
   /** numbers: the value */
   n?: number
   /** "-ing" phrase for "What is he doing?" */
   ing?: string
   photo?: boolean
-  /** plural used in "Catch the apples!" and "How many…?" */
+  /** plural used in "How many…?" */
   plural?: string
   /** colours: the paint itself; things: the id of the colour they are sorted under (col_red) */
   color?: string
@@ -45,16 +44,14 @@ export type Item = {
   home?: 'farm' | 'jungle' | 'water'
   /** clothes: the weather they are worn in (sort and dress-up games) */
   wear?: 'hot' | 'cold'
-  /** action words: when the card comes in the talking-flashcard video (s) */
-  at?: number
-  /** more clips by role: catch, feed, paint, puton, isit… */
+  /** more clips by role: train, feed, paint, puton, isit… */
   more?: Record<string, string>
 }
 
 export type ActivityType =
   | 'learn' | 'find' | 'copyMe' | 'match' | 'simonSays' | 'rhythm' | 'whatDoing' | 'freezeDance' | 'song'
   | 'howMany' | 'balloonPop' | 'connectDots' | 'follow' | 'whichMore' | 'howOld' | 'whereIs' | 'howFeel' | 'build'
-  | 'peekaboo' | 'paint' | 'whatColor' | 'mixColor' | 'catch' | 'feed' | 'sort' | 'puzzle' | 'shapeSorter' | 'hideSeek'
+  | 'peekaboo' | 'paint' | 'whatColor' | 'mixColor' | 'train' | 'feed' | 'sort' | 'puzzle' | 'shapeSorter' | 'hideSeek'
   | 'weatherWheel' | 'dressUp' | 'readPick' | 'yesNo' | 'bingo' | 'oddOne' | 'quickfire' | 'flashcards'
 export type Activity = {
   type: ActivityType
@@ -80,7 +77,6 @@ export type ThemeId = 'map' | 'move' | 'numbers' | 'animals' | 'body' | 'colors'
 export type Island = {
   id: string
   title: string
-  vi: string
   tone: string
   host: ArtRef
   scene: SceneId
@@ -90,41 +86,41 @@ export type Island = {
   soon?: boolean
 }
 
-export const GAME: Record<ActivityType, { vi: string; icon: string }> = {
-  learn: { vi: 'Làm quen', icon: 'eye' },
-  find: { vi: 'Nghe và tìm', icon: 'ear' },
-  copyMe: { vi: 'Làm theo', icon: 'run' },
-  match: { vi: 'Ghép thẻ', icon: 'cards' },
-  simonSays: { vi: 'Simon says', icon: 'hand' },
-  rhythm: { vi: 'Đếm nhịp', icon: 'drum' },
-  whatDoing: { vi: 'Đang làm gì?', icon: 'ask' },
-  freezeDance: { vi: 'Nhảy rồi đứng im', icon: 'snow' },
-  song: { vi: 'Hát cùng nhau', icon: 'note' },
-  howMany: { vi: 'Đếm xem', icon: 'count' },
-  balloonPop: { vi: 'Bắn bóng bay', icon: 'balloon' },
-  connectDots: { vi: 'Nối điểm', icon: 'dots' },
-  follow: { vi: 'Đường số', icon: 'path' },
-  whichMore: { vi: 'Nhiều hay ít', icon: 'scale' },
-  howOld: { vi: 'Mấy tuổi?', icon: 'cake' },
-  whereIs: { vi: 'Ở đâu nhỉ?', icon: 'pin' },
-  howFeel: { vi: 'Cảm xúc', icon: 'smile' },
-  build: { vi: 'Lắp rô-bốt', icon: 'robot' },
-  peekaboo: { vi: 'Ú òa', icon: 'peek' },
-  paint: { vi: 'Tô màu', icon: 'brush' },
-  whatColor: { vi: 'Màu gì nhỉ?', icon: 'drop' },
-  mixColor: { vi: 'Pha màu', icon: 'mix' },
-  catch: { vi: 'Hứng đồ', icon: 'basket' },
-  feed: { vi: 'Cho ăn', icon: 'spoon' },
-  sort: { vi: 'Phân loại', icon: 'sort' },
-  puzzle: { vi: 'Ghép hình', icon: 'puzzle' },
-  shapeSorter: { vi: 'Thả hình', icon: 'shapes' },
-  hideSeek: { vi: 'Trong, trên, dưới', icon: 'box' },
-  weatherWheel: { vi: 'Vòng thời tiết', icon: 'sun' },
-  dressUp: { vi: 'Mặc đồ', icon: 'shirt' },
-  readPick: { vi: 'Đọc chữ', icon: 'abc' },
-  yesNo: { vi: 'Yes hay No', icon: 'yesno' },
-  bingo: { vi: 'Bingo', icon: 'grid' },
-  oddOne: { vi: 'Bạn nào khác?', icon: 'odd' },
-  quickfire: { vi: 'Thật nhanh', icon: 'bolt' },
-  flashcards: { vi: 'Thẻ biết nói', icon: 'cards' },
+export const GAME: Record<ActivityType, { name: string; icon: string }> = {
+  learn: { name: 'Meet the words', icon: 'eye' },
+  find: { name: 'Listen and find', icon: 'ear' },
+  copyMe: { name: 'Copy me', icon: 'run' },
+  match: { name: 'Match the cards', icon: 'cards' },
+  simonSays: { name: 'Simon says', icon: 'hand' },
+  rhythm: { name: 'Drum and count', icon: 'drum' },
+  whatDoing: { name: 'What are they doing?', icon: 'ask' },
+  freezeDance: { name: 'Freeze dance', icon: 'snow' },
+  song: { name: 'Sing along', icon: 'note' },
+  howMany: { name: 'How many?', icon: 'count' },
+  balloonPop: { name: 'Pop the balloons', icon: 'balloon' },
+  connectDots: { name: 'Dot to dot', icon: 'dots' },
+  follow: { name: 'Number path', icon: 'path' },
+  whichMore: { name: 'More or fewer', icon: 'scale' },
+  howOld: { name: 'How old?', icon: 'cake' },
+  whereIs: { name: 'Where is it?', icon: 'pin' },
+  howFeel: { name: 'Feelings', icon: 'smile' },
+  build: { name: 'Build a robot', icon: 'robot' },
+  peekaboo: { name: 'Peekaboo', icon: 'peek' },
+  paint: { name: 'Paint it', icon: 'brush' },
+  whatColor: { name: 'What color?', icon: 'drop' },
+  mixColor: { name: 'Mix colors', icon: 'mix' },
+  train: { name: 'Load the train', icon: 'train' },
+  feed: { name: 'Feed me', icon: 'spoon' },
+  sort: { name: 'Sort it', icon: 'sort' },
+  puzzle: { name: 'Puzzle', icon: 'puzzle' },
+  shapeSorter: { name: 'Shape box', icon: 'shapes' },
+  hideSeek: { name: 'In, on, under', icon: 'box' },
+  weatherWheel: { name: 'Weather wheel', icon: 'sun' },
+  dressUp: { name: 'Dress up', icon: 'shirt' },
+  readPick: { name: 'Read and pick', icon: 'abc' },
+  yesNo: { name: 'Yes or no', icon: 'yesno' },
+  bingo: { name: 'Bingo', icon: 'grid' },
+  oddOne: { name: 'Odd one out', icon: 'odd' },
+  quickfire: { name: 'Quick quick', icon: 'bolt' },
+  flashcards: { name: 'Talking cards', icon: 'cards' },
 }

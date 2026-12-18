@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ItemStage } from '../components/Art'
 import { Coach, Icon, type Mood } from '../components/ui'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { useStore } from '../lib/store'
 import { E, RoundDots, type StepProps, mark, options, reward, shuffle, useAlive, wait } from './shared'
 
@@ -21,7 +21,7 @@ export function WhatDoing({ items, pool, act, onDone, miss }: StepProps) {
 
   useEffect(() => {
     setWrong([]); setWon(false)
-    play(r === 0 && vi('doing'), `q_doing_${he}`)
+    play(r === 0 && how('doing'), `q_doing_${he}`)
   }, [r]) // eslint-disable-line
 
   const choose = async (o: typeof it) => {
@@ -36,7 +36,7 @@ export function WhatDoing({ items, pool, act, onDone, miss }: StepProps) {
       else onDone()
     } else {
       setWrong((x) => [...x, o.id]); sfx.bad(); miss()
-      play(ing(o), vi('wrong'), `q_doing_${he}`)
+      play(ing(o), how('wrong'), `q_doing_${he}`)
     }
   }
   const mood: Mood = won ? 'cheer' : wrong.length ? 'oops' : 'idle'
@@ -62,7 +62,7 @@ export function WhatDoing({ items, pool, act, onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={mood} onTap={() => play(`q_doing_${he}`)}>
-        {won ? <><E>Yes!</E> {He} is <E>{phrase(it)}</E>.</> : wrong.length ? <>Chưa đúng rồi. Bé nhìn bạn làm rồi chọn lại nhé!</> : <>Bạn nhỏ đang làm gì nhỉ? Chạm vào từng câu để nghe rồi <E>chọn câu đúng</E>.</>}
+        {won ? <><E>Yes!</E> {He} is <E>{phrase(it)}</E>.</> : wrong.length ? <>Not quite. Watch your friend and try again!</> : <>What is your friend doing? <E>Tap the right answer</E>.</>}
       </Coach>
     </>
   )

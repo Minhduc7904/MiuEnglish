@@ -4,7 +4,7 @@ import { Art } from '../components/Art'
 import { Coach, Icon, Sea, TopBar } from '../components/ui'
 import { SONG_LIST, SONG_TOPICS, type Song, type SongTopic, videoOnly } from '../content/songs'
 import type { Level } from '../content/types'
-import { play, stop, vi } from '../lib/audio'
+import { play, stop, how } from '../lib/audio'
 import { music } from '../lib/music'
 
 /* The Song corner ("Góc hát"): a jukebox. Every card is a song; a tap opens the same singing stage as a lesson step
@@ -23,15 +23,14 @@ function Card({ song, first, offline, onPick }: { song: Song; first?: boolean; o
   const dim = offline && videoOnly(song)
   return (
     <li className={first ? 'sg-first' : ''}>
-      <button type="button" className={`sg-card sg-${song.topic} ${dim ? 'sg-dim' : ''}`} data-song={song.id} onClick={onPick} aria-label={`${song.title}. ${song.vi}${dim ? '. Cần có mạng' : ''}`}>
+      <button type="button" className={`sg-card sg-${song.topic} ${dim ? 'sg-dim' : ''}`} data-song={song.id} onClick={onPick} aria-label={`${song.title}${dim ? '. Needs the internet' : ''}`}>
         <span className="sg-pic">
           {song.art && <Art art={song.art} still={!first} />}
           <i className="sg-play" aria-hidden><Icon name="play" size={22} /></i>
         </span>
         <span className="sg-text">
           <b>{song.title}</b>
-          <small>{song.vi}</small>
-          {dim && <em className="sg-net">cần mạng</em>}
+          {dim && <em className="sg-net">needs internet</em>}
         </span>
       </button>
     </li>
@@ -41,7 +40,7 @@ export function Songs({ onHome }: { onHome: () => void }) {
   const [topic, setTopic] = useState<SongTopic | 'all'>('all')
   const [open, setOpen] = useState<{ id: string; n: number } | null>(null)
   const online = useOnline()
-  useEffect(() => { music.start('map'); play(vi('songroom')) }, [])
+  useEffect(() => { music.start('map'); play(how('songroom')) }, [])
   if (open) {
     const song = SONG_LIST.find((s) => s.id === open.id)!
     const back = () => setOpen(null)
@@ -58,11 +57,11 @@ export function Songs({ onHome }: { onHome: () => void }) {
   return (
     <div className="screen songs">
       <Sea />
-      <TopBar onHome={onHome} title="Góc hát" />
-      <div className="sg-chips" role="tablist" aria-label="Chủ đề bài hát">
-        {[{ id: 'all' as const, vi: 'Tất cả' }, ...SONG_TOPICS].map((t) => (
+      <TopBar onHome={onHome} title="Song Corner" />
+      <div className="sg-chips" role="tablist" aria-label="Song topics">
+        {[{ id: 'all' as const, name: 'All' }, ...SONG_TOPICS].map((t) => (
           <button key={t.id} type="button" role="tab" aria-selected={topic === t.id} className={`sg-chip sg-${t.id} ${topic === t.id ? 'on' : ''}`} onClick={() => setTopic(t.id)}>
-            <i aria-hidden />{t.vi}
+            <i aria-hidden />{t.name}
           </button>
         ))}
       </div>
@@ -71,7 +70,7 @@ export function Songs({ onHome }: { onHome: () => void }) {
           {list.map((s, i) => <Card key={s.id} song={s} first={i === 0 && topic === 'all'} offline={!online} onPick={() => { stop(); setOpen({ id: s.id, n: Date.now() }) }} />)}
         </ul>
       </main>
-      <Coach>{online ? <>Bé thích bài nào? Chạm vào để <em>hát</em> và <em>nhảy</em> cùng các bạn nhé!</> : <>Đang mất mạng. Bài nào mờ thì cần có mạng mới hát được nhé!</>}</Coach>
+      <Coach>{online ? <>Which song do you like? Tap it to <em>sing</em> and <em>dance</em> with us!</> : <>No internet now. The faded songs need the internet.</>}</Coach>
     </div>
   )
 }

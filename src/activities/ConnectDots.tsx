@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Coach, type Mood } from '../components/ui'
 import { hasItem, item } from '../content/islands'
 import { NUM_EN } from '../content/topics/numbers'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { Stage } from '../scenes/Stage'
 import { E, RoundDots, type StepProps, mark, reward, useAlive, wait } from './shared'
 
@@ -24,13 +24,13 @@ export function ConnectDots({ onDone, miss }: StepProps) {
   const alive = useAlive()
   const pic = PICS[k]
   const done = at === pic.pts.length
-  useEffect(() => { setAt(0); setBad(-1); play(k === 0 && vi('dots'), 'num_1') }, [k])
+  useEffect(() => { setAt(0); setBad(-1); play(k === 0 && how('dots'), 'num_1') }, [k])
 
   const tap = async (i: number) => {
     if (done || i < at) return
     if (i !== at) {
       setBad(i); sfx.bad(); miss()
-      play(vi('dots_no'), `num_${at + 1}`)
+      play(how('dots_no'), `num_${at + 1}`)
       return
     }
     setBad(-1); setAt(at + 1); sfx.tick(i)
@@ -60,7 +60,7 @@ export function ConnectDots({ onDone, miss }: StepProps) {
       <div className="move">
         <div className={`scene-card wide dots-card ${pic.id}`}>
           {alive2 ? <Stage animal="fish" action="swim" k={1.5} className="stage" label="fish" /> : (
-            <svg viewBox="0 0 420 300" className="dots-board" key={k} role="img" aria-label="Nối các điểm">
+            <svg viewBox="0 0 420 300" className="dots-board" key={k} role="img" aria-label="Dot to dot">
               {done && <polygon className="dots-fill" points={pic.pts.map((p) => p.join(',')).join(' ')} fill={pic.fill} stroke={pic.line} strokeWidth={7} strokeLinejoin="round" />}
               {done && pic.id === 'star' && <g className="dots-face"><circle cx={192} cy={150} r={7} /><circle cx={228} cy={150} r={7} /><path d="M192 172 q18 16 36 0" fill="none" strokeWidth={5} strokeLinecap="round" /></g>}
               {done && pic.id === 'fish' && <g className="dots-face"><circle cx={118} cy={138} r={9} /><path d="M150 110 q14 40 0 80" fill="none" strokeWidth={4} strokeLinecap="round" opacity={0.5} /></g>}
@@ -79,9 +79,9 @@ export function ConnectDots({ onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={mood} onTap={() => play(`num_${Math.min(at + 1, 10)}`)}>
-        {done ? <><E>Wow! It's {pic.en}!</E> Bé nối giỏi quá!</>
-          : bad >= 0 ? <>Chưa đúng thứ tự. Bé tìm số <E>{at + 1}</E> nhé!</>
-            : <>Chạm vào các số <E>theo thứ tự từ 1 đến 10</E> và đọc to từng số nhé!</>}
+        {done ? <><E>Wow! It's {pic.en}!</E> Great job!</>
+          : bad >= 0 ? <>Not that one. Find number <E>{at + 1}</E>!</>
+            : <>Tap the numbers <E>in order, from 1 to 10</E>. Say each number!</>}
       </Coach>
     </>
   )

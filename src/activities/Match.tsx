@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Art } from '../components/Art'
 import { Coach, Icon } from '../components/ui'
 import type { Item } from '../content/types'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { actions } from '../lib/store'
 import { E, type StepProps, alike, shuffle, useAlive } from './shared'
 
@@ -19,7 +19,7 @@ export function Match({ items, onDone, miss }: StepProps) {
   const [msg, setMsg] = useState<'start' | 'ok' | 'no'>('start')
   const lock = useRef(false)
   const alive = useAlive()
-  useEffect(() => { play('e_match', vi('memory')) }, [])
+  useEffect(() => { play('e_match', how('memory')) }, [])
 
   const flip = (n: number) => {
     const c = cards[n]
@@ -36,10 +36,10 @@ export function Match({ items, onDone, miss }: StepProps) {
       if (a.it.id === b.it.id) {
         const f = [...found, a.it.id]
         setFound(f); setMsg('ok'); sfx.ok(); actions.addStars(1); actions.addSticker(a.it.id)
-        play(a.it.clip.w, vi('mem_ok'))
+        play(a.it.clip.w, how('mem_ok'))
         if (f.length * 2 === cards.length) setTimeout(() => alive.current && onDone(), 1900)
       } else {
-        setMsg('no'); sfx.bad(); miss(); play(vi('mem_wrong'))
+        setMsg('no'); sfx.bad(); miss(); play(how('mem_wrong'))
       }
       setOpen([]); lock.current = false
     }, 950)
@@ -54,7 +54,7 @@ export function Match({ items, onDone, miss }: StepProps) {
             const got = found.includes(c.it.id)
             const up = open.includes(n) || got
             return (
-              <button key={n} type="button" data-pair={import.meta.env.DEV ? c.it.id : undefined} className={`flip ${up ? 'up' : ''} ${got ? 'done' : ''}`} onClick={() => flip(n)} aria-label={up ? c.it.en : `Thẻ ${n + 1}`}>
+              <button key={n} type="button" data-pair={import.meta.env.DEV ? c.it.id : undefined} className={`flip ${up ? 'up' : ''} ${got ? 'done' : ''}`} onClick={() => flip(n)} aria-label={up ? c.it.en : `Card ${n + 1}`}>
                 <span className="flip-in">
                   <span className="face back"><Icon name="star" size={44} /></span>
                   <span className="face front">
@@ -67,7 +67,7 @@ export function Match({ items, onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={msg === 'ok' ? 'cheer' : msg === 'no' ? 'oops' : 'idle'}>
-        {msg === 'ok' ? <>Ghép đúng rồi, <E>giỏi quá!</E></> : msg === 'no' ? <>Chưa khớp. Bé nhớ vị trí rồi thử lại nhé!</> : <>Lật 2 thẻ: tìm <E>hình</E> và <E>chữ</E> của cùng một từ nhé!</>}
+        {msg === 'ok' ? <>It's a match, <E>great job!</E></> : msg === 'no' ? <>Not a match. Try again!</> : <>Flip 2 cards: find the <E>picture</E> and its <E>word</E>!</>}
       </Coach>
     </>
   )

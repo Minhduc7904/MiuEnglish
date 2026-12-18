@@ -9,6 +9,8 @@
 
 ## Mở một cấp / một đảo
 
+**Luật từ 2026-12-18 (Miu yêu cầu): đảo mới chỉ có một bộ từ cố định.** Cả 3 cấp khai báo cùng `newItems`, chỉ khác danh sách trò chơi; chủ đề nhiều từ thì chia thành nhiều đảo nhỏ (mỗi nhóm từ của một video = một đảo). 10 đảo cũ giữ cách cũ (mỗi cấp thêm từ). Một từ có thể xuất hiện ở nhiều đảo (ví dụ `vb_run` ở Action Words và ở đảo của Learn Verbs 2): dùng lại đúng id cũ, sticker chỉ tính một lần.
+
 Trong `islands.ts`, mỗi cấp là `lv(island, stars, newItems, steps, newGames)`. Thêm đảo mới thì kiểm tra `levelOpen()` trong `store.ts`: đảo mới chen vào chuỗi mở khóa theo thứ tự trong `ISLANDS`, nên người chơi cũ có thể bị ảnh hưởng.
 
 Nhạc nền của đảo là một mục trong `THEMES` (`src/lib/music.ts`).
@@ -20,9 +22,9 @@ Nhạc nền của đảo là một mục trong `THEMES` (`src/lib/music.ts`).
 3. Đăng ký trong `GAMES` ở `src/screens/Lesson.tsx`.
 4. Robot: nếu trò có dạng "mỗi vòng một đáp án", chỉ cần đánh dấu bằng `{...tag(ok)}` (`data-correct` / `data-wrong`) là `flow.mjs` tự chơi; trò khác dạng thì viết `flow/<type>.mjs`.
 4b. Muốn trò có trong Góc chơi: thêm vào danh sách trong `src/screens/Play.tsx`.
-5. Lời hướng dẫn tiếng Việt của Foxy: thêm `vi('<tên>', '…')` vào `tools/lines.ts`.
+5. Lời hướng dẫn cách chơi (giọng Foxy, tiếng Anh ngắn): thêm `foxy('how_<tên>', '…')` vào `tools/lines.ts`, trong trò gọi `how('<tên>')`. Không viết chữ hay thu giọng tiếng Việt.
 
-Trò `match` (lật thẻ) vẫn còn trong code nhưng không dùng trong cấp nào vì Miu không thích; đừng thêm lại.
+Trò `match` (lật thẻ) vẫn còn trong code nhưng không dùng trong cấp nào vì Miu không thích; đừng thêm lại. Trò `catch` (hứng đồ) đã bị xóa hẳn theo yêu cầu của Miu (2026-12-18), thay bằng `train` (kéo đồ lên toa tàu).
 
 Quy ước: thao tác nào tự nhiên là kéo (đưa vật vào chỗ) thì dùng `drag()` trong `activities/drag.ts` và giữ chạm làm dự phòng; robot kéo bằng `tools.drag(from, to)`. Thiết kế cho 390×800 trước, vùng chạm ≥ 56 px với trò mới (tối thiểu 44 px), sai thì đọc tên thứ bé vừa chọn và cho thử lại, không trừ điểm, không ép thời gian ở cấp 1.
 
@@ -33,6 +35,7 @@ Quy ước: thao tác nào tự nhiên là kéo (đưa vật vào chỗ) thì d�
 2. Thêm vào `SONGS` trong `src/content/songs.ts`: `bpm`, `bar` (số phách mỗi hợp âm), `pickup` nếu câu bắt đầu trước vạch nhịp, `swing` nếu có nhịp nảy. Mỗi câu: `words` (tách âm tiết bằng `-`), `notes`, `chords` (C, F, G, Am…), tùy chọn `hits` (động tác theo phách) và `during`.
 3. Kiểm tra số âm tiết = số nốt: `layout()` ném lỗi nếu lệch (chạy thử bằng `npx tsx` hoặc mở bước hát trên dev).
 4. Dùng trong cấp: `{ type: 'song', song: '<id>' }`.
+5. Để bạn nhỏ làm động tác khớp lời: tải phụ đề của video rồi chạy `node tools/song_cues.mjs` (xem workflow.md, mục "Mốc động tác của bài hát").
 
 ## Thêm động tác cho nhân vật
 

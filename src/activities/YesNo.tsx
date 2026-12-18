@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Art } from '../components/Art'
 import { Coach, Icon, type Mood } from '../components/ui'
 import type { Item } from '../content/types'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { getState } from '../lib/store'
 import { E, RoundDots, type StepProps, alike, reward, shuffle, tag, useAlive, wait } from './shared'
 
@@ -48,7 +48,7 @@ export function YesNo({ items, pool, act, onDone, miss }: StepProps) {
   useEffect(() => {
     if (!rounds.length) { onDone(); return }
     setWon(false); setBad(false)
-    play(r === 0 && vi('yesno'), cue)
+    play(r === 0 && how('yesno'), cue)
   }, [r]) // eslint-disable-line
 
   if (!cur) return null
@@ -103,9 +103,9 @@ export function YesNo({ items, pool, act, onDone, miss }: StepProps) {
         <div className="yn-btns">{btn(true)}{btn(false)}</div>
       </div>
       <Coach mood={mood} onTap={() => play(cue)}>
-        {won ? <><E>{truth ? 'Yes, it is!' : "No, it isn't!"}</E> Đây là <E>{it.en}</E>.</>
-          : bad ? <>Đây là <E>{it.en}</E>. Bé nghe lại câu hỏi nhé: <E>{text}</E></>
-            : <>Foxy hỏi: <E>{text}</E> Đúng thì bấm <E>Yes</E>, sai thì bấm <E>No</E>.</>}
+        {won ? <><E>{truth ? 'Yes, it is!' : "No, it isn't!"}</E> This is <E>{it.en}</E>.</>
+          : bad ? <>This is <E>{it.en}</E>. Listen again: <E>{text}</E></>
+            : <><E>{text}</E> Tap <E>Yes</E> or tap <E>No</E>.</>}
       </Coach>
     </>
   )

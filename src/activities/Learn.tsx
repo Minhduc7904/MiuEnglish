@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Art, ItemStage } from '../components/Art'
 import { Btn, Coach, Icon } from '../components/ui'
-import { play, useClip, vi } from '../lib/audio'
+import { play, useClip, how } from '../lib/audio'
 import { NumberTile, Thing } from '../characters/props'
 import { Thing as Clay } from '../characters/things'
 import { E, type StepProps } from './shared'
@@ -43,8 +43,8 @@ export function Learn({ items, onDone }: StepProps) {
   useEffect(() => {
     const last = seen.size === items.length && !told.current
     if (last) told.current = true
-    const intro = i === 0 && seen.size === 1 && vi(INTRO[it.topic] ?? 'learn_thing')
-    play(intro, it.clip.w, it.clip.n, it.clip.s, body && vi(it.clip.vi.slice(3)), last && vi('learn_all'))
+    const intro = i === 0 && seen.size === 1 && how(INTRO[it.topic] ?? 'learn_thing')
+    play(intro, it.clip.w, it.clip.n, it.clip.s, last && how('learn_all'))
   }, [i]) // eslint-disable-line
 
   const go = (n: number) => {
@@ -65,47 +65,44 @@ export function Learn({ items, onDone }: StepProps) {
         <div className="scene-card">
           <ItemStage item={it} action={action} actionKey={key} onTap={tap} k={num ? 1.25 : it.topic === 'feelings' ? 1.55 : body ? 1.35 : 1.5} custom={num ? <NumberScene n={it.n!} pop={key} /> : prop ? <ThingScene id={prop.id} color={prop.color} pop={key} /> : undefined} />
           {it.photo && (
-            <button type="button" className={`polaroid ${photo ? 'big' : ''}`} onClick={() => setPhoto(!photo)} aria-label="Xem ảnh thật">
-              <img src={`${import.meta.env.BASE_URL}photos/${it.id}.jpg`} alt={`Ảnh thật: ${it.en}`} />
-              <span><Icon name="camera" size={14} /> Ảnh thật</span>
+            <button type="button" className={`polaroid ${photo ? 'big' : ''}`} onClick={() => setPhoto(!photo)} aria-label="See the real photo">
+              <img src={`${import.meta.env.BASE_URL}photos/${it.id}.jpg`} alt={`Real photo: ${it.en}`} />
+              <span><Icon name="camera" size={14} /> Real photo</span>
             </button>
           )}
-          <Btn tone="paper" size="icon" icon="left" className="nav-l" aria-label="Từ trước" onClick={() => go(i - 1)} />
-          <Btn tone="paper" size="icon" icon="right" className="nav-r" aria-label="Từ tiếp theo" onClick={() => go(i + 1)} />
+          <Btn tone="paper" size="icon" icon="left" className="nav-l" aria-label="Back" onClick={() => go(i - 1)} />
+          <Btn tone="paper" size="icon" icon="right" className="nav-r" aria-label="Next" onClick={() => go(i + 1)} />
         </div>
         <div className="word-panel">
-          <button type="button" className="word" onClick={() => play(it.clip.w)} aria-label={`Nghe: ${it.en}`}>
+          <button type="button" className="word" onClick={() => play(it.clip.w)} aria-label={`Listen: ${it.en}`}>
             <span className={`word-txt ${it.en.length > 13 ? 'xlong' : it.en.length > 8 ? 'long' : ''}`}>{it.en}</span>
             <span className="say"><Icon name="speaker" size={30} /></span>
           </button>
           <div className="chips">
-            <button type="button" className="chip chip-vi" onClick={() => play(it.clip.vi)}>
-              <b>VI</b> {it.vi}
-            </button>
             {it.sentence && it.clip.s && (
               <button type="button" className="chip" onClick={() => play(it.clip.s)}>
                 <Icon name="speaker" size={18} /> {it.sentence}
               </button>
             )}
           </div>
-          <div className="dots" role="tablist" aria-label="Các từ trong bài">
+          <div className="dots" role="tablist" aria-label="Words">
             {items.map((x, k) => (
               <button key={x.id} type="button" role="tab" aria-selected={k === i} aria-label={x.en} className={`${seen.has(k) ? 'seen' : ''} ${k === i ? 'cur' : ''}`} onClick={() => go(k)}>
                 <Art art={x.art} still />
               </button>
             ))}
           </div>
-          <Btn tone="leaf" size="lg" icon="play" disabled={!all} pulse={all} onClick={onDone}>Chơi thôi!</Btn>
+          <Btn tone="leaf" size="lg" icon="play" disabled={!all} pulse={all} onClick={onDone}>Play!</Btn>
         </div>
       </div>
       <Coach onTap={() => play(it.clip.w, it.clip.s)}>
-        {all ? <>Bé đã học hết rồi. Bấm <E>Chơi thôi!</E></>
-          : num ? <>Đây là <E>{it.vi}</E>. Bé đếm táo rồi nói theo: <E>{it.en}</E>! Còn {items.length - seen.size} số nữa.</>
-          : prop ? <>Đây là <E>{it.vi}</E>. Bé chạm vào hình rồi nói theo: <E>{it.en}</E>! Còn {items.length - seen.size} từ nữa.</>
-          : it.topic === 'body' ? <>Bạn nhỏ chỉ vào <E>{it.vi}</E>. Bé chạm vào {it.vi} của mình và nói: <E>{it.en}</E>! Còn {items.length - seen.size} từ nữa.</>
-          : it.topic === 'feelings' ? <>Bạn nhỏ đang <E>{it.vi}</E>. Bé làm mặt giống bạn và nói: <E>I'm {it.en}!</E> Còn {items.length - seen.size} từ nữa.</>
-          : body ? <>Bạn nhỏ đang <E>{it.vi}</E>. Bé nói theo: <E>{it.en}</E> Còn {items.length - seen.size} động tác nữa.</>
-            : <>Chạm vào bạn <E>{it.en}</E> {it.clip.n ? 'để nghe bạn ấy kêu nhé' : 'rồi nói theo nhé'}! Còn {items.length - seen.size} bạn nữa.</>}
+        {all ? <>You saw them all. Tap <E>Play!</E></>
+          : num ? <>Count the apples and say: <E>{it.en}</E>! {items.length - seen.size} more to go.</>
+          : prop ? <>Tap the picture and say: <E>{it.en}</E>! {items.length - seen.size} more to go.</>
+          : it.topic === 'body' ? <>Touch your own {it.en} and say: <E>{it.en}</E>! {items.length - seen.size} more to go.</>
+          : it.topic === 'feelings' ? <>Make the same face and say: <E>I'm {it.en}!</E> {items.length - seen.size} more to go.</>
+          : body ? <>Watch your friend and say: <E>{it.en}</E> {items.length - seen.size} more to go.</>
+            : <>Tap the <E>{it.en}</E> {it.clip.n ? 'to hear it' : 'and say its name'}! {items.length - seen.size} more to go.</>}
       </Coach>
     </>
   )

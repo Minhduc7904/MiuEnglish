@@ -3,7 +3,7 @@ import { ROBOT_BOX, Robot, RobotPiece, robotAnim } from '../characters/props'
 import { Coach, Icon, type Mood } from '../components/ui'
 import { item } from '../content/islands'
 import { ROBOT_PARTS, robotNeeds } from '../content/topics/body'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { Rig } from '../rig/Rig'
 import { E, type StepProps, mark, reward, shuffle, useAlive, wait } from './shared'
 
@@ -26,13 +26,13 @@ export function Build({ onDone, miss }: StepProps) {
   const alive = useAlive()
   const need = ROBOT_PARTS[has.length]
   const done = !need
-  useEffect(() => { play(vi('build'), 'robot_head') }, [])
+  useEffect(() => { play(how('build'), 'robot_head') }, [])
 
   const tap = async (p: string) => {
     if (done || has.includes(p)) return
     if (p !== need) {
       setBad(p); setTries(tries + 1); sfx.bad(); miss()
-      play(`part_${p}`, vi('wrong'), `robot_${need}`)
+      play(`part_${p}`, how('wrong'), `robot_${need}`)
       return
     }
     const now = [...has, p]
@@ -54,7 +54,7 @@ export function Build({ onDone, miss }: StepProps) {
     <>
       <div className="build">
         <div className="scene-card robot-card">
-          <svg viewBox={ROBOT_BOX} className="robot" role="img" aria-label="Rô-bốt">
+          <svg viewBox={ROBOT_BOX} className="robot" role="img" aria-label="Robot">
             <Rig animator={robotAnim} action={act.a} actionKey={act.k}><Robot has={has} next={need} /></Rig>
           </svg>
           <button type="button" className="prompt on-stage" onClick={() => play(done ? 'e_robot' : `robot_${need}`)}>
@@ -67,7 +67,7 @@ export function Build({ onDone, miss }: StepProps) {
           {tray.map((p) => {
             const t = TRAY[p], used = has.includes(p)
             return (
-              <button key={p} type="button" {...mark(p === need)} className={`piece ${used ? 'used' : ''} ${bad === p ? 'wrong' : ''}`} disabled={used} onClick={() => tap(p)} aria-label={used ? p : 'Một bộ phận của rô-bốt'}>
+              <button key={p} type="button" {...mark(p === need)} className={`piece ${used ? 'used' : ''} ${bad === p ? 'wrong' : ''}`} disabled={used} onClick={() => tap(p)} aria-label={used ? p : 'A robot part'}>
                 <svg viewBox={t.box} aria-hidden>{t.at.map(([x, y], i) => <g key={i} transform={`translate(${x} ${y})`}><RobotPiece part={t.piece} /></g>)}</svg>
                 {(used || bad === p) && <span className="tag">{p}</span>}
               </button>
@@ -76,9 +76,9 @@ export function Build({ onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={mood} onTap={() => play(done ? 'e_robot' : `robot_${need}`)}>
-        {done ? <><E>Hello! I am a robot!</E> Bé lắp xong rô-bốt rồi!</>
-          : bad ? <>Đó là <E>{bad}</E>. Rô-bốt đang cần <E>{need}</E> cơ!</>
-            : <><E>{robotNeeds(need)}</E> Bé chọn đúng bộ phận để lắp cho rô-bốt nhé.</>}
+        {done ? <><E>Hello! I am a robot!</E> You built the robot!</>
+          : bad ? <>That is <E>{bad}</E>. The robot needs <E>{need}</E>!</>
+            : <><E>{robotNeeds(need)}</E> Tap the right part for the robot.</>}
       </Coach>
     </>
   )

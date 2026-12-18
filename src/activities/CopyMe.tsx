@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ItemStage } from '../components/Art'
 import { Btn, Coach, Icon } from '../components/ui'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { actions } from '../lib/store'
 import { E, RoundDots, type StepProps, shuffle } from './shared'
 
@@ -18,14 +18,14 @@ export function CopyMe({ items, act, onDone }: StepProps) {
 
   useEffect(() => {
     setPhase('ready'); setLeft(SECS)
-    play(k === 0 && vi(it.topic === 'body' ? 'touch' : body ? 'copy' : 'go'), mv.clip)
+    play(k === 0 && how(it.topic === 'body' ? 'touch' : body ? 'copy' : 'go'), mv.clip)
   }, [k]) // eslint-disable-line
 
   useEffect(() => {
     if (phase !== 'go') return
     if (left <= 0) {
       setPhase('done'); sfx.win()
-      play('e_super', k === 0 && vi('move_done'))
+      play('e_super', k === 0 && how('move_done'))
       actions.addStars(1)
       actions.addSticker(it.id)
       return
@@ -60,8 +60,8 @@ export function CopyMe({ items, act, onDone }: StepProps) {
             )}
             {phase === 'done' && (
               <>
-                <Btn tone="paper" icon="replay" onClick={start}>Lần nữa</Btn>
-                <Btn tone="leaf" size="lg" icon="check" pulse onClick={() => (k + 1 < list.length ? setK(k + 1) : onDone())}>Xong rồi!</Btn>
+                <Btn tone="paper" icon="replay" onClick={start}>Again</Btn>
+                <Btn tone="leaf" size="lg" icon="check" pulse onClick={() => (k + 1 < list.length ? setK(k + 1) : onDone())}>Done!</Btn>
               </>
             )}
           </div>
@@ -69,9 +69,9 @@ export function CopyMe({ items, act, onDone }: StepProps) {
         </div>
       </div>
       <Coach mood={phase === 'done' ? 'cheer' : 'idle'} onTap={() => play(mv.clip)}>
-        {phase === 'done' ? <><E>Super!</E> Bé vận động giỏi lắm!</>
-          : phase === 'go' ? <>Đứng dậy làm theo nào! {mv.vi}</>
-            : <><E>{mv.en}</E> Bấm <E>Go!</E> rồi làm theo bạn ấy nhé.</>}
+        {phase === 'done' ? <><E>Super!</E> Great moving!</>
+          : phase === 'go' ? <>Stand up and do it too! <E>{mv.en}</E></>
+            : <><E>{mv.en}</E> Tap <E>Go!</E> and copy your friend.</>}
       </Coach>
     </>
   )

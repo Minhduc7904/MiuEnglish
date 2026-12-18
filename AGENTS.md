@@ -15,11 +15,13 @@ App học tiếng Anh cho bé 4–8 tuổi (gia đình người Việt). React 1
 
 - Nhân vật là SVG rig tự vẽ, phong cách clay. Chuyển động phải đến từ **xoay khớp thật**, không lấy hình tĩnh rồi trượt hay nảy.
 - Không dùng emoji làm icon.
-- Giọng đọc thu sẵn thành mp3: tiếng Anh bằng edge-tts (Ava dạy từ, Ana là Foxy), tiếng Việt bằng VieNeu-TTS giọng "Ngọc Huyền".
+- Giọng đọc thu sẵn thành mp3 bằng edge-tts (Ava dạy từ, Ana là Foxy). **App không còn tiếng Việt** (người dùng chốt 2026-12-18): không giọng Việt, không chữ Việt trên màn hình; mọi chữ và lời hướng dẫn là tiếng Anh đơn giản.
+- Ở bước hát, bạn nhỏ phải **làm động tác khớp với lời đang hát** (mốc `cues` của từng bài), không nhảy chung chung.
 - **Bài hát phải có lời hát thật** (Miu không hát theo được nếu chỉ có nhạc). Mỗi bài trong `songs.ts` có `video` = id YouTube bản hát chính thức; khi có mạng app nhúng nó **chỉ để lấy tiếng** (khung phát ẩn), còn hình vẫn là hoạt hình của app. Không hiện video YouTube. Bản karaoke không lời do app tự chơi chỉ là dự phòng khi mất mạng; giai điệu của nó phải chép từ bản nhạc có nguồn, không tự đặt. Không đè giọng đọc TTS lên nhạc.
-- Không dùng trò lật thẻ (`match`) trong các cấp: Miu không thích. Miu thích `balloonPop` và `find` ô số (xem docs/miu.md).
+- Không dùng trò lật thẻ (`match`) và trò hứng đồ (`catch`) trong các cấp: Miu không thích. Miu thích `balloonPop` và `find` ô số (xem docs/miu.md).
 - Giữ tiến độ đã lưu: key localStorage `foxy.app.v1` và id của các từ, các cấp đã phát hành không được đổi.
-- Mỗi đảo 3 sao = 3 độ khó; mỗi cấp thêm từ mới **và** ít nhất một trò chơi mới.
+- Mỗi đảo 3 sao = 3 cấp. **Đảo mới (từ 2026-12-18): một đảo chỉ có một bộ từ cố định, 3 cấp dùng cùng bộ từ đó và chỉ khác trò chơi**; chủ đề nhiều từ thì chia thành nhiều đảo nhỏ. 10 đảo cũ (Move … Action Words, Review) giữ cách cũ: mỗi cấp thêm từ mới và ít nhất một trò mới.
+- Nội dung mới đi theo playlist YouTube "FED Tháng 1" (xem docs/miu.md), mỗi nhóm từ của một video = một đảo.
 - Trò nào thao tác tự nhiên là kéo thả (ghép hình, cho ăn, hứng đồ, thả hình, phân loại, mặc đồ) thì phải kéo thả được, và mỗi trò có giọng hướng dẫn cách chơi (xem docs/miu.md).
 - Trong một cấp, bé được bấm vào thanh bước ở header để nhảy thẳng tới bước bất kỳ.
 

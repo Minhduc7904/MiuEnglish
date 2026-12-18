@@ -3,7 +3,7 @@ import { ItemStage } from '../components/Art'
 import { Coach, Icon, type Mood } from '../components/ui'
 import { Cake } from '../characters/props'
 import { NUM_EN } from '../content/topics/numbers'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { actions } from '../lib/store'
 import { Stage } from '../scenes/Stage'
 import { E, RoundDots, type StepProps, mark, options, reward, shuffle, useAlive, wait } from './shared'
@@ -16,11 +16,11 @@ function Sheet({ rounds, r, stage, q, qClip, opts, right, onPick, coach, intro }
 }) {
   const [wrong, setWrong] = useState<string[]>([])
   const [won, setWon] = useState(false)
-  useEffect(() => { setWrong([]); setWon(false); play(r === 0 && vi(intro), qClip) }, [r]) // eslint-disable-line
+  useEffect(() => { setWrong([]); setWon(false); play(r === 0 && how(intro), qClip) }, [r]) // eslint-disable-line
   const choose = async (o: Opt) => {
     if (won || wrong.includes(o.id)) return
     if (o.id === right) { setWon(true); sfx.ok(); await onPick(true, wrong.length === 0) }
-    else { setWrong((w) => [...w, o.id]); sfx.bad(); onPick(false, false); play(o.clip, vi('wrong'), qClip) }
+    else { setWrong((w) => [...w, o.id]); sfx.bad(); onPick(false, false); play(o.clip, how('wrong'), qClip) }
   }
   const mood: Mood = won ? 'cheer' : wrong.length ? 'oops' : 'idle'
   return (
@@ -68,7 +68,7 @@ export function HowFeel({ items, pool, act, onDone, miss }: StepProps) {
     <Sheet rounds={rounds.length} r={r} q="How do you feel?" qClip="q_feel" intro="feel" right={it.id} onPick={pick}
       stage={<ItemStage item={it} actionKey={r} k={1.6} />}
       opts={opts.map((o) => ({ id: o.id, clip: o.clip.s!, text: <>I'm <b>{o.en}</b>!</> }))}
-      coach={(won, wrong) => won ? <><E>Yes! I'm {it.en}!</E> Bạn nhỏ đang {it.vi}.</> : wrong ? <>Chưa đúng rồi. Bé nhìn kỹ <E>khuôn mặt</E> của bạn nhé!</> : <>Bạn nhỏ thấy thế nào nhỉ? Bé nhìn mặt bạn rồi <E>chọn câu đúng</E>.</>} />
+      coach={(won, wrong) => won ? <><E>Yes! I'm {it.en}!</E></> : wrong ? <>Not quite. Look at your friend's <E>face</E>!</> : <>How does your friend feel? Look at the face, then <E>tap the answer</E>.</>} />
   )
 }
 
@@ -93,8 +93,8 @@ export function HowOld({ onDone, miss }: StepProps) {
   }
   return (
     <Sheet rounds={rounds.length} r={r} q="How old are you?" qClip="q_howold" intro="howold" right={String(n)} onPick={pick}
-      stage={<Stage animal="fox" scene="meadow" k={1.55} className="stage" label={`Bánh sinh nhật ${n} nến`} custom={<g className="cake" key={r}><Cake n={n} lit={lit} onCandle={candle} /></g>} />}
+      stage={<Stage animal="fox" scene="meadow" k={1.55} className="stage" label={`Birthday cake with ${n} candles`} custom={<g className="cake" key={r}><Cake n={n} lit={lit} onCandle={candle} /></g>} />}
       opts={opts.map((x) => ({ id: String(x), clip: `im_${x}`, text: <>I'm <b>{NUM_EN[x]}</b>.</> }))}
-      coach={(won, wrong) => won ? <><E>Yes! I'm {NUM_EN[n]}.</E> Bé {n} tuổi!</> : wrong ? <>Chưa đúng. Bé chạm vào từng cây nến để <E>đếm lại</E> nhé!</> : <><E>How old are you?</E> Đếm số nến trên bánh rồi <E>chọn câu trả lời</E>.</>} />
+      coach={(won, wrong) => won ? <><E>Yes! I'm {NUM_EN[n]}.</E></> : wrong ? <>Not quite. Tap each candle and <E>count again</E>!</> : <><E>How old are you?</E> Count the candles. Then <E>tap the answer</E>.</>} />
   )
 }

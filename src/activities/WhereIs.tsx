@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { KidFigure, isHeadPart } from '../components/KidFigure'
 import { Coach, Icon, type Mood } from '../components/ui'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { E, PRAISE, RoundDots, type StepProps, pick, reward, shuffle, useAlive, wait } from './shared'
 
 /* "Where is your nose?" The child touches the right place on the companion. */
@@ -14,7 +14,7 @@ export function WhereIs({ items, act, onDone, miss }: StepProps) {
   const alive = useAlive()
   const it = rounds[r]
   const part = it.id.slice(5)
-  useEffect(() => { setBad([]); setWon(false); play(r === 0 && vi('where'), it.clip.f) }, [r]) // eslint-disable-line
+  useEffect(() => { setBad([]); setWon(false); play(r === 0 && how('where'), it.clip.f) }, [r]) // eslint-disable-line
 
   const tap = async (hit: string | undefined) => {
     if (won || !hit) return
@@ -28,7 +28,7 @@ export function WhereIs({ items, act, onDone, miss }: StepProps) {
       else onDone()
     } else {
       setBad((b) => [...b, hit]); sfx.bad(); miss()
-      play(`part_${hit}`, vi('wrong'), it.clip.f)
+      play(`part_${hit}`, how('wrong'), it.clip.f)
     }
   }
   const last = bad[bad.length - 1]
@@ -39,7 +39,7 @@ export function WhereIs({ items, act, onDone, miss }: StepProps) {
       <div className="move">
         <div className="scene-card wide kid-card">
           <KidFigure className="kid-big" zoom={zoom} pad={zoom ? 2 : 5} onPart={tap} target={part} action={won ? `touch:${part}` : 'idle'} actionKey={r}
-            glow={won ? undefined : bad.length >= 2 ? part : last} glowTone={bad.length >= 2 ? 'gold' : 'red'} label="Chạm vào bạn nhỏ" />
+            glow={won ? undefined : bad.length >= 2 ? part : last} glowTone={bad.length >= 2 ? 'gold' : 'red'} label="Tap your friend" />
           <button type="button" className="prompt on-stage" onClick={() => play(it.clip.f)}>
             <span className="say"><Icon name="speaker" size={28} /></span>
             <span>Where {/s$|feet|teeth/.test(part) ? 'are' : 'is'} your <b>{part}</b>?</span>
@@ -49,10 +49,10 @@ export function WhereIs({ items, act, onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={mood} onTap={() => play(it.clip.f)}>
-        {won ? <><E>{it.sentence}</E> Đúng rồi, đó là {it.vi}!</>
-          : bad.length >= 2 ? <>Bé nhìn chỗ đang <E>sáng lên</E> nhé: đó là <E>{part}</E>.</>
-            : last ? <>Đó là <E>{last}</E>. Bé nghe lại và thử nữa nhé!</>
-              : <>Nghe kỹ nhé: <E>{it.prompt}</E> Bé chạm vào đúng chỗ trên bạn nhỏ.</>}
+        {won ? <><E>{it.sentence}</E> Yes, well done!</>
+          : bad.length >= 2 ? <>Look at the <E>glowing</E> part: <E>{part}</E>.</>
+            : last ? <>That is <E>{last}</E>. Listen and try again!</>
+              : <>Listen: <E>{it.prompt}</E> Tap the right place on your friend.</>}
       </Coach>
     </>
   )

@@ -20,7 +20,7 @@ import { WhichMore } from '../activities/WhichMore'
 import { Paint } from '../activities/Paint'
 import { WhatColor } from '../activities/WhatColor'
 import { MixColor } from '../activities/MixColor'
-import { Catch } from '../activities/Catch'
+import { Train } from '../activities/Train'
 import { Feed } from '../activities/Feed'
 import { Bingo } from '../activities/Bingo'
 import { Sort } from '../activities/Sort'
@@ -46,7 +46,7 @@ import { actions, dueWords, getState } from '../lib/store'
 const GAMES: Record<ActivityType, (p: StepProps) => React.ReactNode> = {
   learn: Learn, find: Find, copyMe: CopyMe, match: Match, simonSays: SimonSays, rhythm: Rhythm, whatDoing: WhatDoing, freezeDance: FreezeDance, song: Song,
   howMany: HowMany, balloonPop: BalloonPop, connectDots: ConnectDots, follow: Follow, whichMore: WhichMore, howOld: HowOld, whereIs: WhereIs, howFeel: HowFeel, build: Build,
-  peekaboo: Peekaboo, paint: Paint, whatColor: WhatColor, mixColor: MixColor, catch: Catch, feed: Feed, bingo: Bingo, sort: Sort, puzzle: Puzzle, shapeSorter: ShapeSorter, hideSeek: HideSeek, weatherWheel: WeatherWheel, dressUp: DressUp, readPick: ReadPick, yesNo: YesNo, oddOne: OddOne, quickfire: Quickfire,
+  peekaboo: Peekaboo, paint: Paint, whatColor: WhatColor, mixColor: MixColor, train: Train, feed: Feed, bingo: Bingo, sort: Sort, puzzle: Puzzle, shapeSorter: ShapeSorter, hideSeek: HideSeek, weatherWheel: WeatherWheel, dressUp: DressUp, readPick: ReadPick, yesNo: YesNo, oddOne: OddOne, quickfire: Quickfire,
   flashcards: Flashcards,
 }
 
@@ -105,7 +105,7 @@ export function LevelScreen({ id, onExit, onAlbum, startAt }: { id: string; onEx
   const items = act?.type === 'whatDoing' || act?.from === 'all' ? set.all : act?.from === 'mix' ? set.mix : set.base
   return (
     <div className={`screen lesson step-${atReward ? 'reward' : act.type}`} key={run}>
-      <TopBar onHome={onExit} back steps={[...steps.map((s) => GAME[s.type].vi), 'Ngôi sao']} step={step} done={atReward ? steps.map((_, i) => i) : fin} onStep={atReward ? undefined : setStep} locked={fin.length < steps.length ? [steps.length] : []} />
+      <TopBar onHome={onExit} back steps={[...steps.map((s) => GAME[s.type].name), 'Star']} step={step} done={atReward ? steps.map((_, i) => i) : fin} onStep={atReward ? undefined : setStep} locked={fin.length < steps.length ? [steps.length] : []} />
       <main className="content">
         {Game && <Game key={step} items={items} pool={set.pool} act={act} level={lvl} onDone={stepDone} miss={miss} />}
         {atReward && <Reward island={island} level={lvl} items={set.base} fresh={set.base.filter((i) => !before.current.includes(i.id))} perfect={perfect} onNext={onExit} onAlbum={onAlbum} onAgain={again} />}

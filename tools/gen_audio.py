@@ -1,8 +1,7 @@
 """Generates the voice clips listed in tools/lines.json that are still missing in audio-src/ (npm run build packs them into public/audio/*.mp3).
 Run from app/ with the global Python (edge-tts installed):   python tools/gen_audio.py
-English: Microsoft Edge neural voices (Ava teaches, Ana is Foxy). Vietnamese: VieNeu-TTS "Ngọc Huyền"
-through the vieneu-tts skill in its own virtualenv, then 48 kHz wav → 24 kHz mp3."""
-import asyncio, json, os, subprocess, sys, tempfile
+Microsoft Edge neural voices (Ava teaches, Ana is Foxy). The app speaks English only."""
+import asyncio, json, sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -29,19 +28,5 @@ async def english(batch):
             print("FAILED", l["file"], err)
     await asyncio.gather(*(one(l) for l in batch))
 
-def vietnamese(batch):
-    home = Path.home()
-    py = home / ".local/vieneu/venv/Scripts/python.exe"
-    vo = home / ".claude/skills/vieneu-tts/scripts/vo.py"
-    with tempfile.TemporaryDirectory() as tmp:
-        script = Path(tmp) / "script.txt"
-        script.write_text("\n".join(f"{l['file']}|{l['text']}" for l in batch), encoding="utf-8")
-        env = {**os.environ, "HF_HUB_DISABLE_SYMLINKS_WARNING": "1", "PYTHONIOENCODING": "utf-8"}
-        subprocess.run([str(py), "-I", str(vo), str(script), tmp, "Ngọc Huyền"], check=True, env=env)
-        subprocess.run([str(py), "-I", str(ROOT / "tools" / "wav2mp3.py"), tmp, str(OUT)], check=True, env=env)
-
-en = [l for l in todo if l["lang"] == "en"]
-vi = [l for l in todo if l["lang"] == "vi"]
-if en: asyncio.run(english(en))
-if vi: vietnamese(vi)
+if todo: asyncio.run(english(todo))
 print("done")

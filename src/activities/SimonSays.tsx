@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useKid } from '../components/Art'
 import { Btn, Coach, Icon, type Mood } from '../components/ui'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { Stage } from '../scenes/Stage'
 import { E, RoundDots, type StepProps, mark, reward, shuffle, useAlive, wait } from './shared'
 
@@ -22,7 +22,7 @@ export function SimonSays({ items, onDone, miss }: StepProps) {
 
   useEffect(() => {
     setState('ask'); setTries(0)
-    play(r === 0 && 'e_simon', r === 0 && vi('simon'), cue)
+    play(r === 0 && 'e_simon', r === 0 && how('simon'), cue)
   }, [r]) // eslint-disable-line
 
   const answer = async (doIt: boolean) => {
@@ -37,7 +37,7 @@ export function SimonSays({ items, onDone, miss }: StepProps) {
       else onDone()
     } else {
       setState('oops'); setTries(tries + 1); sfx.bad(); miss()
-      await play(simon ? vi('simon_yes') : 'e_nosimon', !simon && vi('simon_no'), cue)
+      await play(simon ? how('simon_yes') : 'e_nosimon', !simon && how('simon_no'), cue)
     }
   }
   const mood: Mood = state === 'oops' ? 'oops' : state === 'ask' ? 'idle' : 'cheer'
@@ -50,20 +50,20 @@ export function SimonSays({ items, onDone, miss }: StepProps) {
           <Stage animal={kid} scene="playground" action={state === 'do' ? it.move!.action : state === 'still' ? 'freeze' : state === 'oops' ? 'oops' : 'idle'} actionKey={r} k={1.3} className="stage" label={it.en} />
           <button type="button" className="prompt on-stage" onClick={() => play(cue)}>
             <span className="say"><Icon name="speaker" size={28} /></span>
-            <span>{shown ? <>{simon && <b>Simon says: </b>}{it.en}</> : 'Nghe kỹ nhé!'}</span>
+            <span>{shown ? <>{simon && <b>Simon says: </b>}{it.en}</> : 'Listen!'}</span>
           </button>
           <div className="move-ctl two">
-            <Btn tone="leaf" size="lg" icon="run" {...mark(simon)} disabled={shown} onClick={() => answer(true)}>Làm theo!</Btn>
-            <Btn tone="sea" size="lg" icon="snow" {...mark(!simon)} disabled={shown} onClick={() => answer(false)}>Đứng im!</Btn>
+            <Btn tone="leaf" size="lg" icon="run" {...mark(simon)} disabled={shown} onClick={() => answer(true)}>Do it!</Btn>
+            <Btn tone="sea" size="lg" icon="snow" {...mark(!simon)} disabled={shown} onClick={() => answer(false)}>Stay still!</Btn>
           </div>
           <RoundDots n={rounds.length} at={r} won={shown} onStage />
         </div>
       </div>
       <Coach mood={mood} onTap={() => play(cue)}>
-        {state === 'do' ? <>Đúng rồi! <E>Simon says: {it.en}</E> Bé làm theo bạn nào!</>
-          : state === 'still' ? <><E>Good listening!</E> Foxy không nói Simon says nên mình đứng im.</>
-            : state === 'oops' ? (simon ? <>Có <E>Simon says</E> đó. Bé nghe lại nhé!</> : <>Ơ, Foxy chưa nói <E>Simon says</E> mà!</>)
-              : <>Có <E>Simon says</E> thì bấm <E>Làm theo</E>. Không có thì bấm <E>Đứng im</E>!</>}
+        {state === 'do' ? <>Yes! <E>Simon says: {it.en}</E> Now you do it too!</>
+          : state === 'still' ? <><E>Good listening!</E> No Simon says, so we stay still.</>
+            : state === 'oops' ? (simon ? <>I said <E>Simon says</E>. Listen again!</> : <>Oops, I did not say <E>Simon says</E>!</>)
+              : <><E>Simon says</E>? Tap <E>Do it</E>. No Simon says? Tap <E>Stay still</E>!</>}
       </Coach>
     </>
   )

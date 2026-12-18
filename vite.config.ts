@@ -12,8 +12,8 @@ export default defineConfig({
       manifest: {
         name: 'Foxy English',
         short_name: 'Foxy English',
-        description: 'Bé học tiếng Anh qua trò chơi cùng các bạn thú biết chạy nhảy.',
-        lang: 'vi',
+        description: 'Learn English by playing with animal friends that walk, run and jump.',
+        lang: 'en',
         display: 'standalone',
         orientation: 'any',
         background_color: '#3b9eff',

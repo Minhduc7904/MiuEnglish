@@ -27,16 +27,31 @@ Agent không nghe được âm thanh. Có thể kiểm tra clip giải mã đư�
 
 ## Giọng đọc
 
-1. Khai báo câu thoại trong `tools/lines.ts` (`teach()` = giọng Ava, `foxy()` = giọng Ana, `vi()` = tiếng Việt).
-2. `npm run audio:gen`: chỉ sinh các clip còn thiếu vào `audio-src/`. Tiếng Anh dùng edge-tts của Python toàn cục; tiếng Việt dùng VieNeu-TTS trong `~/.local/vieneu/venv` qua skill `vieneu-tts`. **Không nối đầu ra lệnh này vào `head`/`tail`**: từng làm lệnh bị ngắt giữa chừng.
+App chỉ có giọng tiếng Anh (bỏ tiếng Việt từ 2026-12-18).
+
+1. Khai báo câu thoại trong `tools/lines.ts` (`teach()` = giọng Ava dạy từ, `foxy()` = giọng Ana của Foxy). Lời hướng dẫn cách chơi của mỗi trò là clip `how_<tên>` (giọng Foxy, câu tiếng Anh ngắn); trong code gọi `how('<tên>')`.
+2. `npm run audio:gen`: chỉ sinh các clip còn thiếu vào `audio-src/` bằng edge-tts của Python toàn cục. **Không nối đầu ra lệnh này vào `head`/`tail`**: từng làm lệnh bị ngắt giữa chừng.
 3. `npm run audio:check`: báo lỗi nếu code dùng clip chưa có file.
-4. `npm run audio:pack` (tự chạy trong `dev` và `build`): gộp `audio-src/*.mp3` thành 9 gói trong `public/audio/` và ghi `src/lib/audioIndex.json`. Clip thuộc nhóm nào do các regex trong `tools/pack_audio.mjs` quyết định; thêm tiền tố clip mới thì thêm vào đó, nếu không clip rơi vào gói `core`.
+4. `npm run audio:pack` (tự chạy trong `dev` và `build`): gộp `audio-src/*.mp3` thành các gói trong `public/audio/` và ghi `src/lib/audioIndex.json`. Clip thuộc nhóm nào do các regex trong `tools/pack_audio.mjs` quyết định; thêm tiền tố clip mới thì thêm vào đó, nếu không clip rơi vào gói `core`.
 
 Bài hát không có clip giọng: chúng là dữ liệu nốt nhạc trong `src/content/songs.ts`.
 
+## Mốc động tác của bài hát (`songCues.ts`)
+
+Ở bước hát, bạn nhỏ làm động tác khớp với lời của **bản thu YouTube**. Mốc nằm trong `src/content/songCues.ts`, file này do `node tools/song_cues.mjs` sinh ra từ phụ đề của từng video, **đừng sửa tay**.
+
+1. Tải phụ đề (không nằm trong git vì là lời bài hát của nhà xuất bản) vào `tools/captions/`:
+   `yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs en -o "tools/captions/%(id)s" https://www.youtube.com/watch?v=<id>` (yt-dlp cài bằng `pip install yt-dlp`, tốt nhất trong một venv tạm).
+2. `node tools/song_cues.mjs`: đọc `src/content/songs.ts` để biết bài nào dùng video nào, tìm từ khóa trong từng dòng phụ đề (bảng `WORDS`: clap, jump, head…) và đặt mốc theo vị trí của từ trong dòng. Bài cần khớp từng phách có luật riêng trong `SPECIAL` (`hskt` đếm 8 phách mỗi dòng, `monkeys` đổi số khỉ trên giường).
+3. Bài không có phụ đề hoặc không có từ khóa động tác thì không có mốc: bạn nhỏ nhảy điệu chung của bài như trước.
+
+Phụ đề chỉ cho mốc của **cả dòng**, nên từ nằm giữa dòng được ước lượng; agent không nghe được nên chưa ai xác nhận độ khớp bằng tai.
+
+Video flashcard của đảo từ vựng (Learn Verbs 1, 2) được đo theo cách khác: tải video về thư mục tạm, `ffmpeg -vf "select='gt(scene,0.03)',showinfo"` để lấy mốc đổi thẻ, rồi xem khung hình để đọc từ.
+
 ## Publish
 
-Bản dùng thử nằm trên một artifact claude.ai riêng tư, slug `e091ae62-eb82-4cac-a2ec-81eedb5b36a4` (tạo 2026-12-13; artifact cũ `dedcb13d-…` không còn truy cập được). Publish bằng công cụ `publish_files` của MCP server `claude-artifacts`:
+Bản dùng thử nằm trên một artifact claude.ai riêng tư, slug `a6d8711d-ff5d-4d15-a48e-d8fcfb50523d` (tạo 2026-12-18; các artifact cũ `dedcb13d-…`, `e091ae62-…` không còn truy cập được). Publish bằng công cụ `publish_files` của MCP server `claude-artifacts`:
 
 1. `npm run build`.
 2. `get_artifact` để lấy `version` hiện tại làm `base_version`.

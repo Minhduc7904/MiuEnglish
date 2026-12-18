@@ -1,47 +1,46 @@
 import type { Item } from '../types'
 
 /* Body actions (Total Physical Response). `action` is the rig action the companion really performs. */
-type Row = [id: string, en: string, vi: string, viSay: string, action: string, ing?: string]
+type Row = [id: string, en: string, action: string, ing?: string]
 const ROWS: Row[] = [
   // ★
-  ['stand', 'Stand up!', 'đứng lên', 'Đứng lên nào!', 'stand', 'standing up'],
-  ['sit', 'Sit down!', 'ngồi xuống', 'Ngồi xuống nào!', 'sit', 'sitting down'],
-  ['jump', 'Jump!', 'nhảy lên', 'Nhảy lên thật cao nào!', 'jump', 'jumping'],
-  ['clap', 'Clap your hands!', 'vỗ tay', 'Vỗ tay nào!', 'clap', 'clapping'],
-  ['wave', 'Wave your hand!', 'vẫy tay', 'Vẫy tay chào nào!', 'wave', 'waving'],
-  ['up', 'Hands up!', 'giơ tay lên', 'Giơ hai tay lên cao nào!', 'handsUp'],
-  ['down', 'Hands down!', 'bỏ tay xuống', 'Bỏ hai tay xuống nào!', 'handsDown'],
+  ['stand', 'Stand up!', 'stand', 'standing up'],
+  ['sit', 'Sit down!', 'sit', 'sitting down'],
+  ['jump', 'Jump!', 'jump', 'jumping'],
+  ['clap', 'Clap your hands!', 'clap', 'clapping'],
+  ['wave', 'Wave your hand!', 'wave', 'waving'],
+  ['up', 'Hands up!', 'handsUp'],
+  ['down', 'Hands down!', 'handsDown'],
   // ★★
-  ['turn', 'Turn around!', 'xoay một vòng', 'Xoay một vòng nào!', 'turn', 'turning around'],
-  ['toes', 'Touch your toes!', 'chạm ngón chân', 'Cúi xuống chạm ngón chân nào!', 'toes'],
-  ['stomp', 'Stomp your feet!', 'dậm chân', 'Dậm chân thật mạnh nào!', 'stomp', 'stomping'],
-  ['nod', 'Nod your head!', 'gật đầu', 'Gật đầu nào!', 'nod', 'nodding'],
-  ['shake', 'Shake your head!', 'lắc đầu', 'Lắc đầu nào!', 'shake'],
-  ['run', 'Run!', 'chạy', 'Chạy tại chỗ thật nhanh nào!', 'run', 'running'],
-  ['walk', 'Walk!', 'đi bộ', 'Đi bộ tại chỗ nào!', 'walk', 'walking'],
+  ['turn', 'Turn around!', 'turn', 'turning around'],
+  ['toes', 'Touch your toes!', 'toes'],
+  ['stomp', 'Stomp your feet!', 'stomp', 'stomping'],
+  ['nod', 'Nod your head!', 'nod', 'nodding'],
+  ['shake', 'Shake your head!', 'shake'],
+  ['run', 'Run!', 'run', 'running'],
+  ['walk', 'Walk!', 'walk', 'walking'],
   // ★★★
-  ['hop', 'Hop on one foot!', 'nhảy lò cò', 'Nhảy lò cò một chân nào!', 'hop', 'hopping'],
-  ['dance', 'Dance!', 'nhảy múa', 'Nhảy múa thật vui nào!', 'dance', 'dancing'],
-  ['stretch', 'Stretch!', 'vươn vai', 'Vươn vai thật cao nào!', 'stretch', 'stretching'],
-  ['sleep', 'Go to sleep!', 'đi ngủ', 'Nhắm mắt ngủ nào!', 'sleep', 'sleeping'],
-  ['wake', 'Wake up!', 'thức dậy', 'Thức dậy thôi nào!', 'wake'],
-  ['march', 'March!', 'đi đều', 'Đi đều bước nào!', 'march', 'marching'],
-  ['wiggle', 'Wiggle!', 'lắc lư', 'Lắc lư cả người nào!', 'wiggle', 'wiggling'],
-  ['freeze', 'Freeze!', 'đứng im', 'Đứng im như tượng nào!', 'freeze'],
+  ['hop', 'Hop on one foot!', 'hop', 'hopping'],
+  ['dance', 'Dance!', 'dance', 'dancing'],
+  ['stretch', 'Stretch!', 'stretch', 'stretching'],
+  ['sleep', 'Go to sleep!', 'sleep', 'sleeping'],
+  ['wake', 'Wake up!', 'wake'],
+  ['march', 'March!', 'march', 'marching'],
+  ['wiggle', 'Wiggle!', 'wiggle', 'wiggling'],
+  ['freeze', 'Freeze!', 'freeze'],
 ]
 
-export const ACTIONS: Item[] = ROWS.map(([key, en, vi, viSay, action, ing]) => {
+export const ACTIONS: Item[] = ROWS.map(([key, en, action, ing]) => {
   const id = `act_${key}`
   return {
-    id, topic: 'actions', en, vi, scene: 'playground',
+    id, topic: 'actions', en, scene: 'playground',
     art: { k: 'kid', action },
     prompt: en,
-    clip: { w: id, f: id, vi: `vi_${id}` },
-    move: { en, vi: viSay, action, clip: id },
+    clip: { w: id, f: id },
+    move: { en, action, clip: id },
     ing,
   }
 })
-export const VI_SAY: Record<string, string> = Object.fromEntries(ROWS.map((r) => [`act_${r[0]}`, r[3]]))
 
 /** "Clap three times!" rounds for the rhythm game: [action item, rig one-shot, how many, text] */
 export const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']

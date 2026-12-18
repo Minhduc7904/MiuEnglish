@@ -523,6 +523,29 @@ export const bipedAnim = (o: BOpt): Animator => (t, at, action) => {
       p.mouth = { sx: 1, sy: 0.3 + 0.5 * air }
       break
     }
+    case 'swim': {
+      // a breaststroke on dry land (songs): reach up together, sweep wide and down, tuck, and again
+      const c = (at % 1.5) / 1.5
+      const reachK = c < 0.3 ? ease.out(seg(c, 0, 0.3)) : 1 - ease.inOut(seg(c, 0.3, 0.8))
+      const wide = bell(c, 0.3, 0.85)
+      p.armL = { r: 28 + (o.up - 28) * reachK + 30 * wide }; p.armR = { r: -(28 + (o.up - 28) * reachK + 30 * wide) }
+      p.armL_low = { r: -58 * (1 - reachK) * (1 - wide) }; p.armR_low = { r: 58 * (1 - reachK) * (1 - wide) }
+      squat(2 + 4 * (1 - reachK))
+      p.body = { sy: 1 + 0.03 * reachK, r: 0 }
+      p.head = { y: -2 * reachK, r: 3 * wave(at, 1 / 1.5) }
+      p.mouth = { sx: 0.7, sy: 0.6 * wide }
+      break
+    }
+    case 'fly': {
+      // arms out like wings, flapping, up on the toes
+      const s = wave(at, 1.6), inn = ease.out(seg(at, 0, 0.3))
+      p.armL = { r: (88 + 24 * s) * inn }; p.armR = { r: -(88 + 24 * s) * inn }
+      p.armL_low = { r: -10 * s * inn }; p.armR_low = { r: 10 * s * inn }
+      p.root = { y: (-3 + 3 * s) * inn, r: 4 * wave(at, 0.5) * inn }
+      p.head = { r: 5 * wave(at, 0.5), y: -1 }
+      p.mouth = { sx: 1, sy: 0.6 * inn }
+      break
+    }
     case 'dance': {
       const f = 1.15, s = wave(at, f), s2 = wave(at, f * 2)
       squat(3 + 3 * s2)

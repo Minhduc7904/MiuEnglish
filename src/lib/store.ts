@@ -63,7 +63,6 @@ export const actions = {
   finish(id: string, perfect: boolean) {
     set({ done: { ...state.done, [id]: { at: Date.now(), perfect: perfect || !!state.done[id]?.perfect } } })
   },
-  setVi: (viVoice: boolean) => set({ viVoice }),
   setUnlock: (unlockAll: boolean) => set({ unlockAll }),
   setMusic: (musicOn: boolean) => set({ musicOn }),
   setMusicVol: (musicVol: number) => set({ musicVol }),

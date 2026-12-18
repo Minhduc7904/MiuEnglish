@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Art } from '../components/Art'
 import { Coach, Confetti, Icon, type Mood } from '../components/ui'
 import type { Item } from '../content/types'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { getState } from '../lib/store'
 import { E, RoundDots, type StepProps, alike, reward, shuffle, tag, useAlive, wait } from './shared'
 
@@ -61,14 +61,14 @@ export function Bingo({ items, pool, onDone, miss }: StepProps) {
 
   useEffect(() => {
     setBad(null); setSlips(0); setBusy(false)
-    play(r === 0 && vi('bingo'), cue)
+    play(r === 0 && how('bingo'), cue)
   }, [r]) // eslint-disable-line
 
   const choose = async (i: number) => {
     if (busy || line || got.includes(i)) return
     if (i !== cell) {
       setBad(i); setSlips((s) => s + 1); sfx.bad(); miss()
-      play(board[i].clip.w, vi('wrong'), cue)
+      play(board[i].clip.w, how('wrong'), cue)
       return
     }
     const now = [...got, i]
@@ -105,7 +105,7 @@ export function Bingo({ items, pool, onDone, miss }: StepProps) {
                 const inLine = !!line?.includes(i)
                 const fresh = on && busy && i === cell && !line
                 return (
-                  <button key={o.id} type="button" {...(on ? {} : tag(i === cell))} className={`bingo-tile ${on ? 'on' : ''} ${fresh ? 'right' : ''} ${inLine ? 'line' : ''} ${bad === i ? 'wrong' : ''}`} style={inLine ? { animationDelay: `${line!.indexOf(i) * 0.14}s` } : undefined} onClick={() => choose(i)} aria-label={`Ô ${i + 1}`}>
+                  <button key={o.id} type="button" {...(on ? {} : tag(i === cell))} className={`bingo-tile ${on ? 'on' : ''} ${fresh ? 'right' : ''} ${inLine ? 'line' : ''} ${bad === i ? 'wrong' : ''}`} style={inLine ? { animationDelay: `${line!.indexOf(i) * 0.14}s` } : undefined} onClick={() => choose(i)} aria-label={`Square ${i + 1}`}>
                     <Art art={o.art} still className="bingo-pic" />
                     {on && <span className="bingo-token"><Star /></span>}
                     {bad === i && <span className="tag">{o.en}</span>}
@@ -119,10 +119,10 @@ export function Bingo({ items, pool, onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={mood} onTap={() => play(cue)}>
-        {line ? <><E>Bingo!</E> Ba ô thẳng hàng rồi, bé giỏi quá!</>
-          : bad !== null ? <>Đó là <E>{board[bad].en}</E>. Bé nghe lại rồi tìm <E>{it.en}</E> nhé!</>
-            : busy ? <>Đúng rồi: <E>{it.en}</E>! Thêm một ngôi sao.</>
-              : <>Nghe Foxy đọc: <E>{it.en}</E>. Chạm vào đúng hình để đặt ngôi sao. Đủ ba ô thẳng hàng là <E>Bingo!</E></>}
+        {line ? <><E>Bingo!</E> Three in a line. Great job!</>
+          : bad !== null ? <>That one is <E>{board[bad].en}</E>. Listen again and find <E>{it.en}</E>!</>
+            : busy ? <>Yes: <E>{it.en}</E>! One more star.</>
+              : <>Listen: <E>{it.en}</E>. Tap the picture to put a star. Three in a line is <E>Bingo!</E></>}
       </Coach>
     </>
   )

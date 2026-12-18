@@ -5,7 +5,7 @@ import { Coach, Icon, type Mood } from '../components/ui'
 import { hasItem, item } from '../content/islands'
 import { HIDERS, PLACES } from '../content/topics/toys'
 import type { Item } from '../content/types'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { drag } from './drag'
 import { E, RoundDots, type StepProps, reward, shuffle, tag, useAlive, wait } from './shared'
 
@@ -54,7 +54,7 @@ export function HideSeek({ items, act, onDone, miss }: StepProps) {
 
   useEffect(() => {
     setWrong([]); setWon(false); sfx.pop()
-    play(r === 0 && vi('hideseek'), cue)
+    play(r === 0 && how('hideseek'), cue)
   }, [r]) // eslint-disable-line
 
   const choose = async (s: Spot) => {
@@ -70,7 +70,7 @@ export function HideSeek({ items, act, onDone, miss }: StepProps) {
       else onDone()
     } else {
       setWrong((w) => [...w, s]); sfx.bad(); miss()
-      await play(`w_place_${s}`, vi('wrong'), cue)
+      await play(`w_place_${s}`, how('wrong'), cue)
     }
   }
   const mood: Mood = won ? 'cheer' : wrong.length ? 'oops' : 'idle'
@@ -96,7 +96,7 @@ export function HideSeek({ items, act, onDone, miss }: StepProps) {
               const [x, y, w, h] = ZONE[s], [cx, cy] = AT[s]
               const hit = won && s === goal, bad = wrong.includes(s)
               return (
-                <g key={s} {...tag(s === goal)} data-drop={s} className={`hs-spot ${hit ? 'right' : ''} ${bad ? 'wrong' : ''} ${won && !hit ? 'off' : ''}`} role="button" tabIndex={0} aria-label={`Chỗ ${s === 'on' ? 'ở trên' : s === 'in' ? 'ở trong' : 'ở dưới'} cái hộp`}
+                <g key={s} {...tag(s === goal)} data-drop={s} className={`hs-spot ${hit ? 'right' : ''} ${bad ? 'wrong' : ''} ${won && !hit ? 'off' : ''}`} role="button" tabIndex={0} aria-label={`${s} the box`}
                   onClick={() => choose(s)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && choose(s)}>
                   <rect x={x} y={y} width={w} height={h} fill="transparent" />
                   <g className="hs-ring" style={{ transformOrigin: `${cx}px ${cy}px` }}>
@@ -121,10 +121,10 @@ export function HideSeek({ items, act, onDone, miss }: StepProps) {
           </svg>
         </div>
       </div>
-      <Coach mood={mood} onTap={() => play(vi('hideseek'), cue)}>
-        {won ? <>Đúng rồi! <E>{toy === 'ball' ? place.sentence : `The ${toyEn} is ${goal} the box.`}</E></>
-          : last ? <>Đó là <E>{last}</E> ({last === 'on' ? 'ở trên' : last === 'in' ? 'ở trong' : 'ở dưới'}). Bé nghe lại rồi chọn chỗ khác nhé!</>
-            : <>Nghe kỹ nhé: <E>{text}</E> Bé kéo đồ chơi tới chỗ đang sáng: trong hộp, trên hộp hay dưới hộp.</>}
+      <Coach mood={mood} onTap={() => play(how('hideseek'), cue)}>
+        {won ? <>Yes! <E>{toy === 'ball' ? place.sentence : `The ${toyEn} is ${goal} the box.`}</E></>
+          : last ? <>That is <E>{last}</E>. Listen again and try a new place!</>
+            : <>Listen: <E>{text}</E> Drag the toy in, on, or under the box.</>}
       </Coach>
     </>
   )

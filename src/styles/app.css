@@ -213,8 +213,6 @@ button:active > .say { transform: translateY(3px); }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; border-radius: 99px; background: #e6f3ff; color: var(--ink); font: 800 18px var(--body); box-shadow: 0 3px 0 #bcd8f2; }
 .chip:active { transform: translateY(2px); }
-.chip-vi { background: #fff1d6; box-shadow: 0 3px 0 #ecd3a2; }
-.chip-vi b { padding: 2px 7px; border-radius: 7px; background: #e2571c; color: #fff; font: 800 12px var(--body); }
 .dots { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .dots button { width: 54px; height: 54px; padding: 3px; border-radius: 16px; background: #eef1f6; opacity: 0.45; filter: grayscale(1); transition: opacity 0.2s, filter 0.2s, transform 0.15s; }
 .dots .seen { opacity: 1; filter: none; background: #e8f6e2; }

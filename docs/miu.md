@@ -13,6 +13,8 @@ File này chỉ ghi những điều **người dùng đã nói**. Agent không t
 
 **Không thích**
 - Trò **lật thẻ ghép cặp** ("Match the pairs!", `match`).
+- Trò **hứng đồ** (`catch`): người dùng bảo bỏ, 2026-12-18.
+- **Tiếng Việt** trong app (giọng và chữ): người dùng bảo bỏ hết, 2026-12-18.
 
 **Bắt buộc với bài hát**
 - Bài hát **phải có lời hát** (có người hát), vì chỉ có nhạc không lời thì Miu không biết hát theo. Ví dụ bị chê: "Five Little Monkeys" bản chỉ có giai điệu. Nhạc nền thì không cần lời.
@@ -39,6 +41,17 @@ File này chỉ ghi những điều **người dùng đã nói**. Agent không t
 - Muốn có **"Góc chơi"** trên bản đồ để Miu vào thẳng các trò yêu thích với từ đã học.
 - Muốn **thêm nhiều bài hát, nhiều bài từ YouTube** → có "Góc hát" và bài hát ở các đảo mới (vẫn chỉ lấy tiếng, hình là hoạt hình của app).
 - Yêu cầu chung của đợt này: thêm nhiều đảo, nhiều kiến thức, nhiều trò chơi, thiết kế **đẹp, vui nhộn**; cho phép làm hết các đảo một mạch (không chờ duyệt từng đảo) và dùng subagent làm song song.
+
+## Người dùng chuyển lời Miu (2026-12-18, sau khi Miu dùng bản v10)
+
+Các luật dưới đây **thay** cho những điều cũ trái với chúng ở phần trên và ở cuối file.
+
+1. **Bài hát: "sao bạn không làm theo?"** (ảnh chụp bước hát "Head, Shoulders, Knees and Toes": bạn nhỏ chỉ vẫy tay nhảy chung chung). Bạn nhỏ phải **làm động tác khớp với lời đang hát** (chạm đầu, vai, gối, chân…). Người dùng chốt: làm cho **mọi bài hát**, làm dần.
+2. **Một đảo = một bộ từ cố định.** 3 cấp của đảo không thêm từ mới nữa, chỉ khác **trò chơi**. Chủ đề nhiều từ thì chia thành nhiều đảo nhỏ (ví dụ người dùng nêu: số đếm thành 3 đảo, 9 cấp). Người dùng chốt: **chỉ áp dụng cho đảo mới**; 10 đảo đã có (kể cả Numbers) giữ nguyên.
+3. **Không cần tiếng Việt, bỏ hết.** Người dùng chốt: bỏ cả giọng lẫn chữ tiếng Việt, thay bằng tiếng Anh đơn giản; lời hướng dẫn cách chơi do Foxy nói bằng tiếng Anh.
+4. **Bỏ trò hứng đồ (`catch`)**, thay bằng một trò mới tương tác tốt. Không đưa `catch` vào cấp nào nữa.
+5. **Nội dung mới đi theo playlist YouTube "FED Tháng 1"** (`PLktmJ6kwxfOCWpvkEZcAD7JgeRk6XexVF`, kênh English For Kids). Bài 1 (Learn Verbs 1) đã là đảo Action Words. Làm tiếp từ **bài 2**: <https://www.youtube.com/watch?v=HFNRMmG3tgY> ("Learn Verbs #2"). Người dùng chốt: **mỗi nhóm từ của video = một đảo × 3 cấp**.
+6. Cách làm việc đợt này: làm xong thì tự chơi thử, giao subagent review kĩ, rồi commit và push thẳng lên `main`.
 
 ## Quan sát được (từ ảnh chụp người dùng gửi, không phải lời người dùng)
 
@@ -72,4 +85,4 @@ Tên và thông tin của Miu chỉ nằm trong tài liệu nội bộ này. Kh�
 ## Người dùng nói thêm (2026-12-11, sau khi xem bản v8)
 
 - Trò nào kéo thả được thì cho **kéo thả**, bấm để chọn "không hay": ghép hình phải kéo mảnh từ ngoài vào bảng, cho ăn thì kéo đồ ăn vào miệng, hứng đồ thì kéo cái giỏ đi hứng, thả hình thì kéo hình vào hộp. Điều này thay cho quy ước "chỉ dùng chạm" của đợt trước.
-- Mỗi trò phải có **giọng hướng dẫn** để bé hiểu cách chơi (lời tiếng Việt của Foxy khi vào trò; chạm vào Foxy thì nghe lại).
+- Mỗi trò phải có **giọng hướng dẫn** để bé hiểu cách chơi (lời của Foxy khi vào trò; chạm vào Foxy thì nghe lại). Từ 2026-12-18 lời này bằng **tiếng Anh**, không còn tiếng Việt.

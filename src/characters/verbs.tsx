@@ -31,12 +31,13 @@ function kit(p: Pose) {
     const r = R(), a = -(r.r ?? 0) * D2R, c = Math.cos(a), s = Math.sin(a), dx = x - (r.x ?? 0), dy = y - (r.y ?? 0)
     return [dx * c - dy * s, dx * s + dy * c]
   }
-  /** a hand to (x, y); `stretch` lets a short cartoon arm reach a little further (never with a held thing) */
-  const arm = (side: Side, t: P2, o: { world?: boolean; stretch?: number } = {}) => {
+  /** a hand to (x, y); `stretch` lets a short cartoon arm reach a little further (never with a held thing);
+      `flip` bends the elbow the other way (down and out when the hand is out at shoulder height or above) */
+  const arm = (side: Side, t: P2, o: { world?: boolean; stretch?: number; flip?: boolean } = {}) => {
     const [x, y] = o.world ? local(t) : t
     const ax = side * G.sx, ay = G.sy
     const s = Math.min(o.stretch ?? 1, Math.max(1, Math.hypot(x - ax, y - ay) / (ARM * 0.97)))
-    const k = reach(ax, ay, G.u, G.l2, ax + (x - ax) / s, ay + (y - ay) / s, side < 0 ? 1 : -1)
+    const k = reach(ax, ay, G.u, G.l2, ax + (x - ax) / s, ay + (y - ay) / s, (side < 0) !== !!o.flip ? 1 : -1)
     const id = side < 0 ? 'armL' : 'armR'
     p[id] = { r: k.up + side * 18, sy: s }
     p[`${id}_low`] = { r: k.low }
@@ -150,7 +151,7 @@ const Grass = ({ id, y = 3 }: { id: string; y?: number }) => (
 )
 
 /* ───────────── the 24 scenes ───────────── */
-type BgId = 'park' | 'meadow' | 'sky' | 'pool' | 'snow' | 'road' | 'stage' | 'bedroom' | 'night' | 'bathroom' | 'living'
+type BgId = 'park' | 'meadow' | 'sky' | 'pool' | 'snow' | 'road' | 'stage' | 'bedroom' | 'night' | 'bathroom' | 'living' | 'kitchen' | 'class'
 export type VerbDef = {
   bg: BgId
   /** a body action of the companion to start from (jump, walk…); default idle */
@@ -1025,10 +1026,654 @@ const comb: VerbDef = {
   Front: () => <Sparkles id="vSpark" n={2} />,
 }
 
+/* ───────────── "Learn Verbs 2": 11 more scenes ───────────── */
+const mix = (a: P2, b: P2, s: number): P2 => [lerp(a[0], b[0], s), lerp(a[1], b[1], s)]
+const add = (a: P2, b: P2): P2 => [a[0] + b[0], a[1] + b[1]]
+const sub = (a: P2, b: P2): P2 => [a[0] - b[0], a[1] - b[1]]
+/** where the point (x, y) of a thing drawn upright ends up when the thing is turned to `deg` (clockwise on screen) */
+const turn = ([x, y]: P2, deg: number): P2 => { const a = deg * D2R, c = Math.cos(a), s = Math.sin(a); return [x * c - y * s, x * s + y * c] }
+const smooth = (s: number) => s * s * (3 - 2 * s)
+const FONT = "'Baloo 2', 'Nunito', sans-serif"
+
+/* at the table (eat pizza, drink milk, take medicine) and at the toy piano: the child sits on a chair behind it. The
+   table is drawn inside the companion (over the body and the hidden legs, under the head and the arms), so the hands
+   really lie on it and lift things off it. */
+const SEAT = -14
+const MOUTH: P2 = [0, G.headY + SEAT + 22]
+function seated(p: Pose) {
+  p.root = { y: SEAT }
+  p.legL = { o: 0 }; p.legR = { o: 0 }
+  p.shadow = { o: 0 }
+}
+const Chair = () => (
+  <>
+    <ellipse cy={1} rx={108} ry={9} fill="#1b2a4a" opacity={0.13} />
+    <rect x={-38} y={-114} width={9} height={114} rx={4} fill="#b9743a" {...stroke('#7a4520')} />
+    <rect x={29} y={-114} width={9} height={114} rx={4} fill="#b9743a" {...stroke('#7a4520')} />
+    <rect x={-41} y={-120} width={82} height={26} rx={11} fill="#d18a48" {...stroke('#7a4520')} />
+    <Shine cx={-22} cy={-114} rx={12} ry={3} r={-4} />
+  </>
+)
+const Table = ({ cloth = '#ff8fa3', line = '#d65f7a', children }: { cloth?: string; line?: string; children?: ReactNode }) => (
+  <g transform={`translate(0 ${-SEAT})`}>
+    <rect x={-90} y={-30} width={11} height={30} rx={4} fill="#b9743a" {...stroke('#7a4520')} />
+    <rect x={79} y={-30} width={11} height={30} rx={4} fill="#b9743a" {...stroke('#7a4520')} />
+    <path d={`M-106 -40 H106 V-19 ${'q-13.25 10 -26.5 0 '.repeat(8)}Z`} fill={cloth} {...stroke(line)} />
+    <path d="M-93 -66 H93 L106 -40 H-106Z" fill="#fffaf0" {...stroke('#d9c3a0')} />
+    <path d="M-88 -61 H-30" stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={0.9} />
+    {children}
+  </g>
+)
+
+/* eat pizza: a slice from the pie on the table up to the mouth, a big bite (the point of the slice is gone), happy
+   chewing, then the hand goes back to the pie for the next slice */
+const PEP = '#e8574a'
+const Pie = () => (
+  <g transform="translate(-2 -53)">
+    <ellipse rx={43} ry={11} fill="#fff" {...stroke('#b9c9de', 2.6)} />
+    <ellipse rx={36} ry={8.8} fill="#e9a54a" {...stroke('#b9742a', 2.6)} />
+    <ellipse rx={31} ry={7} fill="#ffd66b" />
+    {[[-18, -2], [-6, 3], [-8, -4], [8, -3], [-22, 2.5], [20, -1.5], [3, 0]].map(([x, y]) => <ellipse key={`${x}${y}`} cx={x} cy={y} rx={4} ry={1.7} fill={PEP} />)}
+    {[[-13, 1], [14, -4.5], [-1, -5], [-28, -0.5]].map(([x, y]) => <ellipse key={`${x}${y}`} cx={x} cy={y} rx={2} ry={0.9} fill="#3ccf7e" />)}
+    <path d="M-34 0 H0 M-17 -7.6 L0 0 M17 -7.6 L0 0 M-17 7.6 L0 0" stroke="#d99a2a" strokeWidth={1.5} />
+    <path d="M0 0 H37.5 A36 8.8 0 0 1 18 8.3Z" fill="#fff" stroke="#b9742a" strokeWidth={1.8} strokeLinejoin="round" />
+  </g>
+)
+const SLICE_TIP: P2 = [0, -38]
+const Slice = () => (
+  <g transform="scale(1.3)">
+    <path d="M-12.5 3 Q0 8 12.5 3 L5.4 -17 Q0 -14 -5.4 -17Z" fill="#ffd66b" {...stroke('#d99a2a', 2.2)} />
+    <B id="vTip"><path d="M-5.4 -17 Q0 -14 5.4 -17 L0 -29.5Z" fill="#ffd66b" {...stroke('#d99a2a', 2.2)} /><circle cy={-20.5} r={2.3} fill={PEP} /></B>
+    <path d="M-13.5 2 Q0 8 13.5 2 L14.5 6.5 Q0 13 -14.5 6.5Z" fill="#e9a54a" {...stroke('#b9742a', 2.2)} />
+    <circle cx={-3.5} cy={-2} r={3.3} fill={PEP} /><circle cx={3} cy={-9} r={2.9} fill={PEP} />
+    <circle cx={4.5} cy={-0.5} r={1.4} fill="#3ccf7e" /><circle cx={-2} cy={-11} r={1.3} fill="#3ccf7e" />
+  </g>
+)
+const pizza: VerbDef = {
+  bg: 'kitchen', poster: 0.84, k: 1.45, box: '-112 -200 224 206',
+  hold: { R: <Slice /> },
+  spec: (s) => ({ ...s, Deco: () => <Table><Pie /></Table> }),
+  pose: ({ p, k, at }) => {
+    const c = at % 3.6
+    seated(p)
+    const up = ease.inOut(seg(c, 0.15, 0.7)) - ease.inOut(seg(c, 1.35, 1.85))
+    const dip = bell(c, 2.75, 3.55)
+    const want = lerp(-16, -44, up) + 22 * dip
+    const h = mix(mix([36, -78], sub(MOUTH, turn(SLICE_TIP, -44)), up), [24, -66], dip)
+    k.arm(1, h, { world: true }); k.grip(1, want)
+    k.arm(-1, [-50, -61], { world: true })
+    p.vTip = { o: c > 0.93 && c < 3.15 ? 0 : 1 }
+    const chew = c > 0.93 && c < 2.6
+    const open = ease.out(seg(c, 0.4, 0.75)) * (c < 0.93 ? 1 : 0)
+    p.mouth = chew ? { sx: 0.8 + 0.12 * wave(c, 2.6), sy: 0.16 + 0.24 * Math.abs(wave(c, 2.6)) } : { sx: 1, sy: 0.3 + 0.75 * open }
+    p.head = { r: chew ? 2.5 * wave(c, 1.3) : -2 * up, y: chew ? 1.2 * Math.abs(wave(c, 2.6)) : 0 }
+    p.eyes = { sy: c > 1.2 && c < 2.5 ? 0.42 : (p.eyes.sy ?? 1), y: dip > 0.3 || (up > 0 && c < 0.93) ? 2 : 0 }
+    for (let i = 0; i < 3; i++) {
+      const s = seg(c, 0.93 + i * 0.05, 1.5)
+      p[`vCrumb${i + 1}`] = s > 0 && s < 1 ? { x: (i - 1) * (5 + 9 * s) + 3, y: MOUTH[1] + 6 + 44 * s * s, o: 1 - s * s } : { o: 0 }
+    }
+  },
+  Back: Chair,
+  Front: () => <>{[1, 2, 3].map((i) => <B key={i} id={`vCrumb${i}`}><circle r={2} fill="#e9a54a" /></B>)}</>,
+}
+
+/* drink milk: the carton tips and pours a glassful, the glass goes up to the mouth and empties, then a happy "ahh"
+   with a milk moustache */
+/** a glass held near its foot; the drink in it is a bone that shrinks as it is drunk */
+const Glass = ({ c, line }: { c: string; line: string }) => (
+  <>
+    <path d="M-12.5 -24 L-9.6 9.5 Q0 13 9.6 9.5 L12.5 -24Z" fill="#f1f9ff" fillOpacity={0.7} />
+    <B id="vDrink" y={9.5}><path d="M-11.4 -30 L-8.8 0 Q0 2.6 8.8 0 L11.4 -30Z" fill={c} stroke={line} strokeWidth={1.4} /></B>
+    <path d="M-12.5 -24 L-9.6 9.5 Q0 13 9.6 9.5 L12.5 -24Z" fill="none" {...stroke('#7fa9d0', 2.6)} />
+    <path d="M-7.5 -19 L-6 -4" stroke="#fff" strokeWidth={2.8} strokeLinecap="round" opacity={0.85} />
+  </>
+)
+const GLASS_LIP: P2 = [-10.5, -22], GLASS_FULL = 30, GLASS_FOOT = 9.5
+const CARTON_SPOUT: P2 = [-3, -45]
+const Carton = () => (
+  <g transform="translate(-13 0)">
+    <path d="M-14 -30 H14 V16 H-14Z" fill="#fff" {...stroke('#7fa9d0', 2.6)} />
+    <path d="M-14 -30 L-7.5 -41 H7.5 L14 -30Z" fill="#dcecff" {...stroke('#7fa9d0', 2.6)} />
+    <rect x={-9} y={-47} width={18} height={7} rx={2} fill="#5aa9ff" {...stroke('#2f6fc8', 2.2)} />
+    <path d="M-14 -25 H14 V-8 H-14Z" fill="#5aa9ff" />
+    <text y={-12.3} textAnchor="middle" fontFamily={FONT} fontSize={11.5} fontWeight={800} fill="#fff">MILK</text>
+    <path d="M-14 -30 H14 V16 H-14Z" fill="none" {...stroke('#7fa9d0', 2.6)} />
+    <path d="M-9 9 q3 -3 6 0 t6 0 t6 0" fill="none" stroke="#9cc8ff" strokeWidth={2} strokeLinecap="round" />
+  </g>
+)
+const withStache = (s: BSpec): BSpec => ({
+  ...s,
+  Head: () => <><s.Head /><B id="vStache"><path d="M-10 17.5 Q-5 11.5 0 14.5 Q5 11.5 10 17.5 Q5 16 0 18 Q-5 16 -10 17.5Z" fill="#fff" stroke="#c9dcf0" strokeWidth={1.2} /></B></>,
+})
+const milk: VerbDef = {
+  bg: 'kitchen', poster: 2.75, k: 1.45, box: '-112 -200 224 206',
+  hold: { R: <Glass c="#fff" line="#c3d6ea" />, L: <Carton /> },
+  spec: (s) => ({ ...withStache(s), Deco: () => <Table cloth="#7fc4ff" line="#3f8fd6" /> }),
+  pose: ({ p, k, at }) => {
+    const c = at % 4.6
+    seated(p)
+    // the carton: standing on the table, then tipped over the glass
+    const pour = ease.inOut(seg(c, 0.1, 0.55)) - ease.inOut(seg(c, 1.25, 1.7))
+    const cw = 55 * pour
+    const ch = mix([-42, -66], sub([38, -83], turn(CARTON_SPOUT, 55)), pour)
+    k.arm(-1, ch, { world: true }); k.grip(-1, cw)
+    const fill = seg(c, 0.55, 1.25), drink = seg(c, 2.35, 3.3)
+    const level = 0.16 + 0.66 * (fill - ease.inOut(drink))
+    p.vDrink = { sy: level }
+    // the glass: on the table, then its lip at the mouth, tipping more and more
+    const lift = ease.inOut(seg(c, 1.8, 2.3)) - ease.inOut(seg(c, 3.35, 3.8))
+    const tip = lift * (-26 - 32 * ease.inOut(drink))
+    const rest: P2 = [40, -49 - GLASS_FOOT]
+    const gh = mix(rest, sub(MOUTH, turn(GLASS_LIP, tip)), lift)
+    k.arm(1, gh, { world: true }); k.grip(1, tip)
+    const spout = add(ch, turn(CARTON_SPOUT, cw))
+    if (pour > 0.93) k.span('vPour', spout, [spout[0] + 1, rest[1] + GLASS_FOOT - GLASS_FULL * level])
+    p.vPour = { ...p.vPour, o: pour > 0.93 ? 1 : 0 }
+    const ahh = seg(c, 3.5, 3.7) - seg(c, 4.3, 4.6)
+    p.head = { r: -5 * lift * ease.inOut(drink) + 3 * ahh * wave(c, 1), y: -1.5 * lift }
+    p.eyes = { sy: lift > 0.6 ? 0.14 : ahh > 0.5 ? 0.5 : (p.eyes.sy ?? 1), y: pour > 0.3 ? 2.5 : 0, x: pour > 0.3 ? 1.5 : 0 }
+    p.mouth = { sx: 1, sy: 0.25 + 0.6 * ahh + 0.4 * seg(c, 2.05, 2.3) * (c < 3.4 ? 1 : 0) }
+    p.vStache = { o: seg(c, 3.3, 3.4) - seg(c, 4.25, 4.6) }
+  },
+  Back: Chair,
+  Front: () => <B id="vPour"><path d="M0 0 V100" stroke="#cfe6ff" strokeWidth={6} strokeLinecap="round" /><path d="M0 0 V100" stroke="#fff" strokeWidth={3.6} strokeLinecap="round" /></B>,
+}
+
+/* take medicine: a pill from the pack into the mouth, then a drink of water to wash it down, and feeling better */
+const Pill = () => (
+  <B id="vPill">
+    <g transform="translate(0 -11) rotate(-25)">
+      <rect x={-6.5} y={-3.6} width={13} height={7.2} rx={3.6} fill="#fff" {...stroke('#b8322b', 1.8)} />
+      <path d="M0 -3.6 H2.9 A3.6 3.6 0 0 1 2.9 3.6 H0Z" fill="#ff6b6b" {...stroke('#b8322b', 1.8)} />
+    </g>
+  </B>
+)
+const Medicines = () => (
+  <>
+    <g transform="translate(-76 -58)">
+      <rect x={-10} y={-27} width={20} height={27} rx={5} fill="#fff" {...stroke('#9fb7d4', 2.6)} />
+      <rect x={-8} y={-34} width={16} height={8} rx={3} fill="#5aa9ff" {...stroke('#2f6fc8', 2.4)} />
+      <rect x={-10} y={-19} width={20} height={13} fill="#ffe1e1" />
+      <path d="M0 -17 V-8 M-4.5 -12.5 H4.5" stroke="#f0455a" strokeWidth={3.4} strokeLinecap="round" />
+    </g>
+    <g transform="translate(40 -52)">
+      <path d="M-10 -8 H40 L46 7 H-6Z" fill="#dfe6f3" {...stroke('#8a95b2', 2.4)} />
+      {[0, 1, 2, 3].flatMap((i) => [0, 1].map((j) => <ellipse key={`${i}${j}`} cx={-1 + i * 11 + j * 3.4} cy={-3.6 + j * 7} rx={3.9} ry={2.3} fill={i === 0 && j === 0 ? '#aab4cc' : (i + j) % 2 ? '#ff8a8a' : '#fff'} stroke="#b8322b" strokeWidth={1.1} />))}
+    </g>
+  </>
+)
+const GLASS_LIP_R: P2 = [10.5, -22]
+const medicine: VerbDef = {
+  bg: 'living', poster: 0.95, k: 1.45, box: '-112 -200 224 206',
+  hold: { L: <Glass c="#bfe6ff" line="#8cc4ee" />, R: <Pill /> },
+  spec: (s) => ({ ...s, Deco: () => <Table cloth="#8fd9b3" line="#3d9a6e"><Medicines /></Table> }),
+  pose: ({ p, k, at }) => {
+    const c = at % 4.4
+    seated(p)
+    // the pill: picked from the pack, up to the open mouth
+    const pick = bell(c, 0, 0.4)
+    const toMouth = ease.inOut(seg(c, 0.4, 0.95)) - ease.inOut(seg(c, 1.15, 1.6))
+    const pw = -38 * toMouth
+    const ph = mix([32, -63 + 4 * pick], sub(MOUTH, turn([0, -11], -38)), toMouth)
+    k.arm(1, ph, { world: true }); k.grip(1, pw)
+    p.vPill = { o: c > 0.2 && c < 1.06 ? 1 : 0 }
+    // the glass of water: up, a long drink, down
+    const lift = ease.inOut(seg(c, 1.3, 1.8)) - ease.inOut(seg(c, 2.8, 3.3))
+    const drink = seg(c, 1.85, 2.75)
+    const tip = lift * (24 + 26 * ease.inOut(drink))
+    const gh = mix([-44, -49 - GLASS_FOOT], sub(MOUTH, turn(GLASS_LIP_R, tip)), lift)
+    k.arm(-1, gh, { world: true }); k.grip(-1, tip)
+    p.vDrink = { sy: 0.7 }
+    const open = ease.out(seg(c, 0.6, 0.88)) * (c < 1.06 ? 1 : 0)
+    const glad = seg(c, 3.3, 3.5) - seg(c, 4.1, 4.4)
+    p.mouth = { sx: c > 1.06 && c < 1.6 ? 0.7 : 1, sy: c > 1.06 && c < 1.6 ? 0.12 : 0.25 + 0.75 * open + 0.5 * glad }
+    p.head = { r: -4 * lift * ease.inOut(drink) + 4 * glad * wave(c, 1.2), y: -1.5 * lift }
+    p.eyes = { sy: lift > 0.6 ? 0.14 : glad > 0.5 ? 0.5 : (p.eyes.sy ?? 1), y: c < 0.45 ? 2.5 : 0, x: c < 0.45 ? 2 : 0 }
+    const sp = seg(c, 3.3, 4.3)
+    p.vSpark1 = { x: 52, y: -168, o: bell(sp, 0, 1), sx: 0.6 + sp, sy: 0.6 + sp }
+    p.vSpark2 = { x: -56, y: -150, o: bell(sp, 0.15, 1), sx: 0.5 + 0.8 * sp, sy: 0.5 + 0.8 * sp }
+  },
+  Back: Chair,
+  Front: () => <Sparkles id="vSpark" n={2} />,
+}
+
+/* play the piano: sitting at a toy piano, the two hands press keys in turn (each key lights up under the hand and
+   the hand hops to the next one), head nodding to the tune */
+const KEYS = 9, KW = 15, KX0 = -(KEYS * KW) / 2
+const keyX = (i: number) => KX0 + KW * i + KW / 2
+const PIANO_C = '#ff7ab0', PIANO_L = '#cf3f7c'
+const LitKey = ({ id, c }: { id: string; c: string }) => <B id={id}><rect x={-KW / 2} y={-62} width={KW} height={28} rx={2.5} fill={c} stroke="#b5c2d9" strokeWidth={1.4} /></B>
+const Piano = () => (
+  <g transform={`translate(0 ${-SEAT})`}>
+    <rect x={-64} y={-12} width={12} height={12} rx={4} fill={PIANO_L} /><rect x={52} y={-12} width={12} height={12} rx={4} fill={PIANO_L} />
+    <rect x={-76} y={-76} width={152} height={70} rx={10} fill={PIANO_C} {...stroke(PIANO_L)} />
+    <path d="M-66 -20 H66" stroke="#ffb3d1" strokeWidth={4} strokeLinecap="round" />
+    {[-44, 0, 44].map((x) => <path key={x} d={NOTE} fill="#fff" opacity={0.85} transform={`translate(${x - 3} -19) scale(0.8)`} />)}
+    <rect x={KX0 - 3} y={-65} width={KEYS * KW + 6} height={34} rx={4} fill="#8a2c58" />
+    {Array.from({ length: KEYS }, (_, i) => <rect key={i} x={KX0 + i * KW} y={-62} width={KW} height={28} rx={2.5} fill="#fff" stroke="#b5c2d9" strokeWidth={1.4} />)}
+    <LitKey id="vKeyL" c="#ffe27a" /><LitKey id="vKeyR" c="#9fe0ff" />
+    {[0, 1, 3, 4, 5, 7].map((i) => <rect key={i} x={KX0 + (i + 1) * KW - 4.5} y={-62} width={9} height={16} rx={2} fill="#3d4663" />)}
+    <Shine cx={-52} cy={-71} rx={16} ry={2.6} r={0} />
+  </g>
+)
+const TUNE_L = [2, 3, 1, 3], TUNE_R = [6, 5, 7, 5], BEAT = 0.32
+const piano: VerbDef = {
+  bg: 'living', poster: 0.1, k: 1.45, box: '-100 -200 200 206',
+  spec: (s) => ({ ...s, Deco: Piano }),
+  pose: ({ p, k, at }) => {
+    seated(p)
+    const hand = (side: Side, tune: number[], off: number) => {
+      const b = at / (2 * BEAT) - off + 8, n = Math.floor(b), q = b - n
+      const x0 = keyX(tune[n % 4]), x1 = keyX(tune[(n + 1) % 4])
+      const down = ease.out(seg(q, 0, 0.14)) - seg(q, 0.42, 0.55)
+      const hop = seg(q, 0.5, 1)
+      k.arm(side, [lerp(x0, x1, ease.inOut(hop)), -62 + 9 * down - 7 * bell(hop, 0, 1)], { world: true })
+      p[side < 0 ? 'vKeyL' : 'vKeyR'] = { x: x0, o: q < 0.5 ? 1 : 0 }
+      return down
+    }
+    const dl = hand(-1, TUNE_L, 0), dr = hand(1, TUNE_R, 0.5)
+    const sw = wave(at, 1 / (8 * BEAT))
+    p.head = { r: 6 * sw, y: 1.5 * Math.max(dl, dr) }
+    p.body = { ...p.body, r: 1.5 * sw }
+    p.eyes = { sy: 0.7 * (p.eyes.sy ?? 1), y: 1.5 }
+    p.mouth = { sx: 1, sy: 0.35 + 0.3 * Math.abs(wave(at, 1 / (4 * BEAT))) }
+    p.earL = { r: 6 * dl }; p.earR = { r: -6 * dr }
+    floaters(p, at, 'vNote', 3, 58, -92, { dx: 26, h: 86, sway: 12, period: 8 * BEAT })
+    floaters(p, at + 0.5, 'vNoteB', 2, -62, -92, { dx: -22, h: 76, sway: 10, period: 8 * BEAT })
+  },
+  Back: Chair,
+  Front: () => <><Notes id="vNote" /><Notes id="vNoteB" n={2} c={['#3ccf7e', '#ff9a3c']} /></>,
+}
+
+/* play the guitar: one hand strums down and up across the strings over the sound hole, the other holds the neck and
+   slides between two chords; a little bounce and a song */
+const GTR: P2 = [-7, -50], GTR_R = -24
+const gtr = (pt: P2) => add(GTR, turn(pt, GTR_R))
+const Guitar = () => (
+  <>
+    <path d="M-27 -40 Q-2 -66 17 -86" fill="none" {...stroke('#7a4520', 5.5)} />
+    <path d="M-27 -40 Q-2 -66 17 -86" fill="none" stroke="#ffd34d" strokeWidth={1.6} strokeDasharray="1 6" strokeLinecap="round" />
+    <B id="vGtr" x={GTR[0]} y={GTR[1]} r={GTR_R}>
+      <rect x={20} y={-4.5} width={48} height={9} rx={2} fill="#8a5a2f" {...stroke('#5a3a1c', 2.4)} />
+      {[30, 38, 46, 54, 62].map((x) => <path key={x} d={`M${x} -4.5 V4.5`} stroke="#e9d3a8" strokeWidth={1.4} />)}
+      <path d="M66 -7 H80 Q85 -7 85 -2 V2 Q85 7 80 7 H66Z" fill="#5a3a1c" {...stroke('#3a2410', 2.4)} />
+      {[[71, -9], [79, -9], [71, 9], [79, 9]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r={2.3} fill="#dfe6f3" stroke="#6d7896" strokeWidth={1.2} />)}
+      <path d={blob([[-33, 0], [-27, -18], [-10, -22], [3, -15], [14, -17], [25, -11], [28, 0], [25, 11], [14, 17], [3, 15], [-10, 22], [-27, 18]])} fill="#f4b860" {...stroke('#a8641c')} />
+      <circle cx={6} r={7.5} fill="#7a4520" {...stroke('#a8641c', 2.2)} />
+      <rect x={-21} y={-7} width={5.5} height={14} rx={2} fill="#7a4520" />
+      <path d="M-18 -3.2 H82 M-18 0 H82 M-18 3.2 H82" stroke="#fffaf0" strokeWidth={0.9} />
+      <Shine cx={-16} cy={-13} rx={9} ry={3} r={8} />
+    </B>
+  </>
+)
+const guitar: VerbDef = {
+  bg: 'stage', poster: 0.34, k: 1.45, box: '-100 -198 200 208',
+  spec: (s) => ({ ...s, Deco: Guitar }),
+  pose: ({ p, k, at }) => {
+    const sw = wave(at, 0.55), st = wave(at, 2.2)
+    p.root = { r: 2.5 * sw }
+    k.squat(1.5 + 2.5 * (0.5 + 0.5 * wave(at, 1.1, 0.25)))
+    // the chord hand slides along the neck every two bars; the strumming hand crosses the strings
+    const tri = (at * 0.275) % 1, ch = ease.inOut(seg(tri, 0.4, 0.5)) - ease.inOut(seg(tri, 0.9, 1))
+    k.arm(1, add(gtr([lerp(50, 60, ch), 0]), [1, 2.5]))
+    k.arm(-1, gtr([6 - 2 * Math.abs(st), 10 * st]))
+    p.head = { r: 6 * sw, y: 1 }
+    p.eyes = { sy: 0.72 * (p.eyes.sy ?? 1) }
+    p.mouth = { sx: 1, sy: 0.3 + 0.55 * Math.abs(wave(at, 1.1)) }
+    floaters(p, at, 'vNote', 3, 62, -112, { dx: 30, h: 80, sway: 10, period: 2.2 })
+  },
+  Front: () => <Notes id="vNote" />,
+}
+
+/* play baseball: a cap, the bat up and wiggling while the ball comes in, a big swing round (the bat points at us for
+   a moment), crack, the ball flies away over the park */
+const Bat = () => (
+  <>
+    <path d="M-2.7 8 V-14 Q-5.6 -34 -5.2 -46 Q-5 -54 0 -54 Q5 -54 5.2 -46 Q5.6 -34 2.7 -14 V8Z" fill="#e9b877" {...stroke('#a8641c', 2.4)} />
+    <ellipse cy={9} rx={4.8} ry={2.8} fill="#c98a4a" {...stroke('#a8641c', 2.2)} />
+    <path d="M-2.7 -3 h5.4 M-2.7 2 h5.4" stroke="#a8641c" strokeWidth={1.4} />
+    <path d="M-2 -44 V-24" stroke="#fff" strokeWidth={2} strokeLinecap="round" opacity={0.45} />
+  </>
+)
+const BallCap = () => (
+  <>
+    <path d="M-40 -11 C-46 -64 46 -64 40 -11 Q0 -27 -40 -11Z" fill="#3b6fe0" {...stroke('#1f3f9a')} />
+    <path d="M-37 -16 Q0 -31 37 -16 Q46 -6 35 -2 Q0 -17 -35 -2 Q-46 -6 -37 -16Z" fill="#2f57c0" {...stroke('#1f3f9a')} />
+    <circle cy={-51} r={3.6} fill="#1f3f9a" />
+    <circle cy={-35} r={7} fill="#fff" {...stroke('#1f3f9a', 2)} />
+    <path d="M-3.5 -39.5 q3 4.5 0 9 M3.5 -39.5 q-3 4.5 0 9" fill="none" stroke="#f0455a" strokeWidth={1.4} />
+    <Shine cx={-19} cy={-44} rx={9} ry={3.5} />
+  </>
+)
+const BAT_A: P2 = [-26, -84], BAT_C: P2 = [0, -44], BAT_B: P2 = [27, -80]
+function batAt(u: number, wig = 0) {
+  const v = 1 - u
+  const h: P2 = [v * v * BAT_A[0] + 2 * u * v * BAT_C[0] + u * u * BAT_B[0], v * v * BAT_A[1] + 2 * u * v * BAT_C[1] + u * u * BAT_B[1]]
+  return { h, deg: -20 - 300 * u + wig, len: 1 - 0.5 * Math.sin(Math.PI * u) ** 2 }
+}
+const SW0 = 1.0, SW1 = 1.34, HIT_U = 0.82
+const swingAt = (c: number) => (c < SW1 + 0.8 ? smooth(seg(c, SW0, SW1)) : 1 - ease.inOut(seg(c, SW1 + 0.8, 3)))
+/** the moment the bat meets the ball */
+const HIT_T = (() => { let a = SW0, b = SW1; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (swingAt(m) < HIT_U) a = m; else b = m } return a })()
+const batRoot = (u: number) => ({ x: lerp(-4, 5, u), y: 3, r: lerp(-5, 6, u) })
+const HIT_AT: P2 = (() => {
+  const b = batAt(HIT_U), r = batRoot(HIT_U), w = turn(add(b.h, turn([0, -40 * b.len], b.deg)), r.r)
+  return [w[0] + r.x, w[1] + r.y]
+})()
+const baseball: VerbDef = {
+  bg: 'park', poster: 0.93, k: 1.35, box: '-105 -205 215 215',
+  hold: { L: <Bat /> },
+  spec: (s) => ({ ...s, Head: () => <><s.Head /><BallCap /></> }),
+  pose: ({ p, k, at }) => {
+    const c = at % 3
+    const u = swingAt(c), ready = c < SW0 ? 1 : 0
+    const b = batAt(u, ready * 7 * wave(c, 1.6))
+    const rt = batRoot(u)
+    p.root = { ...rt, y: rt.y + ready * 1.2 * wave(c, 1.6, 0.2) }
+    k.leg(-1, [-17, ANKLE], { world: true }); k.leg(1, [17, ANKLE], { world: true })
+    k.arm(-1, b.h, { stretch: 1.3 }); k.grip(-1, b.deg)
+    p.heldL = { ...p.heldL, sy: b.len }
+    k.arm(1, add(b.h, turn([0, -10 * b.len], b.deg)), { stretch: 1.3 })
+    // the ball: in from the right, off the bat, away
+    const inb = seg(c, HIT_T - 0.8, HIT_T), out = seg(c, HIT_T, HIT_T + 0.7)
+    const from: P2 = [250, -104]
+    const ball: P2 = c < HIT_T ? [lerp(from[0], HIT_AT[0], inb), lerp(from[1], HIT_AT[1], inb) - 22 * 4 * inb * (1 - inb)] : [lerp(HIT_AT[0], 270, ease.out(out)), lerp(HIT_AT[1], -330, out)]
+    p.vBall = { x: ball[0], y: ball[1], r: 900 * c, o: (inb > 0 && c < HIT_T) || (c >= HIT_T && out < 1) ? 1 : 0 }
+    const pow = seg(c, HIT_T, HIT_T + 0.28)
+    p.vHit = { x: HIT_AT[0], y: HIT_AT[1], sx: 0.5 + 1.1 * pow, sy: 0.5 + 1.1 * pow, r: 20 * pow, o: pow > 0 && pow < 1 ? 1 - pow * pow : 0 }
+    const after = seg(c, HIT_T, HIT_T + 0.2) - seg(c, 2.1, 2.5)
+    p.head = { r: -rt.r * 0.8 - 4 * after, y: 0 }
+    p.eyes = { sy: after > 0.5 ? 0.8 : (p.eyes.sy ?? 1), x: 3.5, y: -3 * after }
+    p.mouth = { sx: 1, sy: 0.22 + 0.7 * after }
+    p.shadow = { sx: 1.25, o: 1 }
+  },
+  Front: () => (
+    <>
+      <B id="vBall"><circle r={6.5} fill="#fff" {...stroke('#9aa5c4', 2)} /><path d="M-3.5 -5 q3.5 5 0 10 M3.5 -5 q-3.5 5 0 10" fill="none" stroke="#f0455a" strokeWidth={1.3} /></B>
+      <B id="vHit"><path d="M0 -17 L4 -6 L15 -9 L8 0 L15 9 L4 6 L0 17 L-4 6 L-15 9 L-8 0 L-15 -9 L-4 -6Z" fill="#ffd34d" stroke="#fff" strokeWidth={2.4} strokeLinejoin="round" /></B>
+    </>
+  ),
+}
+
+/* play golf: seen face-on. Eyes on the ball, the club back and up, down through the ball, round to the finish while
+   the ball sails off to the flag; then a new ball on the tee */
+const CLUB = 45
+const Club = () => (
+  <>
+    <path d={`M0 6 V${-CLUB + 2}`} stroke="#6d7896" strokeWidth={4.6} strokeLinecap="round" />
+    <path d={`M0 4 V${-CLUB + 3}`} stroke="#dfe6f3" strokeWidth={2} strokeLinecap="round" />
+    <rect x={-2.8} y={-8} width={5.6} height={16} rx={2.6} fill="#3d4663" {...stroke('#232a44', 1.6)} />
+    <path d={`M-3 ${-CLUB + 6} Q-4 ${-CLUB - 5} 5 ${-CLUB - 5} H12 Q18 ${-CLUB - 5} 18 ${-CLUB + 0.5} Q18 ${-CLUB + 6} 11 ${-CLUB + 6}Z`} fill="#dfe6f3" {...stroke('#6d7896', 2.4)} />
+  </>
+)
+const TEE: P2 = [11, -4.5]
+const golf: VerbDef = {
+  bg: 'meadow', poster: 1.38, k: 1.35, x: -42, box: '-105 -200 215 212',
+  hold: { R: <Club /> },
+  pose: ({ p, k, at }) => {
+    const c = at % 3.6
+    const HIT = 1.66
+    let u = 0
+    if (c < 0.5) u = 0
+    else if (c < 1.4) u = -ease.inOut(seg(c, 0.5, 1.3))
+    else if (c < 1.92) u = -1 + 2 * smooth(seg(c, 1.4, 1.92))
+    else u = 1 - ease.inOut(seg(c, 2.75, 3.5))
+    const wag = c < 0.5 ? wave(c, 2) : 0
+    p.root = { x: 2.5 * u, y: 3, r: 4 * u }
+    k.leg(-1, [-16, ANKLE - (u > 0 ? 2.5 * u : 0)], { world: true }); k.leg(1, [16, ANKLE], { world: true })
+    const a = 90 * u * D2R
+    const h: P2 = [27 * Math.sin(a), -74 + 27 * Math.cos(a) - 2 * Math.abs(u)]
+    const want = 180 - 135 * u + 5 * wag
+    k.arm(1, h, { stretch: 1.3 }); k.grip(1, want)
+    k.arm(-1, add(h, turn([0, -7.5], want)), { stretch: 1.3 })
+    const fly = seg(c, HIT, HIT + 0.9), back = ease.outBack(seg(c, 3.0, 3.3))
+    p.vBall = c < HIT ? { x: TEE[0], y: TEE[1], sx: 1, sy: 1, o: 1 }
+      : fly < 1 ? { x: lerp(TEE[0], 300, ease.out(fly)), y: TEE[1] - 250 * ease.out(fly) + 40 * fly * fly, sx: 1 - 0.5 * fly, sy: 1 - 0.5 * fly, o: 1 }
+        : { x: TEE[0], y: TEE[1], sx: back, sy: back, o: c > 3 ? 1 : 0 }
+    const pow = seg(c, HIT, HIT + 0.25)
+    for (let i = 0; i < 3; i++) p[`vTurf${i + 1}`] = pow > 0 && pow < 1 ? { x: TEE[0] - 4 + (i - 1) * 9 * pow + 6 * pow, y: -3 - 16 * pow * (1 - pow) * 4 * (0.6 + 0.2 * i), o: 1 - pow } : { o: 0 }
+    const watch = seg(c, HIT, HIT + 0.25) - seg(c, 2.7, 3.0)
+    p.head = { r: -3.2 * u + 3 * watch, y: 0 }
+    p.eyes = { sy: p.eyes.sy ?? 1, x: lerp(1, 3.5, watch), y: lerp(3, -3, watch) }
+    p.mouth = { sx: 1, sy: 0.2 + 0.7 * watch }
+    p.shadow = { sx: 1.2, o: 1 }
+  },
+  Back: () => (
+    <g transform="translate(196 -46) scale(0.62)">
+      <ellipse cy={10} rx={58} ry={10} fill="#5fc86a" stroke="#3f9f4a" strokeWidth={2.4} />
+      <ellipse cx={-2} cy={10} rx={7} ry={2.6} fill="#2c5c36" />
+      <path d="M-2 10 V-52" stroke="#fff" strokeWidth={3.4} strokeLinecap="round" />
+      <path d="M-2 -52 L24 -43 L-2 -34Z" fill="#ff5d5d" {...stroke('#c23b32', 2.4)} />
+    </g>
+  ),
+  Front: () => (
+    <>
+      <path d={`M${TEE[0]} ${TEE[1] + 4} v5`} stroke="#ff9a3c" strokeWidth={3} strokeLinecap="round" />
+      {[1, 2, 3].map((i) => <B key={i} id={`vTurf${i}`}><path d="M-3 0 q3 -6 6 0z" fill="#3f9f4a" /></B>)}
+      <B id="vBall"><circle r={4.6} fill="#fff" {...stroke('#9aa5c4', 1.8)} /><circle cx={-1.2} cy={-1.2} r={1} fill="#dfe6f3" /></B>
+    </>
+  ),
+}
+
+/* speak English: a wave of the hand and "Hel-lo!": the mouth says the two syllables as the speech bubble pops up */
+const speak: VerbDef = {
+  bg: 'class', poster: 0.62, k: 1.35, x: -28, box: '-88 -218 236 228',
+  pose: ({ p, k, at }) => {
+    const c = at % 2.6
+    const say = seg(c, 0.15, 0.95)
+    p.root = { r: -2 + 1.5 * wave(at, 0.385) }
+    p.armL = { r: 100 }
+    p.armL_low = { r: 30 - 26 * wave(at, 2.31) }
+    k.arm(1, [30 + 3 * bell(c, 0.15, 0.95), -52 - 8 * bell(c, 0.15, 0.95)])
+    p.head = { r: -4 + 3 * Math.sin(2 * Math.PI * say), y: -1.5 * bell(c, 0.15, 0.95) }
+    p.mouth = { sx: 1, sy: say > 0 && say < 1 ? 0.15 + 0.85 * Math.abs(Math.sin(2 * Math.PI * say)) : 0.3 }
+    const pop = ease.outBack(seg(c, 0.15, 0.45)), gone = seg(c, 2.0, 2.4)
+    p.vSay = { sx: pop * (1 - 0.3 * gone), sy: pop * (1 - 0.3 * gone), r: 3 * wave(at, 0.77), o: c < 0.15 ? 0 : 1 - gone }
+  },
+  Front: () => (
+    <B id="vSay" x={42} y={-150}>
+      <g transform="translate(52 -32)">
+        <path d="M-30 14 Q-44 28 -52 32 Q-34 30 -14 22Z" fill="#fff" {...stroke('#8fb5d6', 3)} />
+        <ellipse rx={50} ry={25} fill="#fff" {...stroke('#8fb5d6', 3)} />
+        <path d="M-29 15 Q-40 26 -46 29 Q-33 27 -17 21Z" fill="#fff" />
+        <text y={9} textAnchor="middle" fontFamily={FONT} fontSize={27} fontWeight={800} fill="#e2571c">Hello!</text>
+      </g>
+    </B>
+  ),
+}
+
+/* draw a picture: at the easel with a pencil. The pencil point really draws the lines of a little house one after
+   another; then a step back, ta-da, and the colours come in */
+const INK_C = '#3d4663'
+const HOUSE: P2[][] = [
+  [[20, -82], [20, -98], [44, -98], [44, -82], [20, -82]],
+  [[16, -97], [32, -112], [48, -97]],
+  [[29, -82], [29, -92], [35, -92], [35, -82]],
+]
+const PEN_HOME: P2 = [14, -74], PEN_SPEED = 62, PEN_HOP = 0.24
+/** the pencil's path: [from, to, start, end, ink line (-1: pencil in the air)] */
+const PEN: [P2, P2, number, number, number][] = (() => {
+  const out: [P2, P2, number, number, number][] = []
+  let t = 0.15, at: P2 = PEN_HOME, n = 0
+  for (const line of HOUSE) {
+    out.push([at, line[0], t, t + PEN_HOP, -1]); t += PEN_HOP
+    for (let i = 1; i < line.length; i++) {
+      const d = Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]) / PEN_SPEED
+      out.push([line[i - 1], line[i], t, t + d, n++]); t += d
+    }
+    at = line[line.length - 1]
+  }
+  return out
+})()
+const PEN_END = PEN[PEN.length - 1][3], DRAW_T = PEN_END + 1.9
+const INKS = PEN.filter((s) => s[4] >= 0).length
+const PENCIL_TIP: P2 = [0, -25]
+const Pencil = () => (
+  <>
+    <rect x={-2.8} y={-18} width={5.6} height={25} rx={1.5} fill="#ffd34d" {...stroke('#c98a1a', 1.8)} />
+    <path d="M-2.8 -18 L0 -25 L2.8 -18Z" fill="#f4d9b0" {...stroke('#c98a1a', 1.4)} />
+    <path d="M-1.1 -22.2 L0 -25 L1.1 -22.2Z" fill={INK_C} />
+    <rect x={-2.8} y={5} width={5.6} height={4.5} rx={1.5} fill="#ff8fa3" {...stroke('#c98a1a', 1.4)} />
+  </>
+)
+const Easel = () => (
+  <>
+    <path d="M36 -146 L40 -4" stroke="#8a5a2f" strokeWidth={6} strokeLinecap="round" />
+    <path d="M36 -150 L8 0 M36 -150 L66 0" fill="none" {...stroke('#7a4520', 9)} />
+    <path d="M36 -150 L8 0 M36 -150 L66 0" fill="none" {...stroke('#c98a4a', 5)} />
+    <rect x={2} y={-72} width={70} height={8} rx={3} fill="#c98a4a" {...stroke('#7a4520', 2.6)} />
+    <rect x={8} y={-134} width={58} height={62} rx={3} fill="#fff" {...stroke('#b9c9de', 2.6)} />
+    <rect x={29} y={-139} width={16} height={8} rx={3} fill="#9aa5c4" {...stroke('#6d7896', 2)} />
+    <B id="vPaint">
+      <path d="M20 -98 H44 V-82 H20Z" fill="#ffe27a" /><path d="M16 -97 L32 -112 L48 -97Z" fill="#ff8a8a" /><path d="M29 -92 H35 V-82 H29Z" fill="#c98a4a" />
+      <circle cx={55} cy={-122} r={5.5} fill="#ffd34d" />
+      <path d="M12 -80 H62" stroke="#5fc86a" strokeWidth={3.4} strokeLinecap="round" />
+    </B>
+    {Array.from({ length: INKS }, (_, i) => <B key={i} id={`vInk${i}`}><path d="M0 0 V100" stroke={INK_C} strokeWidth={2.6} strokeLinecap="round" /></B>)}
+  </>
+)
+const draw: VerbDef = {
+  bg: 'bedroom', poster: 2.6, k: 1.4, x: 8, box: '-112 -198 200 208',
+  hold: { R: <Pencil /> },
+  pose: ({ p, k, at }) => {
+    const c = at % DRAW_T
+    const wipe = seg(c, DRAW_T - 0.3, DRAW_T), done = ease.inOut(seg(c, PEN_END, PEN_END + 0.4)) * (1 - wipe)
+    let tip: P2 = PEN_HOME
+    for (const [a, b, t0, t1, n] of PEN) {
+      const s = seg(c, t0, t1)
+      if (c >= t0) tip = mix(a, b, n < 0 ? ease.inOut(s) : s)
+      if (n >= 0) {
+        if (c >= t0) k.span(`vInk${n}`, a, mix(a, b, s))
+        p[`vInk${n}`] = { ...p[`vInk${n}`], o: c >= t0 ? 1 - wipe : 0 }
+      }
+    }
+    const lifted = PEN.some(([, , t0, t1, n]) => n < 0 && c >= t0 && c < t1) ? 1 : 0
+    tip = mix(tip, PEN_HOME, ease.inOut(seg(c, PEN_END, PEN_END + 0.4)))
+    const want = 52 - 6 * lifted - 20 * done
+    p.root = { x: -38 + 0.12 * (tip[0] - 30) - 4 * done, r: 3.5 - 3.5 * done }
+    p.shadow = { x: -38, o: 1 }
+    k.leg(-1, [-50, ANKLE], { world: true }); k.leg(1, [-26, ANKLE], { world: true })
+    k.arm(1, sub(tip, turn(PENCIL_TIP, want)), { world: true, stretch: 1.4 }); k.grip(1, want)
+    k.arm(-1, mix([-66, -40], [-78, -78], done), { world: true })
+    p.head = { r: lerp(7, -3, done) + 1.5 * done * wave(c, 1.5), y: 0 }
+    p.eyes = { sy: done > 0.5 ? 0.6 : (p.eyes.sy ?? 1), x: 4 * (1 - done), y: lerp(-1 + (tip[1] + 97) * 0.08, 0, done) }
+    p.mouth = { sx: lerp(0.6, 1, done), sy: 0.22 + 0.6 * done }
+    p.vPaint = { o: seg(c, PEN_END + 0.25, PEN_END + 0.7) * (1 - wipe) }
+    const sp = seg(c, PEN_END + 0.3, PEN_END + 1.4)
+    p.vStar1 = { x: 4, y: -140, o: bell(sp, 0, 1), sx: 0.5 + sp, sy: 0.5 + sp }
+    p.vStar2 = { x: 76, y: -118, o: bell(sp, 0.15, 1), sx: 0.4 + 0.9 * sp, sy: 0.4 + 0.9 * sp }
+    p.vStar3 = { x: 70, y: -150, o: bell(sp, 0.3, 1), sx: 0.4 + 0.7 * sp, sy: 0.4 + 0.7 * sp }
+  },
+  Back: Easel,
+  Front: () => <Sparkles id="vStar" />,
+}
+
+/* take a picture: the camera comes up to the face in both hands, click, flash, click, flash, then down again with a
+   big smile as the photo pops out */
+const CAM_Y = -9
+const Camera = () => (
+  <B id="vCam" y={CAM_Y}>
+    <rect x={-6.5} y={-18} width={13} height={7} rx={2.5} fill="#fff7d6" {...stroke('#c98a1a', 2)} />
+    <B id="vShut" x={15} y={-13}><rect x={-4.5} y={-3.5} width={9} height={5} rx={2} fill="#ff6b6b" {...stroke('#b8322b', 1.6)} /></B>
+    <rect x={-23} y={-13} width={46} height={27} rx={7} fill="#5a6791" {...stroke('#232a44')} />
+    <path d="M-21.5 -5 H21.5 V4 H-21.5Z" fill="#3d4663" />
+    <circle r={10.5} fill="#232a44" stroke="#dfe6f3" strokeWidth={2.8} />
+    <circle r={5.6} fill="#3b9eff" /><circle cx={-2.2} cy={-2.2} r={2.1} fill="#fff" opacity={0.85} />
+    <circle cx={-16} cy={-8.5} r={1.8} fill="#ffd34d" />
+  </B>
+)
+const photo: VerbDef = {
+  bg: 'meadow', poster: 1.36, k: 1.45, x: -40, box: '-100 -200 200 210',
+  hold: { R: <Camera /> },
+  pose: ({ p, k, at }) => {
+    const c = at % 3.6
+    const up = ease.inOut(seg(c, 0.35, 0.85)) - ease.inOut(seg(c, 2.15, 2.6))
+    const click = (t: number) => seg(c, t, t + 0.3)
+    const c1 = click(1.2), c2 = click(1.7)
+    const press = bell(c1, 0, 0.5) + bell(c2, 0, 0.5)
+    p.root = { r: 1.5 * wave(at, 0.28) * (1 - up) }
+    k.squat(3 * up)
+    // the elbows stay out at the sides and the forearms swing up: the hands go from the chest up to the face
+    const au = lerp(115, 122, up), al = lerp(-44, -136, up) - au - 4 * press
+    p.armL = { r: au - 18 }; p.armL_low = { r: al }
+    p.armR = { r: 18 - au }; p.armR_low = { r: -al }
+    const e = (au * Math.PI) / 180, f2 = ((au + al) * Math.PI) / 180
+    const hx = G.sx + G.u * Math.sin(e) + G.l2 * Math.sin(f2), y = G.sy + G.u * Math.cos(e) + G.l2 * Math.cos(f2)
+    k.grip(1, 0)
+    p.vCam = { x: -hx }
+    p.vShut = { y: 2 * press }
+    const fl = (s: number) => (s > 0 && s < 1 ? 1 - s : 0)
+    const f = Math.max(fl(c1), fl(c2)), grow = 0.6 + 1.2 * Math.max(c1 < 1 ? c1 : 0, c2 < 1 ? c2 : 0)
+    const cam = k.world([0, CAM_Y + y - 15])
+    p.vFlash = { x: cam[0], y: cam[1], sx: grow, sy: grow, r: 30 * grow, o: f }
+    p.vGlow = { x: cam[0], y: cam[1], o: f * f }
+    p.head = { r: 3 * up, y: 0 }
+    const glad = seg(c, 2.5, 2.7) - seg(c, 3.4, 3.6)
+    p.eyes = { sy: f > 0.4 ? 0.55 : glad > 0.5 ? 0.6 : (p.eyes.sy ?? 1), y: 1.5 * up }
+    p.mouth = { sx: 1, sy: 0.3 + 0.6 * glad }
+    const out = ease.outBack(seg(c, 2.45, 2.8)), away = seg(c, 3.3, 3.6)
+    p.vPic = { x: 62, y: -128 - 26 * seg(c, 2.45, 3.6), r: -8 + 6 * wave(at, 0.6), sx: out, sy: out, o: c > 2.45 ? 1 - away : 0 }
+  },
+  Front: () => (
+    <>
+      <B id="vGlow">{[26, 44, 64, 86].map((r) => <circle key={r} r={r} fill="#fff" opacity={0.11} />)}</B>
+      <B id="vFlash"><path d="M0 -22 L4.5 -6 L20 -11 L9 0 L20 11 L4.5 6 L0 22 L-4.5 6 L-20 11 L-9 0 L-20 -11 L-4.5 -6Z" fill="#fffbe0" stroke="#ffd34d" strokeWidth={2.4} strokeLinejoin="round" /></B>
+      <B id="vPic">
+        <rect x={-17} y={-19} width={34} height={40} rx={3} fill="#fff" {...stroke('#b9c9de', 2.4)} />
+        <rect x={-13} y={-15} width={26} height={24} rx={2} fill="#8fd6ff" />
+        <path d="M-13 9 V2 q7 -8 13 -1 q6 -6 13 -2 V9Z" fill="#5fc86a" /><circle cx={6} cy={-8} r={4} fill="#ffd34d" />
+      </B>
+    </>
+  ),
+}
+
+/* jump rope: the rope goes over the head, comes down in front and passes under the feet while they are in the air,
+   then up behind the back; the hands turn the handles in little circles */
+const ROPE_N = 12, ROPE_P = 0.76
+const RopeBits = ({ id }: { id: string }) => (
+  <>{Array.from({ length: ROPE_N }, (_, i) => <B key={i} id={`${id}${i}`}><path d="M0 0 V100" stroke="#c2334f" strokeWidth={5.4} strokeLinecap="round" /><path d="M0 0 V100" stroke="#ff6b8b" strokeWidth={2.8} strokeLinecap="round" /></B>)}</>
+)
+const Handle = () => <rect x={-3.6} y={-13} width={7.2} height={21} rx={3.4} fill="#3b9eff" {...stroke('#1f5fbd', 2.2)} />
+const jumprope: VerbDef = {
+  bg: 'park', poster: 0.4, k: 1.35, box: '-105 -218 210 232',
+  hold: { L: <Handle />, R: <Handle /> },
+  pose: ({ p, k, at }) => {
+    const ph = (at / ROPE_P) % 1, a = 2 * Math.PI * ph, cs = Math.cos(a), sn = Math.sin(a)
+    // in the air while the rope sweeps under; a dip before the take-off and another on landing
+    const air = seg(ph, 0.3, 0.74), h = 17 * 4 * air * (1 - air), tuck = 6 * Math.sin(Math.PI * air)
+    const dip = 4.5 * bell(ph, 0.08, 0.34) + 5 * bell(ph, 0.72, 1)
+    p.root = { y: -h - tuck }
+    k.squat(tuck + dip)
+    p.shadow = { sx: 1 - 0.28 * (h / 17), o: 1 }
+    const hl: P2 = [-46 - 2.5 * sn, -80 - 3.5 * cs], hr: P2 = [46 + 2.5 * sn, -80 - 3.5 * cs]
+    k.arm(-1, hl, { flip: true }); k.grip(-1, -62 + 14 * sn)
+    k.arm(1, hr, { flip: true }); k.grip(1, 62 - 14 * sn)
+    const wl = k.world(hl), wr = k.world(hr), mx = (wl[0] + wr[0]) / 2, W = (wr[0] - wl[0]) / 2, hy = wl[1]
+    // the loop seen from the front: its far point goes from high over the head to just under the feet; coming towards
+    // us (the first half) it hangs a little lower, going away behind it sits a little higher
+    const far = (cs > 0 ? lerp(hy, -200, cs) : lerp(hy, 2.5, -cs)) + 13 * sn * (1 - Math.abs(cs))
+    const pt = (i: number): P2 => {
+      const th = (Math.PI * i) / ROPE_N, x = -Math.cos(th)
+      return [mx + W * Math.sign(x) * Math.abs(x) ** 0.7, hy + (far - hy) * Math.sin(th) ** 0.8]
+    }
+    const front = ph < 0.5
+    for (let i = 0; i < ROPE_N; i++) {
+      k.span(`vRf${i}`, pt(i), pt(i + 1)); k.span(`vRb${i}`, pt(i), pt(i + 1))
+      p[`vRf${i}`].o = front ? 1 : 0; p[`vRb${i}`].o = front ? 0 : 1
+    }
+    p.head = { r: 2 * wave(at, 1 / (2 * ROPE_P)), y: 1.5 * (dip / 5) }
+    p.mouth = { sx: 1, sy: 0.45 + 0.3 * (h / 17) }
+    p.earL = { r: -14 * (h / 17) + 10 * (dip / 5) }; p.earR = { r: 14 * (h / 17) - 10 * (dip / 5) }
+  },
+  Back: () => <RopeBits id="vRb" />,
+  Front: () => <RopeBits id="vRf" />,
+}
+
 export const VERBS: Record<string, VerbDef> = {
   swim, jump, walk, run, fly, dance, sing, ski, sleep, hug,
   bike, catch: catchBall, climb, kite, drive, unicycle, rollerblade,
   bath, tv, read, clean, brush, wash, comb,
+  piano, guitar, baseball, golf, speak, draw, photo, jumprope, pizza, milk, medicine,
 }
 
 /* ───────────── backdrops (the big stage only) ───────────── */
@@ -1170,6 +1815,38 @@ const BGS: Record<BgId, Bg> = {
     ),
     Near: () => <Rug c="#9fd8ff" />,
   },
+  kitchen: {
+    sky: ['#fff0cf', '#fff8e6'], floor: ['#e3c08f', '#cfa46c'], groundY: 420,
+    Static: () => (
+      <>
+        <rect y={262} width={800} height={136} fill="#ffe2b5" />
+        <g stroke="#f6cf96" strokeWidth={2}>{[262, 307, 352].map((y) => <path key={y} d={`M0 ${y} H800`} />)}{Array.from({ length: 18 }, (_, i) => <path key={i} d={`M${i * 46 + 9} 262 V398`} />)}</g>
+        <Window x={170} y={150} />
+        <g transform="translate(610 190)">
+          <rect x={-86} y={0} width={172} height={11} rx={5} fill="#d18a48" stroke="#a8641c" strokeWidth={3} />
+          <rect x={-70} y={-44} width={30} height={44} rx={8} fill="#ff9a8f" /><rect x={-66} y={-52} width={22} height={10} rx={4} fill="#d65f52" />
+          <rect x={-28} y={-34} width={26} height={34} rx={8} fill="#7fe0cf" /><rect x={-24} y={-41} width={18} height={9} rx={4} fill="#35b3a2" />
+          <path d="M14 -24 h28 l-3 24 h-22z" fill="#ffd34d" /><path d="M42 -18 q12 0 8 10 q-3 5 -10 3" fill="none" stroke="#ffd34d" strokeWidth={4} />
+          <circle cx={66} cy={-13} r={13} fill="#ff6b5e" /><path d="M66 -26 q1 -6 6 -7" stroke="#7a4520" strokeWidth={2.5} fill="none" strokeLinecap="round" />
+        </g>
+        <g transform="translate(420 96)"><circle r={34} fill="#fff" stroke="#3b9eff" strokeWidth={8} /><path d="M0 0 V-20 M0 0 L13 8" stroke="#3d4663" strokeWidth={4.5} strokeLinecap="round" /><circle r={3.5} fill="#3d4663" /></g>
+      </>
+    ),
+  },
+  class: {
+    sky: ['#fff3d6', '#fffaea'], floor: ['#d9a86c', '#c08d52'], groundY: 420,
+    Static: () => (
+      <>
+        <rect x={215} y={64} width={370} height={200} rx={12} fill="#b9743a" />
+        <rect x={227} y={76} width={346} height={176} rx={6} fill="#3f8f6b" />
+        <text x={400} y={150} textAnchor="middle" fontFamily={FONT} fontSize={62} fontWeight={800} fill="#fff" opacity={0.92} letterSpacing={10}>A B C</text>
+        <path d="M250 232 q16 -10 32 0 t32 0" fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.6} />
+        <rect x={205} y={262} width={390} height={12} rx={5} fill="#d18a48" /><rect x={500} y={254} width={34} height={8} rx={3} fill="#fff" /><rect x={544} y={254} width={20} height={8} rx={3} fill="#ffd34d" />
+        <Frame x={110} y={170} w={90} h={110}><circle cx={0} cy={2} r={26} fill="#ff6b5e" /><path d="M0 -24 q2 -10 10 -13" stroke="#7a4520" strokeWidth={4} fill="none" strokeLinecap="round" /><path d="M3 -28 q14 -7 18 4 q-13 5 -18 -4z" fill="#5fc86a" /></Frame>
+        <Frame x={690} y={170} w={90} h={110}><path d="M0 -34 L9 -10 L34 -10 L14 6 L22 32 L0 16 L-22 32 L-14 6 L-34 -10 L-9 -10Z" fill="#ffd34d" stroke="#e0a800" strokeWidth={3} strokeLinejoin="round" /></Frame>
+      </>
+    ),
+  },
 }
 function Backdrop({ bg }: { bg: Bg }) {
   const uid = useId().replace(/:/g, '')
@@ -1201,6 +1878,8 @@ export function verbAnim(def: VerbDef, kid: Kid): Animator {
     const a = action === 'idle' ? def.poster : at
     const p = base(t, a, def.base ?? 'idle')
     def.pose?.({ p, k: kit(p), t, at: a })
+    // a hidden part must come back when the same drawing goes on to another scene (opacity is only written when given)
+    for (const id of ['legL', 'legR', 'shadow']) if (p[id].o === undefined) p[id].o = 1
     return p
   }
 }

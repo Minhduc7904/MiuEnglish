@@ -5,7 +5,7 @@ import { Thing, ThingSvg } from '../characters/things'
 import { useKid } from '../components/Art'
 import { Coach, Icon, type Mood } from '../components/ui'
 import type { Item } from '../content/types'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { Rig } from '../rig/Rig'
 import { E, RoundDots, type StepProps, options, reward, shuffle, tag, useAlive, wait } from './shared'
 
@@ -57,7 +57,7 @@ export function WxKid({ worn = [], action = 'idle', actionKey, className, box = 
   const holds = worn.includes('clo_umbrella')
   const anim = useMemo(() => (holds ? holdAnim(d.animate) : d.animate), [d, holds])
   return (
-    <svg viewBox={box} className={className} role="img" aria-label="Bạn nhỏ" style={{ overflow: 'visible' }}>
+    <svg viewBox={box} className={className} role="img" aria-label="Your friend" style={{ overflow: 'visible' }}>
       <Rig animator={anim} action={action} actionKey={actionKey}>
         <Wearing items={worn}><d.Art /></Wearing>
       </Rig>
@@ -119,7 +119,7 @@ export function WeatherWheel({ items, pool, act, onDone, miss }: StepProps) {
 
   useEffect(() => {
     setWrong([]); setPhase('ready')
-    play(r === 0 && vi('wheel'), 'e_spin')
+    play(r === 0 && how('wheel'), 'e_spin')
   }, [r]) // eslint-disable-line
 
   const spin = async () => {
@@ -146,7 +146,7 @@ export function WeatherWheel({ items, pool, act, onDone, miss }: StepProps) {
       else onDone()
     } else {
       setWrong((w) => [...w, o.id]); sfx.bad(); miss()
-      await play(o.clip.w, vi('wrong'), 'q_weather')
+      await play(o.clip.w, how('wrong'), 'q_weather')
     }
   }
   const asking = phase === 'ask' || phase === 'won'
@@ -167,7 +167,7 @@ export function WeatherWheel({ items, pool, act, onDone, miss }: StepProps) {
           <div className="ww-stage">
             <WxKid className="ww-kid" action={kidAct} actionKey={cheer} />
             <div className="ww-stand">
-              <button type="button" className={`ww-wheel ${phase === 'ready' ? 'ready' : ''}`} {...(phase === 'ready' && import.meta.env.DEV ? { 'data-spin': '' } : {})} onClick={spin} disabled={phase !== 'ready'} aria-label="Quay vòng quay thời tiết">
+              <button type="button" className={`ww-wheel ${phase === 'ready' ? 'ready' : ''}`} {...(phase === 'ready' && import.meta.env.DEV ? { 'data-spin': '' } : {})} onClick={spin} disabled={phase !== 'ready'} aria-label="Spin the weather wheel">
                 <Wheel items={items} done={done} rot={rot} spinning={phase === 'spin'} />
               </button>
               <i className="ww-post" />
@@ -189,11 +189,11 @@ export function WeatherWheel({ items, pool, act, onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={mood} onTap={() => play(asking ? 'q_weather' : 'e_spin')}>
-        {phase === 'won' ? <><E>{it.sentence}</E> Đúng rồi, {it.vi}!</>
-          : phase === 'ask' && last ? <>Đó là <E>{last.en}</E>. Bé nhìn trời rồi chọn lại nhé!</>
-            : phase === 'ask' ? <><E>What's the weather like?</E> Thời tiết thế nào nhỉ? Chạm vào hình đúng.</>
-              : phase === 'spin' ? <>Vòng quay đang quay…</>
-                : <><E>Spin the wheel!</E> Bé chạm vào vòng quay nhé!</>}
+        {phase === 'won' ? <><E>{it.sentence}</E> Yes, well done!</>
+          : phase === 'ask' && last ? <>That is <E>{last.en}</E>. Look at the sky and try again!</>
+            : phase === 'ask' ? <><E>What's the weather like?</E> Tap the right picture.</>
+              : phase === 'spin' ? <>The wheel is spinning…</>
+                : <><E>Spin the wheel!</E> Tap the wheel!</>}
       </Coach>
     </>
   )

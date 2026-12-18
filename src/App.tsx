@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { islandOf } from './content/islands'
-import { play, stop, vi } from './lib/audio'
+import { play, stop, how } from './lib/audio'
 import { AppIcon, Gallery } from './screens/Gallery'
 import { Home } from './screens/Home'
 import { IslandScreen } from './screens/Island'
@@ -19,7 +19,7 @@ export default function App() {
   if (location.hash.startsWith('#gallery')) return <Gallery />
   if (location.hash === '#icon') return <AppIcon />
   /* dev deep links: #dev-home, #dev-island-move, #dev-move-2-1 (level, step index or game name) */
-  const dev = /^#dev-(home|album|parent|play|songs|island|[a-z]+-\d)(?:-(\w+))?/.exec(location.hash)
+  const dev = /^#dev-(home|album|parent|play|songs|island|[a-z0-9]+-\d)(?:-(\w+))?/.exec(location.hash)
   if (dev && route.name === 'title') {
     const [, a, b] = dev
     if (a === 'home' || a === 'album' || a === 'parent' || a === 'play' || a === 'songs') return (setRoute({ name: a }), null)
@@ -28,7 +28,7 @@ export default function App() {
   }
   switch (route.name) {
     case 'title':
-      return <Title onPlay={() => { setRoute({ name: 'home' }); play('e_hi', vi('title')) }} />
+      return <Title onPlay={() => { setRoute({ name: 'home' }); play('e_hi', how('title')) }} />
     case 'home':
       return <Home onIsland={(id) => go({ name: 'island', id })} onLevel={level} onAlbum={() => go({ name: 'album' })} onParent={() => go({ name: 'parent' })} onPlay={() => go({ name: 'play' })} onSongs={() => go({ name: 'songs' })} />
     case 'island':

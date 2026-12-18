@@ -42,7 +42,7 @@ const PATHS: Record<string, ReactNode> = {
   brush: <path d="M14.500 4.500l5 5-7.500 7.500-5-5zM7 12l-2.500 2.500a3.500 3.500 0 0 0 0 5q-1.500 0-2 1 5 1.500 7-1L12 17" />,
   drop: <path d="M12 3.500q6.500 7 6.500 11a6.500 6.500 0 0 1-13 0q0-4 6.500-11zM9 15a3 3 0 0 0 3 3" />,
   mix: <><circle cx="9" cy="10" r="5.500" /><circle cx="15" cy="10" r="5.500" /><circle cx="12" cy="15" r="5.500" /></>,
-  basket: <path d="M3.500 10h17l-2 9.500h-13zM8 10l3-6M16 10l-3-6M9 13.500v3M12 13.500v3M15 13.500v3" />,
+  train: <path d="M3 7.500h6.500v8H3zM9.500 10.500h8.500a2.500 2.500 0 0 1 2.500 2.500v2.500h-11zM15 10.500V7M13.500 7h3M2.500 15.500h18.500M7 18.500a1.500 1.500 0 1 0 0.010 0M16.500 18.500a1.500 1.500 0 1 0 0.010 0M5 10h2.500v2.500H5z" />,
   spoon: <path d="M8 3v6a2.500 2.500 0 0 0 5 0V3M10.500 3v18M17.500 21V3q-3 2-3 7.500h3" />,
   sort: <path d="M4 6h7v6H4zM13 12h7v6h-7zM7.500 15v3.500H10M16.500 9V5.500H14" />,
   puzzle: <path d="M4.500 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 0 0 4v4h-12z" />,
@@ -89,16 +89,16 @@ export function TopBar({ onHome, back, steps, step, title, done, onStep, locked 
   const { stars, musicOn } = useStore()
   return (
     <header className="topbar">
-      {onHome ? <Btn tone="paper" size="icon" icon={back ? 'left' : 'home'} aria-label={back ? 'Quay lại' : 'Về bản đồ'} onClick={onHome} /> : <span className="brand">Foxy English</span>}
+      {onHome ? <Btn tone="paper" size="icon" icon={back ? 'left' : 'home'} aria-label={back ? 'Back' : 'Map'} onClick={onHome} /> : <span className="brand">Foxy English</span>}
       {steps ? (
-        <ol className="steps" aria-label="Tiến độ bài học">
+        <ol className="steps" aria-label="Lesson steps">
           {steps.map((s, i) => {
             const fin = i !== step && (done ? done.includes(i) : i < step!)
             const inner = <><span className="dot">{fin ? <Icon name="check" size={14} /> : i + 1}</span><span className="lbl">{s}</span></>
             const shut = locked?.includes(i)
             return (
               <li key={i} className={`${fin ? 'done' : i === step ? 'on' : ''} ${shut ? 'shut' : ''}`} aria-current={i === step ? 'step' : undefined}>
-                {onStep ? <button type="button" disabled={shut || i === step} onClick={() => onStep(i)} aria-label={`${s}${fin ? ', đã xong' : ''}`}>{inner}</button> : inner}
+                {onStep ? <button type="button" disabled={shut || i === step} onClick={() => onStep(i)} aria-label={`${s}${fin ? ', done' : ''}`}>{inner}</button> : inner}
               </li>
             )
           })}
@@ -106,8 +106,8 @@ export function TopBar({ onHome, back, steps, step, title, done, onStep, locked 
       ) : (
         <h1 className="bar-title">{title}</h1>
       )}
-      <Btn tone="paper" size="icon" icon={musicOn ? 'note' : 'mute'} className="music-btn" aria-label={musicOn ? 'Tắt nhạc nền' : 'Bật nhạc nền'} aria-pressed={musicOn} onClick={() => { actions.setMusic(!musicOn); music.refresh() }} />
-      <div className="starcount" aria-label={`${stars} ngôi sao`}>
+      <Btn tone="paper" size="icon" icon={musicOn ? 'note' : 'mute'} className="music-btn" aria-label={musicOn ? 'Music off' : 'Music on'} aria-pressed={musicOn} onClick={() => { actions.setMusic(!musicOn); music.refresh() }} />
+      <div className="starcount" aria-label={`${stars} stars`}>
         <Icon name="star" size={22} />
         <b>{stars}</b>
       </div>
@@ -122,7 +122,7 @@ export function Coach({ children, mood = 'idle', onTap }: { children: ReactNode;
   const action = mood !== 'idle' ? mood : isFoxy(clip) ? 'talk' : 'idle'
   return (
     <aside className="coach">
-      <button type="button" className="coach-fox" onClick={onTap} aria-label="Foxy nhắc lại">
+      <button type="button" className="coach-fox" onClick={onTap} aria-label="Foxy says it again">
         <Animal id="fox" action={action} />
       </button>
       <div className="bubble" role="status">{children}</div>
@@ -133,7 +133,7 @@ export function Coach({ children, mood = 'idle', onTap }: { children: ReactNode;
 /* ───────────── small pieces ───────────── */
 export function Stars({ n, of = 3, size = 22 }: { n: number; of?: number; size?: number }) {
   return (
-    <span className="stars" aria-label={`${n} trên ${of} sao`}>
+    <span className="stars" aria-label={`${n} of ${of} stars`}>
       {Array.from({ length: of }, (_, i) => (
         <span key={i} className={i < n ? 'on' : ''}><Icon name="star" size={size} /></span>
       ))}

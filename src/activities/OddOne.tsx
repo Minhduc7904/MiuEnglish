@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Art } from '../components/Art'
 import { Coach, Icon, type Mood } from '../components/ui'
 import type { Item, TopicId } from '../content/types'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { getState } from '../lib/store'
 import { E, RoundDots, type StepProps, pick, reward, shuffle, tag, useAlive, wait } from './shared'
 
@@ -52,7 +52,7 @@ export function OddOne({ pool, act, onDone, miss }: StepProps) {
   useEffect(() => {
     if (!rounds.length) { onDone(); return }
     setWrong([]); setWon(false)
-    play(r === 0 && vi('oddone'), 'q_odd')
+    play(r === 0 && how('oddone'), 'q_odd')
   }, [r]) // eslint-disable-line
 
   if (!cur) return null
@@ -69,7 +69,7 @@ export function OddOne({ pool, act, onDone, miss }: StepProps) {
       else onDone()
     } else {
       setWrong((w) => [...w, o.id]); sfx.bad(); miss()
-      await play(o.clip.w, vi('wrong'), 'q_odd')
+      await play(o.clip.w, how('wrong'), 'q_odd')
     }
   }
   const mood: Mood = won ? 'cheer' : wrong.length ? 'oops' : 'idle'
@@ -89,7 +89,7 @@ export function OddOne({ pool, act, onDone, miss }: StepProps) {
               const hit = won && o.id === odd.id
               const bad = wrong.includes(o.id)
               return (
-                <button key={o.id} type="button" {...tag(o.id === odd.id)} className={`odd-tile odd-t${k} ${hit ? 'right' : ''} ${bad ? 'wrong' : ''} ${won && !hit ? 'fade' : ''}`} onClick={() => choose(o)} aria-label={`Hình thứ ${k + 1}`}>
+                <button key={o.id} type="button" {...tag(o.id === odd.id)} className={`odd-tile odd-t${k} ${hit ? 'right' : ''} ${bad ? 'wrong' : ''} ${won && !hit ? 'fade' : ''}`} onClick={() => choose(o)} aria-label={`Picture ${k + 1}`}>
                   {hit && <span className="odd-pop" aria-hidden>{Array.from({ length: 8 }, (_, j) => <i key={j} style={{ rotate: `${j * 45}deg` }} />)}</span>}
                   <span className="odd-art"><Art art={o.art} action={hit && o.art.k === 'animal' ? 'cheer' : undefined} /></span>
                   {(hit || bad) && <span className="tag">{o.en}</span>}
@@ -100,9 +100,9 @@ export function OddOne({ pool, act, onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={mood} onTap={() => play('q_odd')}>
-        {won ? <><E>Yes!</E> Bạn <E>{odd.en}</E> khác với ba bạn kia.</>
-          : last ? <>Đó là <E>{last.en}</E>, bạn ấy giống các bạn bên cạnh. Bé tìm tiếp nhé!</>
-            : <>Có một bạn khác với ba bạn còn lại. Bé chạm vào bạn đó nhé!</>}
+        {won ? <><E>Yes!</E> The <E>{odd.en}</E> is different.</>
+          : last ? <>That is <E>{last.en}</E>. It is like the others. Look again!</>
+            : <>One is different from the other three. Tap it!</>}
       </Coach>
     </>
   )

@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ThingSvg } from '../characters/things'
 import { Coach, Icon, type Mood } from '../components/ui'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { E, RoundDots, type StepProps, options, reward, shuffle, tag, useAlive, wait } from './shared'
 
 /* "Color it red!" A white thing waits on the easel; the child taps the pot of the colour Foxy names and
    the thing is painted with a splash. A different thing every round. */
-const CANVAS: [id: string, vi: string][] = [['paint_butterfly', 'bạn bướm'], ['paint_shirt', 'cái áo'], ['paint_balloon', 'quả bóng bay'], ['paint_fish', 'bạn cá'], ['paint_car', 'chiếc ô tô']]
+const CANVAS: [id: string, en: string][] = [['paint_butterfly', 'butterfly'], ['paint_shirt', 'shirt'], ['paint_balloon', 'balloon'], ['paint_fish', 'fish'], ['paint_car', 'car']]
 const DROPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 
 export function Paint({ items, pool, act, onDone, miss }: StepProps) {
@@ -20,13 +20,13 @@ export function Paint({ items, pool, act, onDone, miss }: StepProps) {
   const [won, setWon] = useState(false)
   const alive = useAlive()
   const it = rounds[r]
-  const [thing, thingVi] = things[r % things.length]
+  const [thing, thingEn] = things[r % things.length]
   const opts = useMemo(() => options(it, pool, 3), [r]) // eslint-disable-line
   const cue = it.more?.paint ?? it.clip.f
 
   useEffect(() => {
     setWrong([]); setWon(false)
-    play(r === 0 && vi('paint'), cue)
+    play(r === 0 && how('paint'), cue)
   }, [r]) // eslint-disable-line
 
   const choose = async (o: typeof it) => {
@@ -41,7 +41,7 @@ export function Paint({ items, pool, act, onDone, miss }: StepProps) {
       else onDone()
     } else {
       setWrong((w) => [...w, o.id]); sfx.bad(); miss()
-      await play(o.clip.w, vi('wrong'), cue)
+      await play(o.clip.w, how('wrong'), cue)
     }
   }
   const mood: Mood = won ? 'cheer' : wrong.length ? 'oops' : 'idle'
@@ -70,7 +70,7 @@ export function Paint({ items, pool, act, onDone, miss }: StepProps) {
           </div>
           <div className={`pnt-pots n${opts.length}`}>
             {opts.map((o) => (
-              <button key={o.id} type="button" {...tag(o.id === it.id)} className={`pnt-pot ${won && o.id === it.id ? 'right' : ''} ${wrong.includes(o.id) ? 'wrong' : ''} ${won && o.id !== it.id ? 'fade' : ''}`} onClick={() => choose(o)} aria-label={`Hũ sơn ${o.vi}`}>
+              <button key={o.id} type="button" {...tag(o.id === it.id)} className={`pnt-pot ${won && o.id === it.id ? 'right' : ''} ${wrong.includes(o.id) ? 'wrong' : ''} ${won && o.id !== it.id ? 'fade' : ''}`} onClick={() => choose(o)} aria-label={`${o.en} paint`}>
                 <ThingSvg id="pot" color={o.color} />
                 {wrong.includes(o.id) && <span className="tag">{o.en}</span>}
               </button>
@@ -79,9 +79,9 @@ export function Paint({ items, pool, act, onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={mood} onTap={() => play(cue)}>
-        {won ? <><E>Splash!</E> {thingVi} thành <E>{it.en}</E> ({it.vi}) rồi!</>
-          : last ? <>Đó là <E>{last.en}</E>. Bé nghe lại rồi chọn hũ sơn khác nhé!</>
-            : <>Tô màu cho {thingVi} nào! Nghe Foxy: <E>Color it {it.en}!</E> rồi chạm vào hũ sơn đúng màu.</>}
+        {won ? <><E>Splash!</E> The {thingEn} is <E>{it.en}</E> now!</>
+          : last ? <>That is <E>{last.en}</E>. Listen again and try a new pot!</>
+            : <>Let's paint the {thingEn}! <E>Color it {it.en}!</E> Tap the right paint pot.</>}
       </Coach>
     </>
   )

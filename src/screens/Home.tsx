@@ -3,7 +3,7 @@ import { Animal } from '../characters'
 import { IslandArt } from '../components/IslandArt'
 import { Btn, Coach, Icon, Sea, Stars, TopBar } from '../components/ui'
 import { ISLANDS, TEACHABLE } from '../content/islands'
-import { play, vi } from '../lib/audio'
+import { play, how } from '../lib/audio'
 import { music } from '../lib/music'
 import { dueWords, islandStars, nextLevel, useStore } from '../lib/store'
 
@@ -29,7 +29,7 @@ export function Home({ onIsland, onLevel, onAlbum, onParent, onPlay, onSongs }: 
   const due = dueWords(s).length
   const [hint, setHint] = useState<string | null>(null)
   const map = useRef<HTMLOListElement>(null)
-  useEffect(() => { music.start('map'); play(vi('pick')) }, [])
+  useEffect(() => { music.start('map'); play(how('pick')) }, [])
 
   const nodes = ISLANDS.map((i) => {
     const next = i.soon ? undefined : nextLevel(s, i)
@@ -50,7 +50,7 @@ export function Home({ onIsland, onLevel, onAlbum, onParent, onPlay, onSongs }: 
   return (
     <div className="screen home">
       <Sea />
-      <TopBar title="Bản đồ phiêu lưu" />
+      <TopBar title="Adventure Map" />
       <main className="content">
         <ol className="map" ref={map}>
           {nodes.map((n, k) => {
@@ -62,20 +62,20 @@ export function Home({ onIsland, onLevel, onAlbum, onParent, onPlay, onSongs }: 
                   type="button"
                   className="island"
                   data-island={i.id}
-                  aria-label={`${i.title}. ${i.vi}. ${i.soon ? 'Sắp mở' : n.locked ? 'Đang khóa' : `${n.stars} trên 3 sao`}`}
+                  aria-label={`${i.title}. ${i.soon ? 'Coming soon' : n.locked ? 'Locked' : `${n.stars} of 3 stars`}`}
                   onClick={() => {
-                    if (i.soon) { setHint(`Đảo ${i.title} sắp mở rồi. Bé chờ thêm chút nhé!`); play(vi('soon')) }
-                    else if (n.locked) { setHint('Bé lấy ngôi sao đầu tiên ở đảo trước để mở đảo này nhé!'); play(vi('locked')) }
+                    if (i.soon) { setHint(`${i.title} is coming soon. Please wait a little!`); play(how('soon')) }
+                    else if (n.locked) { setHint('First, get a star on the island before this one!'); play(how('locked')) }
                     else onIsland(i.id)
                   }}
                 >
                   <IslandArt tone={i.tone} host={i.host} locked={off} />
                   {n === cur && <Boat />}
-                  {i.id === 'review' && !off && due > 0 && <span className="badge">Ôn {due} từ</span>}
+                  {i.id === 'review' && !off && due > 0 && <span className="badge">{due} {due === 1 ? 'word' : 'words'}</span>}
                   {off && <span className="lockchip"><Icon name={i.soon ? 'sparkle' : 'lock'} size={18} /></span>}
                   <span className="plate">
                     <b>{i.title}</b>
-                    <small>{i.soon ? 'Sắp mở' : i.vi}</small>
+                    {i.soon && <small>Soon</small>}
                     {!i.soon && <Stars n={n.stars} size={20} />}
                   </span>
                 </button>
@@ -87,16 +87,16 @@ export function Home({ onIsland, onLevel, onAlbum, onParent, onPlay, onSongs }: 
           <Btn size="lg" icon="play" pulse onClick={() => (cur.next ? onLevel(cur.next.id) : onIsland(cur.i.id))}>
             {cur.i.title}{cur.next && <span className="lv-chip">{'★'.repeat(cur.next.stars)}</span>}
           </Btn>
-          <Btn tone="pink" icon="dice" data-go="play" onClick={onPlay}>Góc chơi</Btn>
-          <Btn tone="sea" icon="mic" data-go="songs" onClick={onSongs}>Góc hát</Btn>
-          <Btn tone="paper" icon="book" onClick={onAlbum}>Album ({s.stickers.length}/{TEACHABLE.length})</Btn>
-          <button type="button" className={`btn btn-paper btn-md hold ${holding ? 'holding' : ''}`} onPointerDown={down} onPointerUp={up} onPointerLeave={up} onKeyDown={(e) => e.key === 'Enter' && onParent()} aria-label="Góc ba mẹ: nhấn giữ 2 giây">
-            <Icon name="users" /> Ba mẹ <small>(nhấn giữ)</small>
+          <Btn tone="pink" icon="dice" data-go="play" onClick={onPlay}>Play</Btn>
+          <Btn tone="sea" icon="mic" data-go="songs" onClick={onSongs}>Songs</Btn>
+          <Btn tone="paper" icon="book" onClick={onAlbum}>Stickers ({s.stickers.length}/{TEACHABLE.length})</Btn>
+          <button type="button" className={`btn btn-paper btn-md hold ${holding ? 'holding' : ''}`} onPointerDown={down} onPointerUp={up} onPointerLeave={up} onKeyDown={(e) => e.key === 'Enter' && onParent()} aria-label="Parents: press and hold for 2 seconds">
+            <Icon name="users" /> Parents <small>(hold)</small>
           </button>
         </div>
       </main>
-      <Coach mood={hint ? 'oops' : 'idle'} onTap={() => play(vi('pick'))}>
-        {hint ?? <>Mỗi hòn đảo có <em>3 ngôi sao</em>. Bé chọn một hòn đảo để bắt đầu nhé!</>}
+      <Coach mood={hint ? 'oops' : 'idle'} onTap={() => play(how('pick'))}>
+        {hint ?? <>Each island has <em>3 stars</em>. Pick an island to play!</>}
       </Coach>
     </div>
   )

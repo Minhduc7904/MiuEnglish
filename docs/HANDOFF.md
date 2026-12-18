@@ -1,10 +1,10 @@
 # Bàn giao
 
-Cập nhật lần cuối: 2026-12-13. Ai làm phiên sau thì sửa file này trước khi kết thúc.
+Cập nhật lần cuối: 2026-12-18. Ai làm phiên sau thì sửa file này trước khi kết thúc.
 
 ## Trạng thái
 
-Cả 10 đảo × 3 cấp (30 cấp) đều chơi được; không còn cấp `soon`. Thêm hai màn ngoài bản đồ: **Góc chơi** (`screens/Play.tsx`) và **Góc hát** (`screens/Songs.tsx`, 45 bài).
+13 đảo × 3 cấp (39 cấp) đều chơi được. Thêm hai màn ngoài bản đồ: **Góc chơi** (`screens/Play.tsx`) và **Góc hát** (`screens/Songs.tsx`, 45 bài). **App không còn tiếng Việt** (giọng lẫn chữ) từ v11.
 
 | Đảo | ★ | ★★ | ★★★ |
 |---|---|---|---|
@@ -12,16 +12,42 @@ Cả 10 đảo × 3 cấp (30 cấp) đều chơi được; không còn cấp `s
 | 2. Numbers | xong | xong | xong |
 | 3. Animals | xong | xong (+ peekaboo) | xong: 8 con mới, peekaboo, sort (nơi sống), puzzle, Old MacDonald |
 | 4. My Body & Feelings | xong | xong | xong |
-| 5. Colors | learn, find, balloonPop, paint | learn, catch, whatColor, balloonPop, hát | learn, mixColor, sort (màu), readPick, find |
-| 6. Yummy Food | learn, feed, howMany, balloonPop | learn, catch, find, feed, hát | learn, bingo, readPick, balloonPop |
-| 7. Toys & Shapes | learn, find, peekaboo, balloonPop | learn, shapeSorter, catch, find, hát | learn, hideSeek (in/on/under), puzzle, readPick |
+| 5. Colors | learn, find, balloonPop, paint | learn, train, whatColor, balloonPop, hát | learn, mixColor, sort (màu), readPick, find |
+| 6. Yummy Food | learn, feed, howMany, balloonPop | learn, train, find, feed, hát | learn, bingo, readPick, balloonPop |
+| 7. Toys & Shapes | learn, find, peekaboo, balloonPop | learn, shapeSorter, train, find, hát | learn, hideSeek (in/on/under), puzzle, readPick |
 | 8. Weather & Clothes | learn, weatherWheel, find, hát | learn, dressUp, balloonPop, find | learn, dressUp theo thời tiết, sort (nóng–lạnh), readPick, hát |
-| 9. Action Words (mới 2026-12-13) | thẻ biết nói, find, copyMe, balloonPop | thẻ biết nói, peekaboo, whatDoing, balloonPop | thẻ biết nói, readPick, bingo, find |
-| 10. Treasure Review | find, balloonPop | bingo, oddOne, balloonPop | quickfire, yesNo, readPick |
+| 9. Action Words (Learn Verbs 1) | thẻ biết nói, find, copyMe, balloonPop | thẻ biết nói, peekaboo, whatDoing, balloonPop | thẻ biết nói, readPick, bingo, find |
+| 10–12. Run & Play / Play & Ride / My Day (Learn Verbs 2, **kiểu đảo mới: 10 từ cố định, 3 cấp khác trò**) | thẻ biết nói, find, balloonPop | peekaboo, copyMe, whatDoing | readPick, bingo, quickfire |
+| 13. Treasure Review | find, balloonPop | bingo, oddOne, balloonPop | quickfire, yesNo, readPick |
 
 Nội dung từng cấp nằm trong `src/content/islands.ts`.
 
-Bản đang publish: artifact `e091ae62-eb82-4cac-a2ec-81eedb5b36a4`, <https://claude.ai/artifact/UjPEGyEfhMBuGJvSggV7Dd> (riêng tư, chỉ chủ sở hữu xem được). Tạo mới ngày 2026-12-13 vì artifact cũ `dedcb13d-…` (<https://claude.ai/artifact/UXA9NifxhzhSoKVvMfKArF>) không còn thấy qua công cụ publish của phiên này (báo "not found").
+Bản đang publish: artifact `a6d8711d-ff5d-4d15-a48e-d8fcfb50523d`, <https://claude.ai/artifact/MbxnhL1jPk9YzH7ukjwNiG> (riêng tư, chỉ chủ sở hữu xem được). Người dùng tự triển khai ở `miuenglish.vercel.app` từ nhánh `main` trên GitHub: push lên `main` là bản Miu dùng.
+
+## Đợt 2026-12-18 (v11): feedback của Miu sau khi dùng v10
+
+Chi tiết lời người dùng trong [miu.md](miu.md). Đã làm:
+
+1. **Bỏ hết tiếng Việt.** Xóa 256 clip `vi_*`, mọi chữ trên màn hình là tiếng Anh ngắn. `vi()` trong `lib/audio.ts` thành `how(name)` → clip `how_<name>` (lời hướng dẫn cách chơi, giọng Foxy tiếng Anh, 81 clip). Trường `vi` bị gỡ khỏi `Item`, `Island`, `Song`, `GAME` (giờ là `name`). `State.viVoice` còn trong kiểu để dữ liệu cũ nạp được nhưng không dùng. 16 clip hướng dẫn cũ không có lời gốc trong `tools/lines.ts` (title, pick, locked, wrong, sticker, learn, learn_all, find, review, go, move_done, memory, mem_ok, mem_wrong, album, album_empty): lời tiếng Anh do agent đoán theo ngữ cảnh.
+2. **Bỏ `catch`, thêm `train` ("Load the train!", `activities/Train.tsx`).** Tàu vào ga, mỗi vòng một toa trống; bé kéo đúng món Foxy gọi ("Put the banana on the train!") vào toa (chạm cũng được), tàu lăn tới toa kế, đủ toa thì chạy đi. Cả đoàn tàu là một rig: bánh quay đúng quãng đường lăn, thanh truyền bám chốt quay của hai bánh lớn. Dùng ở Colors ★★, Food ★★, Toys ★★ và Góc chơi; chơi được với màu (ngôi sao màu), đồ ăn, hình khối, đồ chơi. Clip `train_<id>`.
+3. **Bạn nhỏ làm động tác khớp lời hát.** `src/content/songCues.ts` (sinh bởi `tools/song_cues.mjs` từ phụ đề YouTube, xem workflow.md) có mốc `[giây, action]` cho 21 bài; `VideoSong` trong `activities/Song.tsx` nghe `currentTime` của khung phát và đổi động tác. "Head, Shoulders, Knees and Toes" đếm theo từng phách (đầu, vai, gối, chân, mắt, tai, miệng, mũi), dòng chữ trên cảnh hiện tên bộ phận đang chạm; "Five Little Monkeys" đổi số khỉ trên giường và khỉ ngã theo lời; "Walking Walking" đi / nhảy / chạy / đứng im / bơi / ngủ theo lời; "If You're Happy" vỗ tay, giậm chân, sợ, ngủ. Bạn nhỏ có thêm hai động tác cho bài hát: `swim`, `fly` (`bipedAnim`). Script báo lỗi nếu sinh ra action mà rig không có. Các bài còn lại chưa có mốc (lời không có từ khóa động tác, cảnh không có bạn nhỏ như ducks / frogs / babyshark, hoặc `skidamarink` không có phụ đề) vẫn nhảy điệu chung; trong đó có các bài dùng trong cấp: macdonald, colors, weather, rain. Danh sách bài có mốc: chạy `node tools/song_cues.mjs`. Làm dần: thêm luật riêng trong `SPECIAL` của `tools/song_cues.mjs`.
+4. **Ba đảo mới từ bài 2 của playlist "FED Tháng 1"** (video `HFNRMmG3tgY`, "Learn Verbs 2" của Maple Leaf Learning, 30 thẻ, mỗi thẻ 5,46 s). Video không chia nhóm, nên agent chia theo thứ tự thẻ thành 3 đảo × 10 từ: `verbs2a` Run & Play (run … play the piano), `verbs2b` Play & Ride (play the guitar … catch a ball), `verbs2c` My Day (fly a kite … take medicine). 19 từ trùng với đảo Action Words và dùng lại đúng id cũ; 11 từ mới (`vb_piano, guitar, baseball, golf, speak, draw, photo, jumprope, pizza, milk, medicine`) có cảnh hoạt hình mới trong `characters/verbs.tsx` (nền mới `kitchen`, `class`). Mốc thẻ nằm trong `DECKS` ở `content/topics/verbs.ts` (thay cho `at` trên từng từ và `FLASH_SEG`); `Flashcards.tsx` lấy bộ thẻ theo cấp bằng `deckOf(level.id)`.
+5. **Luật đảo kiểu mới** (`same()` trong `islands.ts`): 3 cấp cùng `newItems`. `earlier()`, `TEACHABLE`, `wordsOf()` đã khử trùng lặp; màn đảo ghi "The same 10 words, new games". Deep link dev giờ nhận id có chữ số (`#dev-verbs2a-1-0`).
+
+**Chưa kiểm chứng của đợt này**
+- Agent không nghe được: 81 clip `how_*`, các clip `train_*`, `e_allaboard`, 77 clip của từ mới (từ, "He/She is …", "Let's …!") chưa ai nghe.
+- Độ khớp động tác với tiếng hát: mốc tính từ phụ đề (chỉ có mốc cả dòng) và nhịp đếm; trên Chromium máy tính động tác đổi đúng mốc đã tính, nhưng chưa ai nghe để xác nhận mốc trùng với tiếng. Trên iPhone chưa thử.
+- Thẻ biết nói của đảo mới: `verbs2a-1` phát video thật trên Chromium, thẻ đổi đúng mốc. `verbs2b-1`, `verbs2c-1` (video bắt đầu ở giây 65 / 120) trên Chromium không màn hình bị kẹt buffering như Action Words ★★/★★★, app tự chuyển sang giọng của mình sau 6 s; chưa thử trên iPhone.
+- Video bài 2 là bản đăng lại của kênh "English For Kids" (người dùng đưa link này); nếu kênh gỡ video thì đổi `VERBS2` trong `verbs.ts` sang bản khác cùng nội dung (mốc có thể lệch).
+- Trò `train` mới thử kéo bằng chuột trên Chromium, chưa thử ngón tay trên iPhone.
+- 11 cảnh động từ mới do subagent vẽ; điểm yếu nó tự nêu: gậy bóng chày co ngắn 0,1 s khi vung qua trước mặt, bóng golf mới tự hiện, miếng pizza bị cắn tự lành khi tay chạm đĩa, mực nước trong cốc thuốc không đổi.
+
+## Việc kế tiếp
+
+1. Người dùng / Miu thử v11 trên iPhone: tiếng Anh hướng dẫn có dễ hiểu không, động tác bài hát có khớp không, trò tàu kéo có mượt không.
+2. Bài 3 trở đi của playlist "FED Tháng 1" (người dùng sẽ đưa link): làm theo luật đảo kiểu mới.
+3. Thêm mốc động tác cho các bài hát còn thiếu (danh sách ở trên).
+4. Việc cũ còn treo: cảnh riêng cho từ thời tiết, ảnh thật và tiếng kêu của con vật mới, `story`, "Can it fly?".
 
 ## Đợt 2026-12-11 (làm một mạch, người dùng cho phép)
 
@@ -34,7 +60,7 @@ Người dùng chốt: mở hết các đảo còn lại trong một đợt (kh�
 
 ## Kéo thả (2026-12-11, sau v8)
 
-Người dùng muốn thao tác kéo thay cho bấm chọn. Đã đổi: `puzzle` (kéo mảnh từ khay vào ô trên bảng có hình mờ), `feed` (kéo món vào con vật), `catch` (kéo giỏ qua lại để hứng, né thứ khác), `shapeSorter` (kéo khối vào hộp), `sort` (kéo vật vào giỏ/nhà), `dressUp` (kéo đồ lên người bạn nhỏ), `hideSeek` (kéo đồ chơi tới chỗ in/on/under). Trừ `catch`, chạm vẫn dùng được như cách dự phòng. Phần kéo dùng chung nằm ở `activities/drag.ts`. Lời hướng dẫn tiếng Việt của 10 trò này đã thu lại (nói "kéo"), chạm vào Foxy thì nghe lại lời hướng dẫn. **Chưa thử kéo bằng ngón tay trên iPhone thật**, mới thử bằng chuột trong Chromium; 10 clip mới chưa ai nghe. Chưa đổi: `paint`, `mixColor` (vẫn bấm chọn hũ sơn).
+Người dùng muốn thao tác kéo thay cho bấm chọn. Đã đổi: `puzzle` (kéo mảnh từ khay vào ô trên bảng có hình mờ), `feed` (kéo món vào con vật), `catch` (kéo giỏ qua lại để hứng, né thứ khác), `shapeSorter` (kéo khối vào hộp), `sort` (kéo vật vào giỏ/nhà), `dressUp` (kéo đồ lên người bạn nhỏ), `hideSeek` (kéo đồ chơi tới chỗ in/on/under). Trừ `catch`, chạm vẫn dùng được như cách dự phòng. Phần kéo dùng chung nằm ở `activities/drag.ts`. Chạm vào Foxy thì nghe lại lời hướng dẫn (từ v11 là tiếng Anh; `catch` đã bị xóa). **Chưa thử kéo bằng ngón tay trên iPhone thật**, mới thử bằng chuột trong Chromium; 10 clip mới chưa ai nghe. Chưa đổi: `paint`, `mixColor` (vẫn bấm chọn hũ sơn).
 
 ## Đảo Action Words: thẻ biết nói (2026-12-13)
 
@@ -53,14 +79,6 @@ Người dùng đưa video flashcard "Learn Verbs 1" (YouTube `_yBjectyNmI`, c�
   3. Cấp 2, 3 (video bắt đầu ở giây 65/103): trên Chromium headless bé bấm nhưng video không bao giờ phát (kẹt buffering) → bé bị kẹt ở "Bắt đầu!". Giờ bắt được cú bấm vào khung (window blur sang IFRAME, hoặc state 3); 6 s không phát → tự chạy bằng giọng app.
   - **Sửa hoạt cảnh sau khi người dùng chê "không đẹp, không hợp lý" (2026-12-13):** walk/run viết lại (`stride()` trong `verbs.tsx`): bé đi sang phải, cảnh công viên trôi đúng tốc độ bàn chân chạm đất (`gaitSpeed`), hông dời vào giữa (`kit.leg` có `hip`) để chân bước như nhìn nghiêng thay vì bắt chéo hình chữ X, hông tự hạ cho chân chạm đất; run có nghiêng người, khuỷu tay gập, có lúc hai chân rời đất, bụi. catch: dang tay đón bóng, tung bằng một tay sang bên (trước đây hai tay che mặt). comb: lược luôn nằm trên tóc (trước giơ lên không trung). ski: bớt ngồi xổm, gậy chống ra hai bên. tv: ngồi mép ghế, chân buông thõng đung đưa (trước trông như quỳ). Bóng đổ của kite/clean dời theo bé, tv tắt bóng. Xem cận cảnh: `node .shots/vb.mjs <hàng 0-2> <id…>` (cần dev server cổng 5199).
   - Cách đo: `window.__clips` (chỉ dev, `lib/audio.ts`) ghi giờ mỗi clip phát; script lấy mẫu aria-label của cảnh + `.flash-word` + `currentTime` mỗi 100 ms rồi so với bảng `at`. Kết quả: cấp 1 (video rồi takeOver), cấp 2 (fallback), cấp 3 (giọng app): 0 lệch, clip phát cách lúc đổi cảnh/chữ ~0,1 s. Chưa thử được trên iPhone/máy thật xem YouTube có chết giữa chừng như headless không.
-
-## Việc kế tiếp
-
-1. **Người dùng nghe và duyệt**: thẻ biết nói của đảo Action Words (tiếng video có khớp với cảnh không, nhất là trên iPhone), 106 clip mới của đảo này, toàn bộ giọng đọc mới, danh sách 45 bài hát (do agent chọn, chưa ai duyệt), thử tiếng hát trên iPhone.
-2. Từ thời tiết ở bước Làm quen đều dùng cảnh `meadow`; có thể vẽ cảnh riêng (mưa, tuyết).
-3. Con vật mới chưa có ảnh thật (`photo` trống) và 4 con (rabbit, giraffe, mouse, bear) không có tiếng kêu.
-4. Chưa làm so với kế hoạch gốc: `story`, `build` theo chủ đề, tô màu theo số, "Can it fly?".
-5. Lời chạy theo nhạc cho bản có tiếng hát (cần phụ đề có mốc thời gian).
 
 ## Thay đổi theo sở thích của Miu (2026-12-09)
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { BalloonPop } from '../activities/BalloonPop'
 import { Bingo } from '../activities/Bingo'
-import { Catch } from '../activities/Catch'
+import { Train, canRide } from '../activities/Train'
 import { Feed } from '../activities/Feed'
 import { Find } from '../activities/Find'
 import { OddOne } from '../activities/OddOne'
@@ -16,7 +16,7 @@ import { type StepProps, pick, shuffle } from '../activities/shared'
 import { Btn, Coach, Confetti, Icon, Sea, TopBar } from '../components/ui'
 import { ITEMS, TEACHABLE } from '../content/islands'
 import { type Activity, type ActivityType, GAME, type Item, type Level, type TopicId } from '../content/types'
-import { play, sfx, stop, vi } from '../lib/audio'
+import { play, sfx, stop, how } from '../lib/audio'
 import { music } from '../lib/music'
 import { getState } from '../lib/store'
 
@@ -28,7 +28,7 @@ type Spec = {
   game: (p: StepProps) => React.ReactNode
   /** topics this game can be played with; the first one is used while the child has no stickers yet */
   topics: TopicId[]
-  /** only words that carry what the game needs (a recorded "Catch the…", "Is it a…?") */
+  /** only words that carry what the game needs (a recorded "Put the … on the train!", "Is it a…?") */
   ok?: (i: Item) => boolean
   n: number
   /** card colour: face, edge, ink */
@@ -38,7 +38,7 @@ const SPECS: Spec[] = [
   { type: 'balloonPop', game: BalloonPop, topics: [...PICTURES, 'actions', 'body', 'verbs'], n: 6, tone: ['#ff8fb4', '#d6477f', '#5a0f2e'] },
   { type: 'find', game: Find, topics: ['numbers', 'animals', 'colors', 'food', 'toys', 'shapes', 'clothes', 'weather', 'actions', 'verbs'], n: 6, tone: ['#ffc83a', '#e0960c', '#5a3a00'] },
   { type: 'peekaboo', game: Peekaboo, topics: ['animals', 'food', 'toys', 'colors', 'numbers', 'shapes', 'clothes', 'verbs'], n: 6, tone: ['#5fd08a', '#1b9a54', '#073d22'] },
-  { type: 'catch', game: Catch, topics: ['colors', 'food', 'shapes'], ok: (i) => !!i.more?.catch, n: 3, tone: ['#ffa65c', '#d9741c', '#5a2a00'] },
+  { type: 'train', game: Train, topics: ['food', 'shapes', 'colors', 'toys'], ok: canRide, n: 4, tone: ['#ffa65c', '#d9741c', '#5a2a00'] },
   { type: 'feed', game: Feed, topics: ['food'], ok: (i) => !!i.more?.feed, n: 6, tone: ['#ff7d6e', '#d2493c', '#5a120b'] },
   { type: 'bingo', game: Bingo, topics: ['animals', 'food', 'toys', 'colors', 'numbers', 'clothes', 'verbs'], n: 6, tone: ['#a78bff', '#6b4be0', '#24126b'] },
   { type: 'puzzle', game: Puzzle, topics: ['animals', 'toys'], n: 3, tone: ['#5cc8ff', '#1f8fd6', '#06375a'] },
@@ -74,7 +74,7 @@ export function Play({ onHome }: { onHome: () => void }) {
   const [won, setWon] = useState(false)
   const count = useRef(0)
 
-  useEffect(() => { music.start('review'); play(vi('playroom')); return stop }, [])
+  useEffect(() => { music.start('review'); play(how('playroom')); return stop }, [])
 
   const start = (spec: Spec) => {
     stop(); setWon(false)
@@ -88,20 +88,20 @@ export function Play({ onHome }: { onHome: () => void }) {
     return (
       <div className="screen playroom">
         <Sea />
-        <TopBar onHome={onHome} title="Góc chơi" />
+        <TopBar onHome={onHome} title="Play Corner" />
         <main className="content">
           <ul className="pr-grid">
             {SPECS.map((s, k) => (
               <li key={s.type} className={k < FAVOURITES ? 'fav' : ''}>
                 <button type="button" className="pr-card" data-game={s.type} style={{ '--face': s.tone[0], '--edge': s.tone[1], '--ink2': s.tone[2] } as React.CSSProperties} onClick={() => { sfx.tap(); start(s) }}>
                   <span className="pr-ico"><Icon name={GAME[s.type].icon} size={k < FAVOURITES ? 46 : 32} /></span>
-                  <b>{GAME[s.type].vi}</b>
+                  <b>{GAME[s.type].name}</b>
                 </button>
               </li>
             ))}
           </ul>
         </main>
-        <Coach onTap={() => play(vi('playroom'))}>Góc chơi đây rồi! Bé chạm vào trò mình thích nhé.</Coach>
+        <Coach onTap={() => play(how('playroom'))}>This is the play corner! Tap a game you like.</Coach>
       </div>
     )
   }
@@ -110,7 +110,7 @@ export function Play({ onHome }: { onHome: () => void }) {
   const act: Activity = { type: spec.type, n: Math.min(spec.n, spec.type === 'quickfire' ? spec.n : items.length), from: 'mix' }
   return (
     <div className={`screen lesson playroom-game step-${spec.type}`}>
-      <TopBar onHome={grid} back title={GAME[spec.type].vi} />
+      <TopBar onHome={grid} back title={GAME[spec.type].name} />
       <main className="content">
         {won ? (
           <>
@@ -119,14 +119,14 @@ export function Play({ onHome }: { onHome: () => void }) {
               <div className="pr-done-card" style={{ '--face': spec.tone[0], '--edge': spec.tone[1], '--ink2': spec.tone[2] } as React.CSSProperties}>
                 <span className="pr-ico"><Icon name={GAME[spec.type].icon} size={54} /></span>
                 <h2>Hooray!</h2>
-                <p>Bé chơi xong trò {GAME[spec.type].vi} rồi.</p>
+                <p>You finished {GAME[spec.type].name}!</p>
                 <div className="pr-done-btns">
-                  <Btn size="lg" icon="replay" pulse data-again="" onClick={() => start(spec)}>Chơi nữa</Btn>
-                  <Btn size="lg" tone="paper" icon="dice" data-other="" onClick={grid}>Trò khác</Btn>
+                  <Btn size="lg" icon="replay" pulse data-again="" onClick={() => start(spec)}>Again</Btn>
+                  <Btn size="lg" tone="paper" icon="dice" data-other="" onClick={grid}>New game</Btn>
                 </div>
               </div>
             </div>
-            <Coach mood="cheer">Vui quá! Bé muốn chơi nữa hay chọn trò khác nào?</Coach>
+            <Coach mood="cheer">So much fun! Play again, or pick a new game?</Coach>
           </>
         ) : (
           <Game key={k} items={items} pool={ITEMS} act={act} level={LEVEL} onDone={finished} miss={miss} />

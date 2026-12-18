@@ -40,7 +40,7 @@ export function KidFigure({ action = 'idle', actionKey, still, glow, glowTone, z
   const good = import.meta.env.DEV && target ? spotsOf(target)[0] : null
   const bad = import.meta.env.DEV && target ? spotsOf(['nose', 'tummy', 'feet'].find((p) => !accepts(target, p) && !accepts(p, target))!)[0] : null
   return (
-    <svg viewBox={box} className={className} onClick={tap} role="img" aria-label={label ?? 'Bạn nhỏ'} style={{ overflow: zoom && !onPart && !children ? 'hidden' : 'visible', cursor: onPart ? 'pointer' : undefined }}>
+    <svg viewBox={box} className={className} onClick={tap} role="img" aria-label={label ?? 'Your friend'} style={{ overflow: zoom && !onPart && !children ? 'hidden' : 'visible', cursor: onPart ? 'pointer' : undefined }}>
       <Rig animator={d.animate} action={action} actionKey={actionKey} fixedT={still}>
         <d.Art />
       </Rig>

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Art } from '../components/Art'
 import { Coach, Icon, type Mood } from '../components/ui'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { E, RoundDots, type StepProps, options, reward, shuffle, tag, useAlive, wait } from './shared'
 
 /* "Peekaboo!" Three friends pop up from behind the bushes; the child taps the one Foxy names.
@@ -25,7 +25,7 @@ export function Peekaboo({ items, pool, act, onDone, miss }: StepProps) {
 
   useEffect(() => {
     setWrong([]); setWon(false); sfx.pop()
-    play(r === 0 && vi('peekaboo'), r === 0 && 'e_peekaboo', cue)
+    play(r === 0 && how('peekaboo'), r === 0 && 'e_peekaboo', cue)
   }, [r]) // eslint-disable-line
 
   const choose = async (o: typeof it) => {
@@ -40,7 +40,7 @@ export function Peekaboo({ items, pool, act, onDone, miss }: StepProps) {
       else onDone()
     } else {
       setWrong((w) => [...w, o.id]); sfx.bad(); miss()
-      await play(o.clip.w, vi('wrong'), cue)
+      await play(o.clip.w, how('wrong'), cue)
     }
   }
   const mood: Mood = won ? 'cheer' : wrong.length ? 'oops' : 'idle'
@@ -60,7 +60,7 @@ export function Peekaboo({ items, pool, act, onDone, miss }: StepProps) {
               const hit = won && o.id === it.id
               const out = wrong.includes(o.id) || (won && !hit)
               return (
-                <button key={o.id} type="button" {...tag(o.id === it.id)} className={`peek ${hit ? 'right' : ''} ${out ? 'down' : ''}`} style={{ animationDelay: `${k * 0.12}s` }} onClick={() => choose(o)} aria-label={`Bạn thứ ${k + 1}`}>
+                <button key={o.id} type="button" {...tag(o.id === it.id)} className={`peek ${hit ? 'right' : ''} ${out ? 'down' : ''}`} style={{ animationDelay: `${k * 0.12}s` }} onClick={() => choose(o)} aria-label={`Friend ${k + 1}`}>
                   <span className="peek-who" style={{ animationDelay: `${k * 0.12}s` }}>
                     <Art art={o.art} action={hit && o.art.k === 'animal' ? 'cheer' : undefined} />
                   </span>
@@ -73,9 +73,9 @@ export function Peekaboo({ items, pool, act, onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={mood} onTap={() => play(cue)}>
-        {won ? <><E>Peekaboo!</E> Đúng rồi: <E>{it.en}</E>!</>
-          : last ? <>Đó là <E>{last.en}</E>. Bé nghe lại rồi tìm tiếp nhé!</>
-            : <>Ú òa! Nghe kỹ nhé: <E>{it.prompt}</E> Chạm vào đúng bạn sau bụi cây.</>}
+        {won ? <><E>Peekaboo!</E> Yes: <E>{it.en}</E>!</>
+          : last ? <>That one is <E>{last.en}</E>. Listen and look again!</>
+            : <>Peekaboo! Listen: <E>{it.prompt}</E> Tap the right one behind the bush.</>}
       </Coach>
     </>
   )

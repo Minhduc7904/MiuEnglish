@@ -1,10 +1,9 @@
 import { useSyncExternalStore } from 'react'
 import { music } from './music'
-import { getState } from './store'
 
 /* Pre-recorded voice clips in /audio:
    w_ word · s_ sentence · n_ animal noise · f_ "Find the…" · y_ praise · m_ movement · act_ command · ss_ "Simon says…"
-   show_/fingers_/pop_/hm_ numbers games · part_/where_/touch_ body · robot_ build · x_ "…three times!" · ing_ "He is jumping." · num_ numbers · song_ chant · e_/q_ Foxy (English) · vi_ Foxy (Vietnamese) */
+   show_/fingers_/pop_/hm_ numbers games · part_/where_/touch_ body · robot_ build · x_ "…three times!" · ing_ "He is jumping." · num_ numbers · song_ chant · e_/q_ Foxy · how_ Foxy tells how to play */
 import INDEX from './audioIndex.json'
 
 /* The clips are stored in a few pack files (see tools/pack_audio.mjs); each clip is cut out of its pack on first use. */
@@ -92,9 +91,9 @@ export async function play(...names: Clip[]) {
   return t === token
 }
 export function stop() { token++; cut(); setClip(null); music.duck(false) }
-/** Vietnamese guidance clip, or nothing when parents switched it off. */
-export const vi = (name: string): Clip => (getState().viVoice ? `vi_${name}` : null)
+/** Foxy's how-to-play line for a game (simple English). */
+export const how = (name: string): Clip => `how_${name}`
 export const useClip = () => useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => clip)
-export const isFoxy = (c: string | null) => !!c && /^(vi|e|f|y|m|ss|x|q|song|show|fingers|pop|hm|where|touch|robot|paint|wc|mix|catch|feed|home|put|puton|isit|go)_/.test(c)
+export const isFoxy = (c: string | null) => !!c && /^(how|e|f|y|m|ss|x|q|song|show|fingers|pop|hm|where|touch|robot|paint|wc|mix|train|feed|home|put|puton|isit|go)_/.test(c)
 
 export { sfx } from './music'

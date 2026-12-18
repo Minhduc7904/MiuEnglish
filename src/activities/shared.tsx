@@ -27,7 +27,7 @@ export type StepProps = {
 }
 
 /** Pairs that look alike on screen and must never be offered together. */
-const ALIKE = [['act_up', 'act_down'], ['act_sit', 'act_stand'], ['act_sleep', 'act_wake'], ['act_run', 'act_walk', 'act_march'], ['act_dance', 'act_wiggle'], ['act_jump', 'act_hop'], ['vb_run', 'vb_walk'], ['vb_bike', 'vb_unicycle'], ['vb_bath', 'vb_wash']]
+const ALIKE = [['act_up', 'act_down'], ['act_sit', 'act_stand'], ['act_sleep', 'act_wake'], ['act_run', 'act_walk', 'act_march'], ['act_dance', 'act_wiggle'], ['act_jump', 'act_hop'], ['vb_run', 'vb_walk'], ['vb_bike', 'vb_unicycle'], ['vb_bath', 'vb_wash'], ['vb_jump', 'vb_jumprope'], ['vb_milk', 'vb_medicine'], ['vb_baseball', 'vb_golf'], ['vb_draw', 'vb_photo'], ['vb_kite', 'vb_fly']]
 export const alike = (a: string, b: string) => ALIKE.some((g) => g.includes(a) && g.includes(b))
 /** the target plus n wrong options from the same topic */
 export function options(target: Item, pool: Item[], n = 2, ok: (i: Item) => boolean = () => true) {
@@ -60,7 +60,7 @@ export const Stub = ({ name, items, onDone }: StepProps & { name: string }) => (
   <div className="find"><button type="button" className="prompt" data-correct="" onClick={onDone}><span><b>{name}</b> · {items.length} words · tap to finish</span></button></div>
 )
 export const RoundDots = ({ n, at, won, onStage }: { n: number; at: number; won?: boolean; onStage?: boolean }) => (
-  <div className={`round-dots ${onStage ? 'on-stage' : ''}`} aria-label={`Câu ${at + 1} trên ${n}`}>
+  <div className={`round-dots ${onStage ? 'on-stage' : ''}`} aria-label={`Round ${at + 1} of ${n}`}>
     {Array.from({ length: n }, (_, k) => <i key={k} className={k < at || (k === at && won) ? 'ok' : k === at ? 'now' : ''} />)}
   </div>
 )

@@ -5,8 +5,9 @@ import { Rig } from '../rig/Rig'
 import { useKid } from '../components/Art'
 import { SongSound } from '../components/YouTube'
 import { Btn, Coach, Icon } from '../components/ui'
+import { SONG_CUES } from '../content/songCues'
 import { type Song as SongData, SONGS, layout, videoOnly } from '../content/songs'
-import { play, sfx, stop, vi } from '../lib/audio'
+import { play, sfx, stop, how } from '../lib/audio'
 import { type SongRun, music, startSong } from '../lib/music'
 import { actions } from '../lib/store'
 import { Stage } from '../scenes/Stage'
@@ -117,12 +118,12 @@ function NeedNet({ song, onDone, onVideo }: { song: SongData; onDone: () => void
   const back = useRef(onVideo)
   back.current = onVideo
   useEffect(() => {
-    play(vi('need_net'))
+    play(how('need_net'))
     const on = () => { if (canVideo(song)) back.current() }
     window.addEventListener('online', on)
     return () => window.removeEventListener('online', on)
   }, [song])
-  const retry = () => { if (canVideo(song)) onVideo(); else { setTried(true); play(vi('need_net')) } }
+  const retry = () => { if (canVideo(song)) onVideo(); else { setTried(true); play(how('need_net')) } }
   return (
     <>
       <div className="move">
@@ -130,15 +131,15 @@ function NeedNet({ song, onDone, onVideo }: { song: SongData; onDone: () => void
           <Scene song={song} action="idle" live={false} done={false} />
           <div className="lyrics" aria-live="polite">
             <small><Icon name="note" size={18} /> {song.title}</small>
-            <p className="nonet-msg">Bài hát này cần có mạng</p>
+            <p className="nonet-msg">This song needs the internet</p>
           </div>
           <div className="move-ctl two">
-            <Btn icon="replay" onClick={retry}>Thử lại</Btn>
-            <Btn tone={tried ? 'leaf' : 'paper'} icon="right" pulse={tried} onClick={onDone}>Bỏ qua</Btn>
+            <Btn icon="replay" onClick={retry}>Try again</Btn>
+            <Btn tone={tried ? 'leaf' : 'paper'} icon="right" pulse={tried} onClick={onDone}>Skip</Btn>
           </div>
         </div>
       </div>
-      <Coach mood="oops">Bài này <E>cần có mạng</E>. Bé nhờ ba mẹ bật mạng giúp nhé!</Coach>
+      <Coach mood="oops">This song <E>needs the internet</E>. Ask Mom or Dad for help!</Coach>
     </>
   )
 }
@@ -146,36 +147,59 @@ function VideoSong({ song, corner, onDone, onKaraoke }: { song: SongData; corner
   const [playing, setPlaying] = useState(false)
   const [ended, setEnded] = useState(false)
   const [take, setTake] = useState(0) // "sing again" brings a fresh player, so the next tap starts it from the top
-  useEffect(() => { music.hold(true); play('e_sing', vi('song')); return () => music.hold(false) }, [])
+  useEffect(() => { music.hold(true); play('e_sing', how('song')); return () => music.hold(false) }, [])
   const onState = (st: number) => {
+    clock.current = { ...clock.current, at: performance.now(), run: st === 1 }
     if (st === 1) { stop(); setPlaying(true); setEnded(false) }
     if (st === 2) setPlaying(false)
-    if (st === 0) { setPlaying(false); setEnded(true); sfx.win(); actions.addStars(3) }
+    if (st === 0) { setPlaying(false); setEnded(true); setCue(-1); sfx.win(); actions.addStars(3) }
   }
+  /* The dance follows the words: the song's cues say what the companion does from which second of the recording.
+     The player reports where it is a few times a second; in between the clock runs on by itself (never more than a
+     second past the last report, so a stalled player stalls the dance too). */
+  const cues = SONG_CUES[song.id]
+  const clock = useRef({ base: 0, at: 0, run: false })
+  const [cue, setCue] = useState(-1)
+  useEffect(() => {
+    if (!cues || !playing) return
+    const id = setInterval(() => {
+      const c = clock.current
+      const t = c.base + (c.run ? Math.min((performance.now() - c.at) / 1000, 1) : 0)
+      let k = -1
+      while (k + 1 < cues.length && cues[k + 1][0] <= t) k++
+      setCue(k)
+    }, 60)
+    return () => clearInterval(id)
+  }, [cues, playing])
+  const onTime = (t: number) => { clock.current = { base: t, at: performance.now(), run: clock.current.run } }
   const cast = typeof song.cast === 'object' ? song.cast : undefined
-  const action = ended ? 'cheer' : playing ? cast?.action ?? 'dance' : 'idle'
+  const own = cast?.action ?? 'dance'
+  const now = playing && cues && cue >= 0 ? cues[cue][1] : ''
+  const action = ended ? 'cheer' : playing ? now || own : 'idle'
+  // Five Little Monkeys: "bed:<monkeys on the bed>:<what they do>[:fallen]"
+  const bed = now.startsWith('bed:') ? now.split(':') : null
   return (
     <>
       <div className="move">
-        <div className="scene-card wide sung">
+        <div className="scene-card wide sung" {...(import.meta.env.DEV ? { 'data-cue': action } : {})}>
           {song.cast === 'monkeys'
-            ? <Stage animal="monkey" scene="playground" k={1.2} className="stage" label={song.title} custom={<MonkeyBed n={5} action={playing ? 'jump' : 'idle'} fallen={false} />} />
-            : <Scene song={song} action={action} live={playing} done={ended} />}
+            ? <Stage animal="monkey" scene="playground" k={1.2} className="stage" label={song.title} custom={<MonkeyBed n={bed ? Number(bed[1]) : 5} action={!playing ? 'idle' : bed ? bed[2] : 'jump'} fallen={!!bed?.[3]} />} />
+            : <Scene song={song} action={action} actionKey={cue} live={playing} done={ended} />}
           <div className="lyrics" aria-live="off">
             <small><Icon name="note" size={18} /> {song.title}</small>
-            <p className={playing ? 'sung' : ''}>{ended ? 'Hooray!' : playing ? 'Sing along!' : 'Ready to sing?'}</p>
+            <p className={playing ? 'sung' : ''}>{ended ? 'Hooray!' : !playing ? 'Ready to sing?' : now.startsWith('touch:') ? now.slice(6) : 'Sing along!'}</p>
           </div>
-          {!playing && !ended && <div className="tap-cta" aria-hidden><Btn size="lg" icon="note" pulse tabIndex={-1}>Hát nào!</Btn></div>}
-          <SongSound key={take} armed={!playing && !ended} id={song.video!} title={`Hát bài ${song.title}`} onState={onState} />
+          {!playing && !ended && <div className="tap-cta" aria-hidden><Btn size="lg" icon="note" pulse tabIndex={-1}>Sing!</Btn></div>}
+          <SongSound key={take} armed={!playing && !ended} id={song.video!} title={`Sing ${song.title}`} onState={onState} onTime={cues ? onTime : undefined} />
           <div className={`move-ctl ${playing ? 'side' : 'two'}`}>
             {!playing && !ended && onKaraoke && <Btn tone="paper" icon="note" onClick={onKaraoke}>Karaoke</Btn>}
-            {ended && corner && <Btn tone="paper" icon="replay" onClick={() => { setEnded(false); setTake(take + 1) }}>Hát lại</Btn>}
-            <Btn tone={ended ? 'leaf' : 'paper'} size={ended ? 'lg' : undefined} icon={ended ? (corner ? 'note' : 'check') : 'right'} pulse={ended} onClick={onDone}>{ended ? (corner ? 'Bài khác' : 'Xong rồi!') : corner ? 'Bài khác' : 'Bỏ qua'}</Btn>
+            {ended && corner && <Btn tone="paper" icon="replay" onClick={() => { setEnded(false); setTake(take + 1) }}>Again</Btn>}
+            <Btn tone={ended ? 'leaf' : 'paper'} size={ended ? 'lg' : undefined} icon={ended ? (corner ? 'note' : 'check') : 'right'} pulse={ended} onClick={onDone}>{ended ? (corner ? 'New song' : 'Done!') : corner ? 'New song' : 'Skip'}</Btn>
           </div>
         </div>
       </div>
       <Coach mood={ended ? 'cheer' : 'idle'}>
-        {ended ? <>Bé hát hay quá! <E>Hooray!</E></> : playing ? <>Hát theo và <E>nhảy</E> cùng bạn nào!</> : <>Mình cùng hát bài <E>{song.title}</E> nhé. Bấm <E>Hát nào!</E></>}
+        {ended ? <>Lovely singing! <E>Hooray!</E></> : playing ? <>Sing along and <E>{cues ? 'do the actions' : 'dance'}</E> with your friend!</> : <>Let's sing <E>{song.title}</E>. Tap <E>Sing!</E></>}
       </Coach>
     </>
   )
@@ -188,7 +212,7 @@ function Karaoke({ act, onDone, onVideo, corner }: SongProps & { onVideo?: () =>
   const [hit, setHit] = useState<{ a: string; k: number } | null>(null)
   const run = useRef<SongRun | null>(null)
   const end = () => { run.current?.stop(); run.current = null }
-  useEffect(() => { play('e_sing', vi('song')); return () => { end(); music.hold(false) } }, [])
+  useEffect(() => { play('e_sing', how('song')); return () => { end(); music.hold(false) } }, [])
 
   const singing = li >= 0 && li < song.lines.length
   // one clock for everything: each frame asks the music where it is, and the words and actions follow
@@ -245,12 +269,12 @@ function Karaoke({ act, onDone, onVideo, corner }: SongProps & { onVideo?: () =>
           </div>
           <div className={`move-ctl ${singing ? 'side' : 'two'}`}>
             {li < 0 && onVideo && <Btn tone="paper" icon="play" onClick={onVideo}>Video</Btn>}
-            {li < 0 && <Btn size="lg" icon="note" pulse onClick={start}>Hát nào!</Btn>}
-            {singing && <Btn tone="paper" icon="right" onClick={() => { end(); stop(); music.hold(false); onDone() }}>Bỏ qua</Btn>}
+            {li < 0 && <Btn size="lg" icon="note" pulse onClick={start}>Sing!</Btn>}
+            {singing && <Btn tone="paper" icon="right" onClick={() => { end(); stop(); music.hold(false); onDone() }}>Skip</Btn>}
             {done && (
               <>
-                <Btn tone="paper" icon="replay" onClick={start}>Hát lại</Btn>
-                <Btn tone="leaf" size="lg" icon={corner ? 'note' : 'check'} pulse onClick={onDone}>{corner ? 'Bài khác' : 'Xong rồi!'}</Btn>
+                <Btn tone="paper" icon="replay" onClick={start}>Again</Btn>
+                <Btn tone="leaf" size="lg" icon={corner ? 'note' : 'check'} pulse onClick={onDone}>{corner ? 'New song' : 'Done!'}</Btn>
               </>
             )}
           </div>
@@ -258,7 +282,7 @@ function Karaoke({ act, onDone, onVideo, corner }: SongProps & { onVideo?: () =>
         </div>
       </div>
       <Coach mood={done ? 'cheer' : 'idle'}>
-        {done ? <>Bé hát hay quá! <E>Hooray!</E></> : singing ? <>Hát theo và <E>làm động tác</E> cùng bạn nào!</> : <>Mình cùng hát bài <E>{song.title}</E> nhé. Bấm <E>Hát nào!</E></>}
+        {done ? <>Lovely singing! <E>Hooray!</E></> : singing ? <>Sing along and <E>do the moves</E> with your friend!</> : <>Let's sing <E>{song.title}</E>. Tap <E>Sing!</E></>}
       </Coach>
     </>
   )

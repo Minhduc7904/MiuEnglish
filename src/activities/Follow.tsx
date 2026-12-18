@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { CHARS } from '../characters'
 import { tileTone } from '../characters/props'
 import { Coach, Icon, type Mood } from '../components/ui'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { Rig } from '../rig/Rig'
 import { lerp, seg } from '../rig/core'
 import { E, type StepProps, mark, reward, shuffle, useAlive, wait } from './shared'
@@ -30,7 +30,7 @@ export function Follow({ items, onDone, miss }: StepProps) {
   const d = CHARS.frog
   const done = at === seq.length
   const next = seq[Math.min(at, seq.length - 1)]
-  useEffect(() => { play(vi('follow'), next.clip.w); return () => cancelAnimationFrame(raf.current) }, []) // eslint-disable-line
+  useEffect(() => { play(how('follow'), next.clip.w); return () => cancelAnimationFrame(raf.current) }, []) // eslint-disable-line
 
   const leap = (to: P) => new Promise<void>((res) => {
     const from = pos.current, t0 = performance.now()
@@ -48,7 +48,7 @@ export function Follow({ items, onDone, miss }: StepProps) {
     if (busy || done || k < at) return
     if (k !== at) {
       setBad(k); sfx.bad(); miss()
-      play(seq[k].clip.w, vi('wrong'), next.clip.w)
+      play(seq[k].clip.w, how('wrong'), next.clip.w)
       return
     }
     setBusy(true); setBad(-1); sfx.tap()
@@ -70,7 +70,7 @@ export function Follow({ items, onDone, miss }: StepProps) {
     <>
       <div className="move">
         <div className="scene-card wide">
-          <svg viewBox={`0 0 ${L.w} ${L.h}`} preserveAspectRatio="xMidYMid meet" className="stage pond-board" role="img" aria-label="Đường số trên ao">
+          <svg viewBox={`0 0 ${L.w} ${L.h}`} preserveAspectRatio="xMidYMid meet" className="stage pond-board" role="img" aria-label="Number path on the pond">
             <defs><linearGradient id="pondw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8fdcf2" /><stop offset="1" stopColor="#3fa9dc" /></linearGradient></defs>
             <rect x={-800} y={-400} width={L.w + 1600} height={L.h + 800} fill="url(#pondw)" />
             <path d="M-800 -400 h2400 v486 h-400 q-120 34 -260 10 t-270 6 t-270 -8 t-270 8 t-270 -6 t-260 -4 h-400z" fill="#8fdf74" /><path d="M-800 80 h400 M-400 82 q130 26 260 4 t270 -8 t270 16 t270 -6 t270 -6 t260 -8 h400" fill="none" stroke="#5cbf4f" strokeWidth={8} strokeLinecap="round" />
@@ -100,9 +100,9 @@ export function Follow({ items, onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={mood} onTap={() => play(next.clip.w)}>
-        {done ? <><E>Hooray!</E> Bạn ếch đã qua ao rồi!</>
-          : bad >= 0 ? <>Chưa đúng lá sen. Bé nghe lại: <E>{next.en}</E></>
-            : <>Giúp bạn ếch nhảy theo thứ tự nhé! Chạm vào lá sen có số <E>{next.en}</E>.</>}
+        {done ? <><E>Hooray!</E> The frog crossed the pond!</>
+          : bad >= 0 ? <>Not that lily pad. Listen again: <E>{next.en}</E></>
+            : <>Help the frog jump in order! Tap the lily pad with number <E>{next.en}</E>.</>}
       </Coach>
     </>
   )

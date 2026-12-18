@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Art } from '../components/Art'
 import { Coach, Icon, type Mood } from '../components/ui'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { E, RoundDots, type StepProps, options, reward, shuffle, tag, useAlive, wait } from './shared'
 
 /* "What is it?" One big picture, three word cards. For a child who is starting to read: every card has its own
@@ -20,7 +20,7 @@ export function ReadPick({ items, pool, act, onDone, miss }: StepProps) {
 
   useEffect(() => {
     setWrong([]); setWon(false); setHeard(null)
-    play(r === 0 && vi('readpick'), 'q_what')
+    play(r === 0 && how('readpick'), 'q_what')
   }, [r]) // eslint-disable-line
 
   const hear = (o: typeof it) => { if (won) return; sfx.tap(); setHeard(o.id); play(o.clip.w) }
@@ -36,7 +36,7 @@ export function ReadPick({ items, pool, act, onDone, miss }: StepProps) {
       else onDone()
     } else {
       setWrong((w) => [...w, o.id]); setHeard(null); sfx.bad(); miss()
-      await play(o.clip.w, vi('wrong'), 'q_what')
+      await play(o.clip.w, how('wrong'), 'q_what')
     }
   }
   const mood: Mood = won ? 'cheer' : wrong.length ? 'oops' : 'idle'
@@ -62,10 +62,10 @@ export function ReadPick({ items, pool, act, onDone, miss }: StepProps) {
             const bad = wrong.includes(o.id)
             return (
               <div key={o.id} className={`rp-word ${hit ? 'right' : ''} ${bad ? 'wrong' : ''} ${won && !hit ? 'fade' : ''} ${heard === o.id ? 'heard' : ''}`}>
-                <button type="button" className="rp-say" onClick={() => hear(o)} aria-label={`Nghe đọc chữ ${o.en}`}>
+                <button type="button" className="rp-say" onClick={() => hear(o)} aria-label={`Listen: ${o.en}`}>
                   <Icon name="speaker" size={26} />
                 </button>
-                <button type="button" className="rp-pick" {...tag(o.id === it.id)} onClick={() => choose(o)} aria-label={`Chọn chữ ${o.en}`}>
+                <button type="button" className="rp-pick" {...tag(o.id === it.id)} onClick={() => choose(o)} aria-label={`Pick: ${o.en}`}>
                   <b className={size(o.en)}>{o.en}</b>
                   {hit && <span className="rp-ok"><Icon name="check" size={26} /></span>}
                 </button>
@@ -75,9 +75,9 @@ export function ReadPick({ items, pool, act, onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={mood} onTap={() => play('q_what')}>
-        {won ? <><E>Yes!</E> Đây là chữ <E>{it.en}</E>.</>
-          : last ? <>Chữ đó đọc là <E>{last.en}</E>. Bé thử chữ khác nhé!</>
-            : <>Bé nhìn hình rồi chọn đúng chữ. Chạm cái loa để nghe đọc.</>}
+        {won ? <><E>Yes!</E> This word is <E>{it.en}</E>.</>
+          : last ? <>That word is <E>{last.en}</E>. Try a new word!</>
+            : <>Look at the picture. Tap the right word. Tap the speaker to hear it.</>}
       </Coach>
     </>
   )

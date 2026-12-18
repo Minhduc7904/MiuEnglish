@@ -4,7 +4,7 @@ import { Shine, stroke } from '../characters/parts'
 import { Coach, Icon, type Mood } from '../components/ui'
 import { COLORS, MIXES, edgeOf } from '../content/topics/colors'
 import type { Item } from '../content/types'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { E, RoundDots, type StepProps, reward, shuffle, tag, useAlive, wait } from './shared'
 
 /* "What do red and yellow make?" Two pots pour into the bowl; the child picks the colour that comes out
@@ -29,7 +29,7 @@ export function MixColor({ onDone, miss }: StepProps) {
 
   useEffect(() => {
     setWrong([]); setWon(false)
-    play(r === 0 && vi('mixcolor'), cue)
+    play(r === 0 && how('mixcolor'), cue)
   }, [r]) // eslint-disable-line
 
   const choose = async (o: Item) => {
@@ -44,7 +44,7 @@ export function MixColor({ onDone, miss }: StepProps) {
       else onDone()
     } else {
       setWrong((w) => [...w, o.id]); sfx.bad(); miss()
-      await play(o.clip.w, vi('wrong'), cue)
+      await play(o.clip.w, how('wrong'), cue)
     }
   }
   const mood: Mood = won ? 'cheer' : wrong.length ? 'oops' : 'idle'
@@ -94,7 +94,7 @@ export function MixColor({ onDone, miss }: StepProps) {
           </div>
           <div className="mix-opts">
             {q.opts.map((o) => (
-              <button key={`${r}-${o.id}`} type="button" {...tag(o.id === it.id)} className={`pnt-pot ${won && o.id === it.id ? 'right' : ''} ${wrong.includes(o.id) ? 'wrong' : ''} ${won && o.id !== it.id ? 'fade' : ''}`} onClick={() => choose(o)} aria-label={`Hũ sơn ${o.vi}`}>
+              <button key={`${r}-${o.id}`} type="button" {...tag(o.id === it.id)} className={`pnt-pot ${won && o.id === it.id ? 'right' : ''} ${wrong.includes(o.id) ? 'wrong' : ''} ${won && o.id !== it.id ? 'fade' : ''}`} onClick={() => choose(o)} aria-label={`${o.en} paint`}>
                 <ThingSvg id="pot" color={o.color} />
                 {wrong.includes(o.id) && <span className="tag">{o.en}</span>}
               </button>
@@ -103,9 +103,9 @@ export function MixColor({ onDone, miss }: StepProps) {
         </div>
       </div>
       <Coach mood={mood} onTap={() => play(cue)}>
-        {won ? <><E>Wow!</E> <E>{q.a.en}</E> trộn với <E>{q.b.en}</E> ra <E>{it.en}</E> ({it.vi})!</>
-          : last ? <>Đó là <E>{last.en}</E>. Bé đoán lại xem trộn ra màu gì nhé!</>
-            : <>Trộn <E>{q.a.en}</E> với <E>{q.b.en}</E> thì ra màu gì nhỉ? Bé chạm vào hũ sơn đúng màu nhé.</>}
+        {won ? <><E>Wow!</E> <E>{q.a.en}</E> and <E>{q.b.en}</E> make <E>{it.en}</E>!</>
+          : last ? <>That is <E>{last.en}</E>. Try again!</>
+            : <>What do <E>{q.a.en}</E> and <E>{q.b.en}</E> make? Tap the right paint pot.</>}
       </Coach>
     </>
   )

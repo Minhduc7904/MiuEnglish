@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useKid } from '../components/Art'
 import { Btn, Coach, Icon } from '../components/ui'
 import { SongSound, type YouTubeHandle } from '../components/YouTube'
-import { play, sfx, stop, vi } from '../lib/audio'
+import { play, sfx, stop, how } from '../lib/audio'
 import { SONGS, layout } from '../content/songs'
 import { type SongRun, music, startSong } from '../lib/music'
 import { actions } from '../lib/store'
@@ -32,7 +32,7 @@ function VideoFreeze({ onDone }: StepProps) {
   const ph = useRef(phase)
   ph.current = phase
   const timer = useRef(0)
-  useEffect(() => { music.hold(true); play(vi('freeze')); return () => { clearTimeout(timer.current); music.hold(false) } }, [])
+  useEffect(() => { music.hold(true); play(how('freeze')); return () => { clearTimeout(timer.current); music.hold(false) } }, [])
   const onState = (st: number) => {
     if (st === 0) { yt.current?.restart(); return }
     if (st === 1 && ph.current === 'wait') {
@@ -66,26 +66,26 @@ function VideoFreeze({ onDone }: StepProps) {
             <span>{frozen ? 'Freeze!' : phase === 'dance' ? <>Dance! <small className="tune">{SUNG.title}</small></> : 'Freeze dance'}</span>
           </div>
           {phase === 'wait' && <div className="tap-cta" aria-hidden><Btn size="lg" icon="play" pulse tabIndex={-1}>Go!</Btn></div>}
-          <SongSound ref={yt} armed={phase === 'wait'} id={SUNG.video!} title="Bật nhạc để nhảy" onState={onState} />
+          <SongSound ref={yt} armed={phase === 'wait'} id={SUNG.video!} title="Play the music to dance" onState={onState} />
           <div className="move-ctl two">
             {phase === 'freeze' && (
-              <button type="button" className="snowflake" onClick={froze} aria-label="Bé đã đứng im">
+              <button type="button" className="snowflake" onClick={froze} aria-label="I am frozen">
                 <svg viewBox="0 0 80 80" aria-hidden><circle cx={40} cy={40} r={36} className="ring-bg" /><circle cx={40} cy={40} r={36} className="ring melt" style={{ animationDuration: `${FREEZE_MS}ms` }} /></svg>
                 <Icon name="snow" size={54} />
               </button>
             )}
-            {(phase === 'ok' || phase === 'late') && <Btn tone="leaf" size="lg" icon={r + 1 < ROUNDS ? 'note' : 'check'} pulse onClick={next}>{r + 1 < ROUNDS ? 'Nhảy tiếp!' : 'Xong rồi!'}</Btn>}
-            {phase === 'wait' && <Btn tone="paper" icon="right" onClick={onDone}>Bỏ qua</Btn>}
+            {(phase === 'ok' || phase === 'late') && <Btn tone="leaf" size="lg" icon={r + 1 < ROUNDS ? 'note' : 'check'} pulse onClick={next}>{r + 1 < ROUNDS ? 'Dance!' : 'Done!'}</Btn>}
+            {phase === 'wait' && <Btn tone="paper" icon="right" onClick={onDone}>Skip</Btn>}
           </div>
           <RoundDots n={ROUNDS} at={r} won={phase === 'ok' || phase === 'late'} onStage />
         </div>
       </div>
       <Coach mood={phase === 'ok' ? 'cheer' : 'idle'}>
-        {phase === 'wait' ? <>Bấm <E>Go!</E> để bật nhạc rồi <E>nhảy</E> nào! Nhạc dừng thì <E>đứng im như tượng</E> nhé.</>
-          : phase === 'dance' ? <><E>Dance!</E> Vừa hát vừa nhảy cùng bạn nào!</>
-            : phase === 'freeze' ? <><E>Freeze!</E> Đứng im, rồi chạm vào bông tuyết!</>
-              : phase === 'ok' ? <>Bé đứng im giỏi quá! <E>Great job!</E></>
-                : <>Lần sau nhạc dừng, bé nhớ đứng im thật nhanh nhé!</>}
+        {phase === 'wait' ? <>Tap <E>Go!</E> and <E>dance</E> to the music! Music stops? <E>Freeze!</E></>
+          : phase === 'dance' ? <><E>Dance!</E> Sing and dance with your friend!</>
+            : phase === 'freeze' ? <><E>Freeze!</E> Stay still, then tap the snowflake!</>
+              : phase === 'ok' ? <>You froze so well! <E>Great job!</E></>
+                : <>Next time the music stops, freeze fast!</>}
       </Coach>
     </>
   )
@@ -105,7 +105,7 @@ function TuneFreeze({ onDone }: StepProps) {
     from.current = (TUNE_MAP.lines.findIndex((l) => p < l.end) + 1) % TUNE_MAP.lines.length
     r.stop(); run.current = null
   }
-  useEffect(() => { play(vi('freeze')); return () => { clearTimeout(timer.current); cut(); music.hold(false) } }, [])
+  useEffect(() => { play(how('freeze')); return () => { clearTimeout(timer.current); cut(); music.hold(false) } }, [])
 
   const dance = () => {
     music.hold(true); cut()
@@ -143,22 +143,22 @@ function TuneFreeze({ onDone }: StepProps) {
           <div className="move-ctl two">
             {phase === 'ready' && <Btn size="lg" icon="play" pulse onClick={dance}>Go!</Btn>}
             {phase === 'freeze' && (
-              <button type="button" className="snowflake" data-correct={import.meta.env.DEV ? '' : undefined} onClick={froze} aria-label="Bé đã đứng im">
+              <button type="button" className="snowflake" data-correct={import.meta.env.DEV ? '' : undefined} onClick={froze} aria-label="I am frozen">
                 <svg viewBox="0 0 80 80" aria-hidden><circle cx={40} cy={40} r={36} className="ring-bg" /><circle cx={40} cy={40} r={36} className="ring melt" style={{ animationDuration: `${FREEZE_MS}ms` }} /></svg>
                 <Icon name="snow" size={54} />
               </button>
             )}
-            {(phase === 'ok' || phase === 'late') && <Btn tone="leaf" size="lg" icon={r + 1 < ROUNDS ? 'note' : 'check'} pulse onClick={next}>{r + 1 < ROUNDS ? 'Nhảy tiếp!' : 'Xong rồi!'}</Btn>}
+            {(phase === 'ok' || phase === 'late') && <Btn tone="leaf" size="lg" icon={r + 1 < ROUNDS ? 'note' : 'check'} pulse onClick={next}>{r + 1 < ROUNDS ? 'Dance!' : 'Done!'}</Btn>}
           </div>
           <RoundDots n={ROUNDS} at={r} won={phase === 'ok' || phase === 'late'} onStage />
         </div>
       </div>
       <Coach mood={phase === 'ok' ? 'cheer' : 'idle'}>
-        {phase === 'ready' ? <>Nhạc bật thì bé <E>nhảy</E>. Nhạc tắt thì <E>đứng im như tượng</E> rồi chạm bông tuyết nhé!</>
-          : phase === 'dance' ? <><E>Dance!</E> Đứng dậy nhảy cùng bạn nào!</>
-            : phase === 'freeze' ? <><E>Freeze!</E> Đứng im, rồi chạm vào bông tuyết!</>
-              : phase === 'ok' ? <>Bé đứng im giỏi quá! <E>Great job!</E></>
-                : <>Lần sau nhạc tắt, bé nhớ đứng im thật nhanh nhé!</>}
+        {phase === 'ready' ? <>Music on, you <E>dance</E>. Music off, you <E>freeze</E>, then tap the snowflake!</>
+          : phase === 'dance' ? <><E>Dance!</E> Stand up and dance with your friend!</>
+            : phase === 'freeze' ? <><E>Freeze!</E> Stay still, then tap the snowflake!</>
+              : phase === 'ok' ? <>You froze so well! <E>Great job!</E></>
+                : <>Next time the music stops, freeze fast!</>}
       </Coach>
     </>
   )

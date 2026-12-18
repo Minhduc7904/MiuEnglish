@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Art } from '../components/Art'
 import { Btn, Coach, Confetti, Icon } from '../components/ui'
 import type { Island, Item, Level } from '../content/types'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { useStore } from '../lib/store'
 import { E } from './shared'
 
@@ -12,7 +12,7 @@ export function Reward({ island, level, items, fresh, perfect, onNext, onAlbum, 
   useEffect(() => {
     sfx.win()
     setTimeout(sfx.star, 900)
-    play('e_hooray', vi('star'), perfect && vi('perfect'), fresh.length > 0 && vi('sticker'))
+    play('e_hooray', how('star'), perfect && how('perfect'), fresh.length > 0 && how('sticker'))
   }, []) // eslint-disable-line
   const { done } = useStore()
   const show = (fresh.length ? fresh : items).slice(0, 8)
@@ -21,14 +21,14 @@ export function Reward({ island, level, items, fresh, perfect, onNext, onAlbum, 
       <Confetti />
       <div className="reward">
         <h2 className="title big">You did it!</h2>
-        <div className={`level-stars ${perfect ? 'perfect' : ''}`} aria-label={`Sao thứ ${level.stars} của đảo ${island.title}`}>
+        <div className={`level-stars ${perfect ? 'perfect' : ''}`} aria-label={`Star ${level.stars} of ${island.title}`}>
           {[1, 2, 3].map((n) => (
             <span key={n} className={n === level.stars ? 'on new' : done[island.levels[n - 1].id] ? 'on' : ''}><Icon name="star" size={72} /></span>
           ))}
         </div>
         <p className="sub">
-          {island.title} · sao thứ {level.stars}
-          {perfect && <span className="perfect-chip"><Icon name="sparkle" size={18} /> Hoàn hảo!</span>}
+          {island.title} · star {level.stars}
+          {perfect && <span className="perfect-chip"><Icon name="sparkle" size={18} /> Perfect!</span>}
         </p>
         <div className={`sticker-row ${show.length > 6 ? 'many' : ''}`}>
           {show.map((it) => (
@@ -39,13 +39,13 @@ export function Reward({ island, level, items, fresh, perfect, onNext, onAlbum, 
           ))}
         </div>
         <div className="row">
-          <Btn size="lg" icon="right" pulse onClick={onNext}>Tiếp tục</Btn>
+          <Btn size="lg" icon="right" pulse onClick={onNext}>Next</Btn>
           <Btn tone="paper" icon="book" onClick={onAlbum}>Album</Btn>
-          <Btn tone="paper" icon="replay" onClick={onAgain}>Chơi lại</Btn>
+          <Btn tone="paper" icon="replay" onClick={onAgain}>Again</Btn>
         </div>
       </div>
       <Coach mood="cheer">
-        {perfect ? <>Không sai lần nào: <E>hoàn hảo!</E> Bé nhận ngôi sao thứ {level.stars} rồi!</> : <>Bé nhận được <E>ngôi sao thứ {level.stars}</E> của đảo! Ngày mai Foxy sẽ nhắc bé ôn lại nhé.</>}
+        {perfect ? <>No mistakes: <E>perfect!</E> You got star {level.stars}!</> : <>You got <E>star {level.stars}</E> of this island! Come back tomorrow to play again.</>}
       </Coach>
     </>
   )

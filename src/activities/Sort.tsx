@@ -5,7 +5,7 @@ import { Coach, Icon, type Mood } from '../components/ui'
 import { ITEMS } from '../content/islands'
 import { COLORS, edgeOf } from '../content/topics/colors'
 import type { Item } from '../content/types'
-import { play, sfx, vi } from '../lib/audio'
+import { play, sfx, how } from '../lib/audio'
 import { drag } from './drag'
 import { E, RoundDots, type StepProps, reward, shuffle, tag, useAlive, wait } from './shared'
 
@@ -14,7 +14,7 @@ import { E, RoundDots, type StepProps, reward, shuffle, tag, useAlive, wait } fr
    color - what colour is the thing: three paint pots;
    wear  - when do you wear it: a hot sun or a cold snowflake. */
 type Kind = 'home' | 'color' | 'wear'
-type Bin = { id: string; en: string; vi: string; say?: string; draw: ReactNode; hex?: string }
+type Bin = { id: string; en: string; say?: string; draw: ReactNode; hex?: string }
 type Round = { it: Item; bins: Bin[]; right: string; yes: string; sentence: string; gets: Item }
 
 const fast = () => import.meta.env.DEV && location.hash.includes('fast')
@@ -100,21 +100,21 @@ const Flake = () => (
 )
 
 const HOMES: Bin[] = [
-  { id: 'farm', en: 'farm', vi: 'nông trại', draw: <Farm /> },
-  { id: 'jungle', en: 'jungle', vi: 'rừng xanh', draw: <Jungle /> },
-  { id: 'water', en: 'water', vi: 'dưới nước', draw: <Water /> },
+  { id: 'farm', en: 'farm', draw: <Farm /> },
+  { id: 'jungle', en: 'jungle', draw: <Jungle /> },
+  { id: 'water', en: 'water', draw: <Water /> },
 ]
 const HOME_CLIP = { farm: 'home_farm', jungle: 'home_jungle', water: 'home_water' }
 const HOME_EN = { farm: 'It lives on the farm.', jungle: 'It lives in the jungle.', water: 'It lives in the water.' }
 const WEARS: Bin[] = [
-  { id: 'hot', en: 'hot', vi: 'trời nóng', say: 'w_wx_hot', draw: <Sun /> },
-  { id: 'cold', en: 'cold', vi: 'trời lạnh', say: 'w_wx_cold', draw: <Flake /> },
+  { id: 'hot', en: 'hot', say: 'w_wx_hot', draw: <Sun /> },
+  { id: 'cold', en: 'cold', say: 'w_wx_cold', draw: <Flake /> },
 ]
 const WEAR_CLIP = { hot: 's_wx_hot', cold: 's_wx_cold' }
 /** colours a small child may mix up on a drawing: never offered as each other's wrong pot */
 const NEAR = [['orange', 'yellow', 'brown'], ['red', 'orange'], ['pink', 'red', 'purple'], ['white', 'grey'], ['black', 'grey'], ['blue', 'purple'], ['black', 'brown']]
 const near = (a: string, b: string) => NEAR.some((g) => g.includes(a.slice(4)) && g.includes(b.slice(4)))
-const potOf = (c: Item): Bin => ({ id: c.id, en: c.en, vi: c.vi, say: c.clip.w, hex: c.color, draw: <Pot hex={c.color!} /> })
+const potOf = (c: Item): Bin => ({ id: c.id, en: c.en, say: c.clip.w, hex: c.color, draw: <Pot hex={c.color!} /> })
 
 const uniq = (a: Item[]) => a.filter((x, i) => a.findIndex((y) => y.id === x.id) === i)
 /** n items, the new words first, spread over the groups as evenly as the words allow */
@@ -168,14 +168,14 @@ export function Sort({ items, pool, act, onDone, miss }: StepProps) {
 
   useEffect(() => {
     sfx.pop()
-    play(r === 0 && (kind === 'home' ? vi('sort_home') : kind === 'color' ? vi('sort_color') : vi('sort_wear')), it.clip.w, q)
+    play(r === 0 && (kind === 'home' ? how('sort_home') : kind === 'color' ? how('sort_color') : how('sort_wear')), it.clip.w, q)
   }, [r]) // eslint-disable-line
 
   const choose = async (b: Bin, off?: { dx: number; dy: number }) => {
     if (won || wrong.includes(b.id)) return
     if (b.id !== right) {
       setWrong((w) => [...w, b.id]); sfx.bad(); miss()
-      await play(b.say, vi('wrong'), it.clip.w, q)
+      await play(b.say, how('wrong'), it.clip.w, q)
       return
     }
     const from = itemEl.current?.getBoundingClientRect(), to = binEls.current[b.id]?.getBoundingClientRect()
@@ -227,7 +227,7 @@ export function Sort({ items, pool, act, onDone, miss }: StepProps) {
                     key={b.id} type="button" ref={(el) => { binEls.current[b.id] = el }} {...tag(b.id === right)} data-drop={b.id}
                     className={`sort-bin ${hit ? 'right' : ''} ${wrong.includes(b.id) ? 'wrong' : ''} ${won && !hit ? 'fade' : ''}`}
                     style={b.hex ? ({ '--hex': b.hex } as CSSProperties) : undefined}
-                    onClick={() => choose(b)} aria-label={b.vi}
+                    onClick={() => choose(b)} aria-label={b.en}
                   >
                     {b.draw}
                     {hit && phase === 'in' && <span className="sort-in"><Art art={it.art} action={isAnimal ? 'cheer' : undefined} /></span>}
@@ -239,12 +239,12 @@ export function Sort({ items, pool, act, onDone, miss }: StepProps) {
           </div>
         </div>
       </div>
-      <Coach mood={mood} onTap={() => play(kind === 'home' ? vi('sort_home') : kind === 'color' ? vi('sort_color') : vi('sort_wear'), it.clip.w, q)}>
-        {won ? <><E>{sentence}</E> {kind === 'home' ? <>Bạn <E>{it.en}</E> sống ở {home.vi}!</> : kind === 'color' ? <><E>{it.en}</E> có {home.vi}!</> : <><E>{it.en}</E> mặc khi {home.vi}!</>}</>
-          : last ? <>Đó là <E>{last.en}</E>, chưa đúng rồi. Bé chọn lại nhé!</>
-            : kind === 'home' ? <><E>{ASK.home}</E> Bạn <E>{it.en}</E> sống ở đâu? Bé kéo bạn ấy về đúng nhà nhé.</>
-              : kind === 'color' ? <><E>{ASK.color}</E> <E>{it.en}</E> màu gì? Bé kéo nó vào hũ sơn cùng màu nhé.</>
-                : <><E>{ASK.wear}</E> <E>{it.en}</E> mặc khi trời nóng hay trời lạnh? Bé kéo nó vào ô đúng nhé.</>}
+      <Coach mood={mood} onTap={() => play(kind === 'home' ? how('sort_home') : kind === 'color' ? how('sort_color') : how('sort_wear'), it.clip.w, q)}>
+        {won ? <><E>{sentence}</E> Yes: <E>{home.en}</E>!</>
+          : last ? <>That is <E>{last.en}</E>. Not quite. Try again!</>
+            : kind === 'home' ? <><E>{ASK.home}</E> Drag the <E>{it.en}</E> to its home.</>
+              : kind === 'color' ? <><E>{ASK.color}</E> Drag the <E>{it.en}</E> to the same color pot.</>
+                : <><E>{ASK.wear}</E> Hot day or cold day? Drag the <E>{it.en}</E> there.</>}
       </Coach>
     </>
   )

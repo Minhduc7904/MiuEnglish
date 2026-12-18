@@ -1,13 +1,15 @@
 import { Animal, CHARS, type AnimalId } from '../characters'
 import { TOUCH } from '../characters/kidParts'
 import { ACTIONS } from '../content/topics/actions'
-import { VERBS, VerbStage } from '../characters/verbs'
+import { VERBS, VerbArt, VerbFigure, VerbStage } from '../characters/verbs'
 
 const cell = { background: '#fff', borderRadius: 10, font: '11px sans-serif', textAlign: 'center' as const }
 /** Dev contact sheet (#gallery): every animal frozen at several moments of its movement. */
 export function Gallery() {
   if (location.hash === '#gallery-kid') return <KidGallery />
   if (location.hash === '#gallery-body') return <BodyGallery />
+  if (location.hash.startsWith('#gallery-verbz-')) return <VerbZoom />
+  if (location.hash.startsWith('#gallery-verb1-')) return <VerbOne />
   if (location.hash.startsWith('#gallery-verbs')) return <VerbGallery />
   const ids = (Object.keys(CHARS) as AnimalId[]).filter((i) => i !== 'boy' && i !== 'girl')
   return (
@@ -28,8 +30,8 @@ export function Gallery() {
 
 /** Dev contact sheet (#gallery-kid): each body action of the companion at 5 moments. */
 function KidGallery() {
-  const acts = ['idle', ...new Set(ACTIONS.map((a) => a.move!.action))]
-  const span: Record<string, number> = { sit: 3.4, stand: 3.4, handsUp: 3, handsDown: 3, turn: 2.8, toes: 3.2, stretch: 4.2, wake: 4.2, sleep: 3, jump: 1.25, stomp: 1.5 }
+  const acts = ['swim', 'fly', 'idle', ...new Set(ACTIONS.map((a) => a.move!.action))] // swim and fly: the song moves
+  const span: Record<string, number> = { sit: 3.4, stand: 3.4, swim: 1.5, handsUp: 3, handsDown: 3, turn: 2.8, toes: 3.2, stretch: 4.2, wake: 4.2, sleep: 3, jump: 1.25, stomp: 1.5 }
   return (
     <div style={{ background: '#dff3ff', padding: 8, display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: 4, height: '100vh', overflow: 'auto' }}>
       {acts.flatMap((a, n) => [0.12, 0.3, 0.5, 0.7, 0.9].map((f, i) => {
@@ -88,6 +90,38 @@ function VerbGallery() {
           {id} {t < 0 ? 'poster' : t}
         </div>
       )))}
+    </div>
+  )
+}
+/** Dev close-up (#gallery-verbz-<id>[-<seconds>][-boy][?t0=<start>]): one scene's figure in its thumbnail box at 12 moments spread over the span. */
+function VerbZoom() {
+  const [, id, span = '3', who] = /#gallery-verbz-([a-zA-Z]+)(?:-([\d.]+))?(?:-(boy))?/.exec(location.hash) ?? []
+  const def = VERBS[id]
+  const t0 = +(/t0=([\d.]+)/.exec(location.hash)?.[1] ?? 0)
+  if (!def) return <p>no scene "{id}"</p>
+  return (
+    <div style={{ background: '#dff3ff', padding: 6, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 4 }}>
+      {Array.from({ length: 12 }, (_, i) => +(t0 + (+span * i) / 12).toFixed(3)).map((t) => (
+        <div key={t} style={cell}>
+          <svg viewBox={def.box} style={{ display: 'block', width: '100%', background: '#f4fbff' }}><VerbFigure id={id} kid={who ? 'boy' : 'girl'} still={t} /></svg>
+          {id} {t}
+        </div>
+      ))}
+    </div>
+  )
+}
+/** Dev (#gallery-verb1-<id>[-boy]): the scene live on the full window (try it at phone size), its poster as small pictures on top. */
+function VerbOne() {
+  const [, id, who] = /#gallery-verb1-([a-zA-Z]+)(?:-(boy))?/.exec(location.hash) ?? []
+  if (!VERBS[id]) return <p>no scene "{id}"</p>
+  const kid = who ? 'boy' : 'girl'
+  return (
+    <div style={{ position: 'fixed', inset: 0, background: '#dff3ff', padding: 14 }}>
+      {/* the lesson's picture area on a phone is about 360 × 335 */}
+      <div style={{ width: 'min(100%, 520px)', aspectRatio: '360 / 335', borderRadius: 24, overflow: 'hidden' }}><VerbStage id={id} kid={kid} className="stage" /></div>
+      <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', marginTop: 12 }}>
+        {[56, 84, 120].map((w) => <div key={w} style={{ ...cell, width: w, height: w, display: 'grid' }}><VerbArt id={id} kid={kid} still /></div>)}
+      </div>
     </div>
   )
 }
