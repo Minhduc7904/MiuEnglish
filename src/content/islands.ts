@@ -7,9 +7,10 @@ import { CLOTHES, WEATHER, cloIds, wxIds } from './topics/weather'
 import { BODY, FEELINGS, bodyIds, feelIds } from './topics/body'
 import { NUMBERS, numIds } from './topics/numbers'
 import { VERB_ITEMS, verbIds, verbs2Ids } from './topics/verbs'
+import { MANNERS, sayIds } from './topics/noodle'
 import type { Activity, ActivityType, Island, Item, Level } from './types'
 
-export const ITEMS: Item[] = [...ACTIONS, ...NUMBERS, ...ANIMALS, ...BODY, ...FEELINGS, ...COLORS, ...FOOD, ...TOYS, ...SHAPES, ...PLACES, ...WEATHER, ...CLOTHES, ...VERB_ITEMS]
+export const ITEMS: Item[] = [...ACTIONS, ...NUMBERS, ...ANIMALS, ...BODY, ...FEELINGS, ...COLORS, ...FOOD, ...TOYS, ...SHAPES, ...PLACES, ...WEATHER, ...CLOTHES, ...VERB_ITEMS, ...MANNERS]
 const BY_ID = new Map(ITEMS.map((i) => [i.id, i]))
 export const item = (id: string) => BY_ID.get(id)!
 export const hasItem = (id: string) => BY_ID.has(id)
@@ -30,7 +31,40 @@ const verbs2 = (island: string, group: 0 | 1 | 2) => same(island, verbs2Ids(grou
   [{ type: 'peekaboo', n: 6 }, { type: 'copyMe', n: 4 }, { type: 'whatDoing', n: 6 }],
   [{ type: 'readPick', n: 6 }, { type: 'bingo' }, { type: 'quickfire', n: 10 }],
 ])
+/* The video islands (2026-12-30, Miu: an island of more than ten words is too much): three to six words taken from one
+   Noodle & Pals video, the same words on all three levels, and the video itself as the last step of the island.
+   They come first on the map; the older islands stay open as they were (store.levelOpen). */
+const MEET: Activity[] = [{ type: 'learn' }, { type: 'find' }, { type: 'balloonPop', n: 4 }]
+const NOODLE: Island[] = [
+  {
+    id: 'fruit', title: 'Fruit Stand', tone: 'green', host: { k: 'prop', id: 'food_watermelon' }, scene: 'farm', music: 'food',
+    levels: same('fruit', foodIds('apple', 'banana', 'grapes', 'watermelon'), [
+      MEET,
+      [{ type: 'peekaboo', n: 4 }, { type: 'shop', n: 4 }, { type: 'juice', n: 3 }],
+      [{ type: 'juice', n: 3, hard: true }, { type: 'shop', n: 4, hard: true }, { type: 'cinema', video: 'fruit' }],
+    ]),
+  },
+  {
+    id: 'lunch', title: 'Lunch Time', tone: 'gold', host: { k: 'prop', id: 'food_pizza' }, scene: 'farm', music: 'food',
+    levels: same('lunch', foodIds('rice', 'egg', 'cheese', 'pizza'), [
+      MEET,
+      [{ type: 'tongs', n: 2 }, { type: 'shop', n: 4 }, { type: 'waiter', n: 2 }],
+      [{ type: 'readPick', n: 4 }, { type: 'shop', n: 4, hard: true }, { type: 'cinema', video: 'lunch' }],
+    ]),
+  },
+  {
+    id: 'here', title: 'Here You Are', tone: 'pink', host: { k: 'prop', id: 'gift' }, scene: 'playground', music: 'toys',
+    levels: same('here', sayIds, [
+      [{ type: 'learn' }, { type: 'find', n: 3 }, { type: 'givePresent', n: 2 }],
+      [{ type: 'givePresent', n: 4 }, { type: 'balloonPop', n: 3 }, { type: 'peekaboo', n: 3 }],
+      [{ type: 'givePresent', n: 4, hard: true }, { type: 'shop', n: 4 }, { type: 'cinema', video: 'here' }],
+    ]),
+  },
+]
+/** the first island of the older chain: it never waits for the video islands in front of it */
+export const OLD_FIRST = 'move'
 export const ISLANDS: Island[] = [
+  ...NOODLE,
   {
     id: 'move', title: 'Move Your Body', tone: 'coral', host: { k: 'kid', action: 'wave' }, scene: 'playground', music: 'move',
     levels: [

@@ -57,6 +57,13 @@ const PATHS: Record<string, ReactNode> = {
   bolt: <path d="M13.500 2.500L5 13.500h6l-1 8 8.500-11h-6z" fill="currentColor" />,
   mic: <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500M8.500 21.500h7" /></>,
   dice: <><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M8.500 8.500v.01M15.500 15.500v.01M12 12v.01M15.500 8.500v.01M8.500 15.500v.01" strokeWidth={3.2} /></>,
+  shop: <path d="M4 10.500V20h16v-9.500M3 6.500l1.500-3h15l1.500 3v1.500a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM9.500 20v-5h5v5" />,
+  tongs: <path d="M12 3.500L6.500 20M12 3.500L17.500 20M9.500 11h5M5 20.500h3M16 20.500h3" />,
+  cup: <path d="M6.500 8h11l-1.200 12.500h-8.600zM7.200 13h9.600M14 8l2.500-5.500" />,
+  tray: <path d="M3 17.500h18M5 17.500a7 7 0 0 1 14 0M12 10.500V8M10.500 7.500h3M2.500 20.500h19" />,
+  gift: <path d="M4 11h16v9.500H4zM3 7.500h18V11H3zM12 7.500v13M12 7.500c-2-4.500-6.500-3.500-5-1 1 1.500 3.500 1 5 1zM12 7.500c2-4.500 6.500-3.500 5-1-1 1.500-3.500 1-5 1z" />,
+  film: <><rect x="3" y="5" width="18" height="14" rx="2.500" /><path d="M10 9.200v5.600l5-2.800z" fill="currentColor" /></>,
+  big: <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />,
   users: <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5" /></>,
 }
 export function Icon({ name, size = 24 }: { name: keyof typeof PATHS | string; size?: number }) {

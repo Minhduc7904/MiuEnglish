@@ -3,6 +3,7 @@ import type { ArtRef } from '../content/types'
 import { Rig } from '../rig/Rig'
 import { useActor, useKid } from './Art'
 import { VerbFigure } from '../characters/verbs'
+import { Thing } from '../characters/things'
 
 /* A little clay island with its host on top. Used on the map and on the island screen. */
 export const TONES: Record<string, [top: string, side: string, sand: string]> = {
@@ -85,7 +86,7 @@ export function IslandArt({ tone, host, locked, className = 'island-art' }: { to
       <ellipse cx={100} cy={110} rx={78} ry={24} fill={top} />
       <ellipse cx={74} cy={103} rx={30} ry={7} fill="#fff" opacity={0.22} />
       <g opacity={locked ? 0.5 : 1} style={locked ? { filter: 'grayscale(0.85)' } : undefined}>
-        {host.k === 'prop' && PROPS[host.id]}
+        {host.k === 'prop' && (PROPS[host.id] ?? <g transform="translate(100 82) scale(0.8)"><Thing id={host.id} /></g>)}
         {host.k === 'verb' && <g transform="translate(100 118) scale(0.62)"><VerbFigure id={host.id} kid={kid === 'boy' ? 'boy' : 'girl'} playing={!locked} /></g>}
         {d && (
           <g transform="translate(100 118) scale(0.62)">

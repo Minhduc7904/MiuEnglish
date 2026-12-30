@@ -59,6 +59,10 @@ export const tag = (ok: boolean) => (import.meta.env.DEV ? (ok ? { 'data-correct
 export const Stub = ({ name, items, onDone }: StepProps & { name: string }) => (
   <div className="find"><button type="button" className="prompt" data-correct="" onClick={onDone}><span><b>{name}</b> · {items.length} words · tap to finish</span></button></div>
 )
+/** Each video island dresses the old games (find, balloons) in its own look, so they do not feel the same every time. */
+const SKINS = ['fruit', 'lunch', 'here']
+export const skinOf = (level: Level) => { const id = level.id.replace(/-\d+$/, ''); return SKINS.includes(id) ? id : '' }
+
 export const RoundDots = ({ n, at, won, onStage }: { n: number; at: number; won?: boolean; onStage?: boolean }) => (
   <div className={`round-dots ${onStage ? 'on-stage' : ''}`} aria-label={`Round ${at + 1} of ${n}`}>
     {Array.from({ length: n }, (_, k) => <i key={k} className={k < at || (k === at && won) ? 'ok' : k === at ? 'now' : ''} />)}

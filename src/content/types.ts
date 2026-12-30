@@ -1,7 +1,7 @@
 import type { AnimalId, SceneId } from '../characters'
 
 /* Content engine: every lesson is built from data, so new topics need no new screens. */
-export type TopicId = 'animals' | 'actions' | 'numbers' | 'body' | 'feelings' | 'colors' | 'food' | 'toys' | 'shapes' | 'places' | 'weather' | 'clothes' | 'verbs'
+export type TopicId = 'animals' | 'actions' | 'numbers' | 'body' | 'feelings' | 'colors' | 'food' | 'toys' | 'shapes' | 'places' | 'weather' | 'clothes' | 'verbs' | 'manners'
 export type ArtRef =
   | { k: 'animal'; id: AnimalId }
   /** the child's companion (boy or girl, chosen by parents) performing a rig action */
@@ -53,6 +53,7 @@ export type ActivityType =
   | 'howMany' | 'balloonPop' | 'connectDots' | 'follow' | 'whichMore' | 'howOld' | 'whereIs' | 'howFeel' | 'build'
   | 'peekaboo' | 'paint' | 'whatColor' | 'mixColor' | 'train' | 'feed' | 'sort' | 'puzzle' | 'shapeSorter' | 'hideSeek'
   | 'weatherWheel' | 'dressUp' | 'readPick' | 'yesNo' | 'bingo' | 'oddOne' | 'quickfire' | 'flashcards'
+  | 'shop' | 'waiter' | 'givePresent' | 'cinema' | 'tongs' | 'juice'
 export type Activity = {
   type: ActivityType
   /** new = this level's words, mix = new words + a few from earlier levels (spiral review), all = every word of the island so far */
@@ -62,6 +63,10 @@ export type Activity = {
   /** find: show the options as hands holding up fingers */
   as?: 'hands'
   /** howMany: count body parts or food instead of things · sort: by home, colour or weather · dressUp: by weather */
+  /** cinema: which film (content/topics/noodle FILMS) */
+  video?: string
+  /** shop: every customer wants two things · juice: two fruits in one glass · givePresent: the child also picks "Here you are" */
+  hard?: boolean
   set?: 'body' | 'food' | 'home' | 'color' | 'wear' | 'weather'
 }
 export type Level = {
@@ -123,4 +128,10 @@ export const GAME: Record<ActivityType, { name: string; icon: string }> = {
   oddOne: { name: 'Odd one out', icon: 'odd' },
   quickfire: { name: 'Quick quick', icon: 'bolt' },
   flashcards: { name: 'Talking cards', icon: 'cards' },
+  shop: { name: 'My shop', icon: 'shop' },
+  waiter: { name: 'Little waiter', icon: 'tray' },
+  tongs: { name: 'Fill the plate', icon: 'tongs' },
+  juice: { name: 'Juice bar', icon: 'cup' },
+  givePresent: { name: 'Presents', icon: 'gift' },
+  cinema: { name: 'Movie time', icon: 'film' },
 }

@@ -16,6 +16,7 @@ const GROUPS = [
   ['food', /^((w|s|f|train|isit)_food_|feed_|hm_(bananas|oranges|carrots))/],
   ['toys', /^((w|s|f|train|isit)_(toy|shape|place)_|put_)/],
   ['weather', /^((w|s|f)_(wx|clo)_|puton_)/],
+  ['noodle', /^(pal_|shop_|present_|[wf]_say_|juice_|how_(shop|waiter|present|cinema|tongs|juice|pop_bubble|pop_gift)|e_(full|movie)$|q_say$)/],
   ['core', /./],
 ]
 const names = readdirSync(SRC).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)).sort()

@@ -3528,6 +3528,48 @@
   "rate": "-10%"
  },
  {
+  "file": "w_food_cheese",
+  "text": "Cheese.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_cheese",
+  "text": "I like cheese.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_cheese",
+  "text": "Find the cheese!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "train_food_cheese",
+  "text": "Put the cheese on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_cheese",
+  "text": "I want some cheese, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_cheese",
+  "text": "Is it cheese?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
   "file": "w_toy_ball",
   "text": "Ball.",
   "lang": "en",
@@ -6064,6 +6106,216 @@
  {
   "file": "how_flash_done",
   "text": "Great job! Now let's play with these words.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_say_here",
+  "text": "Here you are!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-18%"
+ },
+ {
+  "file": "f_say_here",
+  "text": "Find: Here you are!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_say_thanks",
+  "text": "Thank you!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-18%"
+ },
+ {
+  "file": "f_say_thanks",
+  "text": "Find: Thank you!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_say_welcome",
+  "text": "You're welcome!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-18%"
+ },
+ {
+  "file": "f_say_welcome",
+  "text": "Find: You're welcome!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "pal_hello",
+  "text": "Hello!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "pal_and",
+  "text": "And...",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "juice_done",
+  "text": "Here is your juice!",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_tongs",
+  "text": "You work at the buffet! Listen to your friend. Then put the food on the plate with the tongs.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_juice",
+  "text": "This is your juice bar! Listen to your friend. Then put the fruit in the blender.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_juice_go",
+  "text": "Now press the big button!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_pop_bubble",
+  "text": "Listen to me. Then pop the right bubble.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_pop_gift",
+  "text": "Listen to me. Then tap the right present.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "pal_no",
+  "text": "No, thank you.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "pal_yum",
+  "text": "Yum, yum! Thank you!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "pal_here",
+  "text": "Here you are!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "pal_thanks",
+  "text": "Thank you!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "pal_welcome",
+  "text": "You're welcome!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "shop_new",
+  "text": "Wow! Something new for your shop!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "present_give",
+  "text": "Give the present to your friend!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "q_say",
+  "text": "What do you say?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-12%"
+ },
+ {
+  "file": "e_full",
+  "text": "I'm full!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-8%"
+ },
+ {
+  "file": "e_movie",
+  "text": "That was fun!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-5%"
+ },
+ {
+  "file": "how_shop",
+  "text": "This is your shop! Listen to your friend. Then give your friend the right food.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_shop_pay",
+  "text": "Your friend pays with coins. Put the coins in the jar!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_waiter",
+  "text": "Three hungry friends! Listen. Who wants what?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_waiter_serve",
+  "text": "Now drag each dish to the friend who wants it. Tap a friend to hear again.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_present",
+  "text": "Let's give presents! Listen to the friends. Then tap what you say.",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_cinema",
+  "text": "Movie time! Tap the big button and sing along!",
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"

@@ -35,6 +35,12 @@ import { OddOne } from '../activities/OddOne'
 import { Quickfire } from '../activities/Quickfire'
 import { Flashcards } from '../activities/Flashcards'
 import { Peekaboo } from '../activities/Peekaboo'
+import { Shop } from '../activities/Shop'
+import { Tongs } from '../activities/Tongs'
+import { Juice } from '../activities/Juice'
+import { Waiter } from '../activities/Waiter'
+import { GivePresent } from '../activities/GivePresent'
+import { Cinema } from '../activities/Cinema'
 import { type StepProps, shuffle } from '../activities/shared'
 import { TopBar } from '../components/ui'
 import { ITEMS, earlier, islandOf, item, level } from '../content/islands'
@@ -47,7 +53,7 @@ const GAMES: Record<ActivityType, (p: StepProps) => React.ReactNode> = {
   learn: Learn, find: Find, copyMe: CopyMe, match: Match, simonSays: SimonSays, rhythm: Rhythm, whatDoing: WhatDoing, freezeDance: FreezeDance, song: Song,
   howMany: HowMany, balloonPop: BalloonPop, connectDots: ConnectDots, follow: Follow, whichMore: WhichMore, howOld: HowOld, whereIs: WhereIs, howFeel: HowFeel, build: Build,
   peekaboo: Peekaboo, paint: Paint, whatColor: WhatColor, mixColor: MixColor, train: Train, feed: Feed, bingo: Bingo, sort: Sort, puzzle: Puzzle, shapeSorter: ShapeSorter, hideSeek: HideSeek, weatherWheel: WeatherWheel, dressUp: DressUp, readPick: ReadPick, yesNo: YesNo, oddOne: OddOne, quickfire: Quickfire,
-  flashcards: Flashcards,
+  flashcards: Flashcards, shop: Shop, tongs: Tongs, juice: Juice, waiter: Waiter, givePresent: GivePresent, cinema: Cinema,
 }
 
 /** One level = one short lesson: its steps come from the content data, then the star. */

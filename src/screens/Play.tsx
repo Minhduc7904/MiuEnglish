@@ -11,6 +11,10 @@ import { Puzzle } from '../activities/Puzzle'
 import { Quickfire } from '../activities/Quickfire'
 import { ReadPick } from '../activities/ReadPick'
 import { ShapeSorter } from '../activities/ShapeSorter'
+import { Shop } from '../activities/Shop'
+import { Tongs } from '../activities/Tongs'
+import { Juice } from '../activities/Juice'
+import { isFruit } from '../activities/stock'
 import { YesNo } from '../activities/YesNo'
 import { type StepProps, pick, shuffle } from '../activities/shared'
 import { Btn, Coach, Confetti, Icon, Sea, TopBar } from '../components/ui'
@@ -36,6 +40,9 @@ type Spec = {
 }
 const SPECS: Spec[] = [
   { type: 'balloonPop', game: BalloonPop, topics: [...PICTURES, 'actions', 'body', 'verbs'], n: 6, tone: ['#ff8fb4', '#d6477f', '#5a0f2e'] },
+  { type: 'shop', game: Shop, topics: ['food'], ok: (i) => !!i.more?.feed, n: 4, tone: ['#ff9d5c', '#d9641c', '#5a2200'] },
+  { type: 'juice', game: Juice, topics: ['food'], ok: (i) => isFruit(i) && !!i.more?.feed, n: 3, tone: ['#ff8fb4', '#d6477f', '#5a0f2e'] },
+  { type: 'tongs', game: Tongs, topics: ['food'], ok: (i) => !!i.more?.feed, n: 2, tone: ['#7fd4ff', '#2b93cf', '#06375a'] },
   { type: 'find', game: Find, topics: ['numbers', 'animals', 'colors', 'food', 'toys', 'shapes', 'clothes', 'weather', 'actions', 'verbs'], n: 6, tone: ['#ffc83a', '#e0960c', '#5a3a00'] },
   { type: 'peekaboo', game: Peekaboo, topics: ['animals', 'food', 'toys', 'colors', 'numbers', 'shapes', 'clothes', 'verbs'], n: 6, tone: ['#5fd08a', '#1b9a54', '#073d22'] },
   { type: 'train', game: Train, topics: ['food', 'shapes', 'colors', 'toys'], ok: canRide, n: 4, tone: ['#ffa65c', '#d9741c', '#5a2a00'] },
@@ -49,7 +56,7 @@ const SPECS: Spec[] = [
   { type: 'paint', game: Paint, topics: ['colors'], ok: (i) => !!i.more?.paint, n: 4, tone: ['#ff9ad8', '#d94fa8', '#5a0f43'] },
   { type: 'shapeSorter', game: ShapeSorter, topics: ['shapes'], n: 6, tone: ['#ffb37a', '#e07a2e', '#5a2a05'] },
 ]
-const FAVOURITES = 3
+const FAVOURITES = 6
 const ORDER = new Map(TEACHABLE.map((t, k) => [t.id, k])) // the order in which words are taught
 const LEVEL: Level = { id: 'play', stars: 1, newItems: [], steps: [], newGames: [] }
 

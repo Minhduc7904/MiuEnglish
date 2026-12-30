@@ -15,6 +15,14 @@ Trong `islands.ts`, mỗi cấp là `lv(island, stars, newItems, steps, newGames
 
 Nhạc nền của đảo là một mục trong `THEMES` (`src/lib/music.ts`).
 
+## Thêm một đảo video (kiểu 2026-12-30)
+
+1. Chọn 3–6 từ của video; từ đã có thì dùng lại id cũ.
+2. Chép video vào `public/video/<tên>.mp4` với `ffmpeg -i gốc.mp4 -c copy -movflags +faststart` và một ảnh chờ `<tên>.jpg`; thêm vào `FILMS` trong `src/content/topics/noodle.ts`.
+3. Thêm đảo vào `NOODLE` trong `islands.ts` bằng `same()`; bước cuối của ★★★ là `{ type: 'cinema', video: '<tên>' }`.
+4. Bước `shop` và `tongs` dùng được với mọi từ đồ ăn có clip `feed_*`; `juice` chỉ với hoa quả; bảng `bingo` cần 9 từ nên không hợp với đảo nhỏ.
+5. Cho đảo một giao diện riêng của find và bắn bóng: thêm id đảo vào `SKINS` trong `activities/shared.tsx`, viết CSS `.find.skin-<id>` và `.sky-card.sky-<id>` trong `styles/noodle.css`, và hình vật bay trong `BalloonPop.tsx`.
+
 ## Thêm một loại trò chơi
 
 1. Thêm tên vào `ActivityType` và bảng `GAME` trong `src/content/types.ts`.

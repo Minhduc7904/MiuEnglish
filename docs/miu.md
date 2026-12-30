@@ -53,6 +53,26 @@ Các luật dưới đây **thay** cho những điều cũ trái với chúng �
 5. **Nội dung mới đi theo playlist YouTube "FED Tháng 1"** (`PLktmJ6kwxfOCWpvkEZcAD7JgeRk6XexVF`, kênh English For Kids). Bài 1 (Learn Verbs 1) đã là đảo Action Words. Làm tiếp từ **bài 2**: <https://www.youtube.com/watch?v=HFNRMmG3tgY> ("Learn Verbs #2"). Người dùng chốt: **mỗi nhóm từ của video = một đảo × 3 cấp**.
 6. Cách làm việc đợt này: làm xong thì tự chơi thử, giao subagent review kĩ, rồi commit và push thẳng lên `main`.
 
+## Người dùng chuyển lời Miu (2026-12-30)
+
+1. **Một đảo có quá nhiều từ** ("1 đảo nhiều từ quá 10 từ cháu miu không học nổi"). Người dùng giao agent đề xuất số đảo và số từ mỗi đảo, thấy hợp lý thì duyệt.
+2. **Đổi cách tiếp cận: làm đảo dựa trên video.** Playlist mới (10 video Noodle & Pals): <https://www.youtube.com/playlist?list=PL5DjNoB_EgfQIKzY-PhOo_yZJ73rmMzaL>. Người dùng bảo tải hết về.
+3. **Cuối đảo bật video cho Miu xem** (hiện hình thật, khác các bước hát chỉ lấy tiếng).
+4. Muốn các **trò chơi sáng tạo**. Người dùng nêu một trò: **sạp bán hàng**. Miu đóng vai người bán cùng nhân vật; nhân vật hoặc con vật tới nói muốn quả này, muốn ăn món kia; Miu chọn đúng và đưa cho họ, rồi nhận tiền. Trò này lặp lại được nhiều lần.
+
+Đề xuất của agent: [dao-video-noodle.md](dao-video-noodle.md).
+
+Người dùng trả lời cùng ngày: **"tải video lên app đi không phát qua youtube"** và cho làm đảo 1, 2, 3. Đã làm (xem HANDOFF, đợt v12).
+
+## Người dùng chuyển lời Miu (2026-12-30, sau khi có 3 đảo video)
+
+- **Phải chờ lâu**: "một số trò phải chờ khá lâu như là trò bán hàng thì mấy con vật di chuyển hơi chậm". Muốn đẩy tốc độ lên.
+- **Chơi nhiều thì nhàm**: "có vài trò chơi nhiều rồi nhàm chán quá", muốn thêm trò mới; gợi ý của người dùng: "nhân viên gắp thức ăn ra đĩa hay như nào đó".
+- **"Listen and find" và bắn bóng chơi nhiều rồi**: giữ cơ chế cũng được nhưng đổi giao diện, **mỗi đảo một phong cách giao diện**.
+- **Trò bán hàng làm lại**: sạp hàng to chiếm chính màn hình, đồ bày trước mặt, kiểu góc nhìn của người bán (POV). Hoa quả thì thiết kế kiểu sạp hoa quả, đồ ăn thì kiểu nhà hàng. Ở cấp ★★ mỗi khách một món; ở cấp ★★★ khó hơn, một khách gọi 2 món. "Làm đẹp, tương tác tốt."
+
+Đã làm cùng ngày (xem HANDOFF, đợt v13). Cách hiểu của agent, chưa được người dùng xác nhận: "một số trò" phải chờ lâu gồm cả Bồi bàn nhí, Tặng quà, find, bắn bóng (đã rút bớt các quãng nghỉ); "mỗi đảo một phong cách" mới áp cho 3 đảo video, 13 đảo cũ chưa đổi.
+
 ## Quan sát được (từ ảnh chụp người dùng gửi, không phải lời người dùng)
 
 - App được mở trên **iPhone, màn hình dọc**, trong trình duyệt nhúng của Messenger, tại địa chỉ người dùng tự triển khai `miuenglish.vercel.app`. Vì vậy bố cục điện thoại dọc là bố cục chính cần chăm, không phải tablet.

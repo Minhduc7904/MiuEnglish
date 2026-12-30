@@ -21,7 +21,8 @@ App học tiếng Anh cho bé 4–8 tuổi (gia đình người Việt). React 1
 - Không dùng trò lật thẻ (`match`) và trò hứng đồ (`catch`) trong các cấp: Miu không thích. Miu thích `balloonPop` và `find` ô số (xem docs/miu.md).
 - Giữ tiến độ đã lưu: key localStorage `foxy.app.v1` và id của các từ, các cấp đã phát hành không được đổi.
 - Mỗi đảo 3 sao = 3 cấp. **Đảo mới (từ 2026-12-18): một đảo chỉ có một bộ từ cố định, 3 cấp dùng cùng bộ từ đó và chỉ khác trò chơi**; chủ đề nhiều từ thì chia thành nhiều đảo nhỏ. 10 đảo cũ (Move … Action Words, Review) giữ cách cũ: mỗi cấp thêm từ mới và ít nhất một trò mới.
-- Nội dung mới đi theo playlist YouTube "FED Tháng 1" (xem docs/miu.md), mỗi nhóm từ của một video = một đảo.
+- **Từ 2026-12-30 (Miu yêu cầu): đảo mới phải ít từ, không quá 10** (đang làm 3–6), dựa trên video, và **bước cuối đảo cho xem video thật** (`cinema`). Người dùng chốt: video là **file nằm trong app** (`public/video/`), không phát qua YouTube. Kế hoạch 10 đảo và phần đã làm: [docs/dao-video-noodle.md](docs/dao-video-noodle.md).
+- Trước 2026-12-30, nội dung mới đi theo playlist YouTube "FED Tháng 1" (xem docs/miu.md), mỗi nhóm từ của một video = một đảo.
 - Trò nào thao tác tự nhiên là kéo thả (ghép hình, cho ăn, hứng đồ, thả hình, phân loại, mặc đồ) thì phải kéo thả được, và mỗi trò có giọng hướng dẫn cách chơi (xem docs/miu.md).
 - Trong một cấp, bé được bấm vào thanh bước ở header để nhảy thẳng tới bước bất kỳ.
 

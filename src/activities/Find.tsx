@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Art } from '../components/Art'
 import { Coach, Icon, type Mood } from '../components/ui'
 import { play, sfx, how } from '../lib/audio'
-import { E, PRAISE, RoundDots, type StepProps, mark, options, pick as any1, reward, shuffle, useAlive, wait } from './shared'
+import { E, PRAISE, RoundDots, type StepProps, mark, options, pick as any1, reward, shuffle, skinOf, useAlive, wait } from './shared'
 
 /* Listen and choose: one prompt, three living pictures. */
 export function Find({ items, pool, act, level, onDone, miss }: StepProps) {
@@ -18,6 +18,7 @@ export function Find({ items, pool, act, level, onDone, miss }: StepProps) {
   const say = hands ? `Show me ${it.en} fingers!` : it.prompt
   const opts = useMemo(() => options(it, pool), [it, pool])
   const alive = useAlive()
+  const skin = skinOf(level)
   const intro = hands ? 'fingers' : level.id.startsWith('review') ? 'review' : it.topic === 'numbers' ? 'find_num' : act.from === 'mix' ? 'review' : body ? 'find_act' : 'find'
 
   useEffect(() => {
@@ -31,7 +32,7 @@ export function Find({ items, pool, act, level, onDone, miss }: StepProps) {
       setWon(true); setMood('cheer'); sfx.pop(); setTimeout(sfx.ok, 120)
       reward(it, wrong.length === 0)
       await play(it.clip.y ?? any1(PRAISE), !it.clip.y && it.clip.w)
-      await wait(500)
+      await wait(150)
       if (!alive.current) return
       if (r + 1 < rounds.length) setR(r + 1)
       else onDone()
@@ -45,7 +46,8 @@ export function Find({ items, pool, act, level, onDone, miss }: StepProps) {
 
   return (
     <>
-      <div className="find">
+      <div className={`find ${skin ? `skinned skin-${skin}` : ''}`}>
+        {skin && <span className="find-top" aria-hidden>{Array.from({ length: 9 }, (_, k) => <i key={k} />)}</span>}
         <button type="button" className="prompt" onClick={() => play(cue)}>
           <span className="say"><Icon name="speaker" size={30} /></span>
           {it.topic === 'animals' ? <span>Find the <b>{it.en}</b>!</span> : <span><b>{say}</b></span>}
@@ -53,6 +55,7 @@ export function Find({ items, pool, act, level, onDone, miss }: StepProps) {
         <div className="options">
           {opts.map((o, k) => (
             <button key={o.id} type="button" {...mark(o.id === it.id)} className={`opt tint${k} ${wrong.includes(o.id) ? 'wrong' : ''} ${won && o.id === it.id ? 'right' : ''} ${won && o.id !== it.id ? 'fade' : ''}`} onClick={() => choose(o)} aria-label={`Choice ${k + 1}`}>
+              {skin && <span className="opt-deco" aria-hidden />}
               <Art art={hands ? { k: 'hands', n: o.n! } : o.art} action={!body && won && o.id === it.id ? 'cheer' : undefined} />
               {(wrong.includes(o.id) || (won && o.id === it.id)) && <span className="tag">{o.en}</span>}
             </button>

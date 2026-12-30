@@ -13,6 +13,7 @@ import { COUNT_FOOD, FOOD } from '../src/content/topics/food'
 import { HIDERS, PLACES, SHAPES, TOYS } from '../src/content/topics/toys'
 import { CLOTHES, WEATHER } from '../src/content/topics/weather'
 import { VERB_ITEMS, verbIng } from '../src/content/topics/verbs'
+import { MANNERS } from '../src/content/topics/noodle'
 
 type Line = { file: string; text: string; lang: 'en'; voice: 'teach' | 'foxy'; rate?: string }
 const L: Line[] = []
@@ -195,6 +196,36 @@ for (const v of VERB_ITEMS) {
 }
 how('flash', "Let's watch the talking cards! Listen, then say it out loud.")
 how('flash_done', "Great job! Now let's play with these words.")
+/* ── video islands (Noodle & Pals), 2026-12-30: the shop, the little waiter, presents, movie time ── */
+for (const m of MANNERS) {
+  teach(m.clip.w, m.en.replace('.', '!'), '-18%')
+  foxy(m.clip.f, `Find: ${m.en.replace('.', '!')}`, '-10%')
+}
+// the friends (customers, guests) talk with Foxy's voice
+foxy('pal_hello', 'Hello!')
+foxy('pal_and', 'And...', '-8%')
+teach('juice_done', 'Here is your juice!', '-10%')
+how('tongs', 'You work at the buffet! Listen to your friend. Then put the food on the plate with the tongs.')
+how('juice', 'This is your juice bar! Listen to your friend. Then put the fruit in the blender.')
+how('juice_go', 'Now press the big button!')
+how('pop_bubble', 'Listen to me. Then pop the right bubble.')
+how('pop_gift', 'Listen to me. Then tap the right present.')
+foxy('pal_no', 'No, thank you.', '-8%')
+foxy('pal_yum', 'Yum, yum! Thank you!', '-8%')
+foxy('pal_here', 'Here you are!', '-10%')
+foxy('pal_thanks', 'Thank you!', '-10%')
+foxy('pal_welcome', "You're welcome!", '-10%')
+foxy('shop_new', 'Wow! Something new for your shop!')
+foxy('present_give', 'Give the present to your friend!', '-10%')
+foxy('q_say', 'What do you say?', '-12%')
+foxy('e_full', "I'm full!", '-8%')
+foxy('e_movie', 'That was fun!')
+how('shop', "This is your shop! Listen to your friend. Then give your friend the right food.")
+how('shop_pay', "Your friend pays with coins. Put the coins in the jar!")
+how('waiter', "Three hungry friends! Listen. Who wants what?")
+how('waiter_serve', "Now drag each dish to the friend who wants it. Tap a friend to hear again.")
+how('present', "Let's give presents! Listen to the friends. Then tap what you say.")
+how('cinema', "Movie time! Tap the big button and sing along!")
 /* said all over the app (these had Vietnamese clips made before this file listed them) */
 how('title', "Let's learn English together!")
 how('pick', 'Pick an island to play!')

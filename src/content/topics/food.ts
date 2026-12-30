@@ -8,6 +8,8 @@ const ROWS: Row[] = [
   ['bread', 'bread', 'bread', 'some bread', 'brown'], ['egg', 'egg', 'eggs', 'an egg', 'white'], ['milk', 'milk', 'milk', 'some milk', 'white'],
   ['juice', 'juice', 'juice', 'some juice', 'orange'], ['rice', 'rice', 'rice', 'some rice', 'white'], ['watermelon', 'watermelon', 'watermelons', 'some watermelon', 'green'],
   ['cake', 'cake', 'cakes', 'some cake', 'pink'], ['icecream', 'ice cream', 'ice creams', 'some ice cream', 'pink'], ['pizza', 'pizza', 'pizzas', 'some pizza', 'yellow'],
+  // Lunch Time island (the video "Are You Hungry? Part 2")
+  ['cheese', 'cheese', 'cheese', 'some cheese', 'yellow'],
 ]
 export const FOOD: Item[] = ROWS.map(([id, en, plural, want, color]) => ({
   id: `food_${id}`, topic: 'food', en, scene: 'farm', plural, color: color && `col_${color}`,

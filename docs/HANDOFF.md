@@ -1,10 +1,49 @@
 # Bàn giao
 
-Cập nhật lần cuối: 2026-12-18. Ai làm phiên sau thì sửa file này trước khi kết thúc.
+Cập nhật lần cuối: 2026-12-30. Ai làm phiên sau thì sửa file này trước khi kết thúc.
+
+## Đợt 2026-12-30 (v12): đảo nhỏ theo video Noodle & Pals
+
+Miu không học nổi đảo quá 10 từ; người dùng đổi hướng sang **đảo nhỏ dựa trên video, cuối đảo xem video**, và chốt **video nằm trong app, không phát qua YouTube** (agent đã nêu rủi ro bản quyền, người dùng vẫn chọn vậy). Kế hoạch 10 đảo: [dao-video-noodle.md](dao-video-noodle.md). Đã làm đợt 1:
+
+- **3 đảo mới đứng đầu bản đồ**, mỗi đảo một bộ từ cho cả 3 cấp (`NOODLE` trong `content/islands.ts`): `fruit` Fruit Stand (apple, banana, grapes, watermelon), `lunch` Lunch Time (rice, egg, cheese, pizza), `here` Here You Are (3 câu `say_here / say_thanks / say_welcome`, chủ đề mới `manners` trong `content/topics/noodle.ts`). Từ mới duy nhất về đồ ăn: `food_cheese`.
+- **Mở khóa**: hai chuỗi cùng mở sẵn, chuỗi đảo video (fruit → lunch → here) và chuỗi đảo cũ bắt đầu từ `move` (`OLD_FIRST`, `levelOpen()` trong `store.ts`). Tiến độ cũ của Miu không bị khóa.
+- **4 loại bước mới**:
+  - `shop` (`activities/Shop.tsx`, "My shop"): khách là con vật **đi bộ thật** tới sạp (thân dịch đúng bằng tốc độ bàn chân, `CHARS[who].speed`), xin món bằng clip `feed_*` có sẵn; bé kéo món cho khách (chạm cũng được), khách ăn, trả 1–3 xu, bé kéo hoặc chạm xu vào hũ, khách chạy về. `hard: true`: 6 món trên quầy, bong bóng chỉ hiện "?" cho tới khi bé chạm vào khách hoặc đưa nhầm. Xu lưu ở `state.coins`; đủ 5 / 12 / 20 / 30 / 45 xu thì sạp tự có thêm cờ, đèn lồng, chậu hoa, chuông, ngôi sao (`SHOP_GIFTS`). Có trong Góc chơi. Cấp không có từ đồ ăn (đảo `here`) thì bán 8 món của hai đảo trước (`SHOP_FOOD`).
+  - `waiter` (`Waiter.tsx`, "Little waiter"): 3 bạn lần lượt gọi món, hình món biến mất, bé kéo từng món tới đúng bạn (hoặc chạm món rồi chạm bạn); chạm vào bạn để nghe lại. Xong thì "I'm full!".
+  - `givePresent` (`GivePresent.tsx`, "Presents"): bạn nhỏ và một con vật tặng quà cho nhau; lượt chẵn bé kéo quà cho bạn, lượt lẻ bạn tặng bé; tới lượt bạn nhỏ nói thì bé chọn đúng câu trong 2 (★) hoặc 3 thẻ. `hard: true`: bé chọn cả câu "Here you are". Quà mở ra một món đồ chơi.
+  - `cinema` (`Cinema.tsx`, "Movie time"): thẻ `<video>` phát file `public/video/<tên>.mp4` (ảnh chờ `<tên>.jpg`), rèm mở khi phát, có nút phóng to và nút Done. Danh sách phim: `FILMS` trong `noodle.ts`.
+- **Video**: 3 file trong `public/video/` (`fruit`, `lunch`, `here`, tổng 17 MB, đã đưa `moov` lên đầu file để phát ngay). 10 file gốc ở `../videos/noodle-pals/` (ngoài repo). Service worker không lưu sẵn mp4, nên **bước xem phim cần mạng**; lỗi thì hiện lời nhắn và vẫn bấm Done được.
+- 29 clip giọng mới, gói `noodle-*.mp3` (`pal_*` = lời của khách và bạn, giọng Ana; `w_say_*` = lời bạn nhỏ, giọng Ava).
+- Hình mới trong `characters/things/noodle.tsx`: phô mai, đồng xu, hũ tiền, hộp quà đóng và mở, 3 bong bóng cho 3 câu lịch sự.
+
+**Đã kiểm tra**: `tsc -b` sạch, `audio:check` ổn, robot chơi hết `fruit-1..3`, `lunch-1..3`, `here-1..3` không lỗi console (video báo đang phát, 1280 px), thêm `food-2` và `move-1` với dữ liệu trống để soát đảo cũ. Đã xem ảnh 390×800 và 1180×820.
+
+**Chưa kiểm chứng**
+- Agent không nghe được: 29 clip mới và tiếng của video trong app chưa ai nghe.
+- Chưa thử trên iPhone thật: kéo món, kéo xu, kéo quà bằng ngón tay; phát mp4 trong trình duyệt của Messenger; nút phóng to (`webkitEnterFullscreen`).
+- Dáng đi của khách chỉ được kiểm bằng phép tính và ảnh tĩnh, chưa ai xem chuyển động. Khi về, khách được lật gương ngay lập tức rồi chạy ngược lại.
+- Chưa làm so với đề xuất: khách gọi số lượng ("Two apples, please!"), khách có tính riêng, cửa hàng chọn đồ trang trí (hiện tự nhận theo mốc xu), sạp đổi kiểu theo đảo.
+- Chưa publish lên artifact claude.ai (bản này có video của bên thứ ba).
+
+## Đợt 2026-12-30 (v13): Miu chê chậm và nhàm
+
+Phản ánh ghi ở [miu.md](miu.md). Đã làm:
+
+- **Sạp hàng dựng lại theo góc nhìn người bán** (`Shop.tsx`): sạp chiếm cả thẻ, mái che ở trên, khách chạy tới sát quầy, hàng bày ngay trước mặt bé. Hoa quả nằm trong **thùng gỗ** trên quầy gỗ ngoài đồng cỏ (`th-fruit`); đồ ăn nằm trên **đĩa** trên khăn ca-rô trong nhà hàng (`th-food`). ★★: mỗi khách 1 món. `hard: true` (★★★): **mỗi khách 2 món**, bong bóng hiện 2 hình, đưa món nào thì món đó được đánh dấu. Chế độ bong bóng "?" cũ đã bỏ.
+- **Nhanh hơn**: khách **chạy** vào và chạy về (vẫn đúng tốc độ bàn chân, `speed('run')`), không còn câu "Hello!" trước khi gọi món, ăn 2 miếng thay vì 3, xu cuối bỏ vào hũ là khách đi luôn (lời chào nói trong lúc khách chạy). Bồi bàn nhí, Tặng quà, find, bắn bóng rút bớt quãng nghỉ sau mỗi lượt.
+- **2 trò mới**, dùng chung quầy hàng `activities/stock.tsx` (`Stock` = hàng trên quầy kéo được, `Guest` = bạn gọi món kèm phiếu gọi):
+  - `tongs` "Fill the plate" (`Tongs.tsx`): bé đứng quầy buffet, bạn gọi lần lượt 3 món, bé **gắp bằng kẹp** (kẹp hiện khi đang kéo) bỏ lên đĩa; đủ 3 món thì đĩa trượt sang cho bạn.
+  - `juice` "Juice bar" (`Juice.tsx`): bạn gọi nước quả, bé thả quả vào máy xay, **bấm nút to**, máy rung và đầy nước đúng màu quả, ly nước chạy tới bạn. `hard: true`: 2 loại quả một ly. Chỉ dùng với từ hoa quả (`isFruit`).
+- **Find và bắn bóng có giao diện riêng theo đảo** (`skinOf(level)` trong `shared.tsx`, CSS cuối `noodle.css`): Fruit Stand = thùng gỗ dưới mái xanh / bong bóng xà phòng; Lunch Time = đĩa trên bàn nhà hàng / khinh khí cầu; Here You Are = hộp quà buổi tiệc / hộp quà có cánh. Cơ chế chơi không đổi. 13 đảo cũ giữ giao diện cũ.
+- Các cấp bây giờ: Fruit ★★ ú òa, sạp hàng, nước ép · ★★★ nước ép 2 quả, sạp hàng 2 món, video. Lunch ★★ gắp thức ăn, sạp hàng, bồi bàn · ★★★ đọc chọn, sạp hàng 2 món, video. Here ★★★ giữ nguyên (sạp hàng 1 món).
+- Góc chơi: thêm Juice bar và Fill the plate, 6 trò đầu là trò nổi bật.
+
+**Chưa kiểm chứng (v13)**: 7 clip giọng mới chưa ai nghe; câu gọi 2 món được ghép từ 2 clip có sẵn nối bằng "And..." ("I want an apple, please! And... I want a banana, please!"), chưa biết nghe có tự nhiên không; chưa thử trên iPhone; chuyển động (khách chạy, máy xay rung) chỉ xem qua ảnh tĩnh.
 
 ## Trạng thái
 
-13 đảo × 3 cấp (39 cấp) đều chơi được. Thêm hai màn ngoài bản đồ: **Góc chơi** (`screens/Play.tsx`) và **Góc hát** (`screens/Songs.tsx`, 45 bài). **App không còn tiếng Việt** (giọng lẫn chữ) từ v11.
+16 đảo × 3 cấp (48 cấp) đều chơi được: 3 đảo video mới ở đầu bản đồ (xem mục trên) và 13 đảo cũ trong bảng dưới. Thêm hai màn ngoài bản đồ: **Góc chơi** (`screens/Play.tsx`) và **Góc hát** (`screens/Songs.tsx`, 45 bài). **App không còn tiếng Việt** (giọng lẫn chữ) từ v11.
 
 | Đảo | ★ | ★★ | ★★★ |
 |---|---|---|---|
@@ -45,7 +84,7 @@ Chi tiết lời người dùng trong [miu.md](miu.md). Đã làm:
 ## Việc kế tiếp
 
 1. Người dùng / Miu thử v11 trên iPhone: tiếng Anh hướng dẫn có dễ hiểu không, động tác bài hát có khớp không, trò tàu kéo có mượt không.
-2. Bài 3 trở đi của playlist "FED Tháng 1" (người dùng sẽ đưa link): làm theo luật đảo kiểu mới.
+2. Người dùng / Miu thử 3 đảo video trên iPhone, rồi làm đợt 2 (đảo 4–6: Grocery Store, Apples On My Head, Sweet Treats) theo [dao-video-noodle.md](dao-video-noodle.md).
 3. Thêm mốc động tác cho các bài hát còn thiếu (danh sách ở trên).
 4. Việc cũ còn treo: cảnh riêng cho từ thời tiết, ảnh thật và tiếng kêu của con vật mới, `story`, "Can it fly?".
 
