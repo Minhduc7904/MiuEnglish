@@ -82,7 +82,7 @@ export function Tongs({ items, act, onDone, miss }: StepProps) {
         <div className={`scene-card wide feed-card buffet-card ${served ? 'served' : ''}`}>
           <div className="buffet-stage" data-drop="plate">
             <span className="buffet-lamps" aria-hidden><i /><i /><i /></span>
-            <Guest who={who} action={served ? 'cheer' : wrong.length && !talk ? 'oops' : talk ? 'talk' : 'idle'} wants={dishes} done={on} now={now?.id} onTap={() => { if (now) speak(cue(now)) }} />
+            <Guest who={who} action={served ? 'cheer' : wrong.length && !talk ? 'oops' : talk ? 'talk' : 'idle'} wants={dishes} done={on} now={now?.id} hide={!wrong.length} onTap={() => { if (now) speak(cue(now)) }} />
             <span className="buffet-plate" key={r}>
               <span className="buffet-dish" aria-hidden />
               {dishes.map((d, k) => on.includes(d.id) && <Art key={d.id} art={d.art} still className={`buffet-on p${k}`} />)}
@@ -93,7 +93,7 @@ export function Tongs({ items, act, onDone, miss }: StepProps) {
             state={(o) => (wrong.includes(o.id) ? 'wrong' : '')} correct={(o) => o.id === now?.id} onPick={(o) => { pick(o) }} />
           <button type="button" className="prompt on-stage feed-prompt" onClick={() => { if (now) speak(cue(now)) }}>
             <span className="say"><Icon name="speaker" size={28} /></span>
-            <span>{served ? <b>Here you are!</b> : now ? <>I want <b>{now.more?.want ?? now.en}</b>, please!</> : <b>Yummy!</b>}</span>
+            <span>{served ? <b>Here you are!</b> : now && !wrong.length ? <>Listen! <b>What do I want?</b></> : now ? <>I want <b>{now.more?.want ?? now.en}</b>, please!</> : <b>Yummy!</b>}</span>
           </button>
           <RoundDots n={plates} at={r} won={served} onStage />
         </div>
@@ -101,7 +101,7 @@ export function Tongs({ items, act, onDone, miss }: StepProps) {
       <Coach mood={mood} onTap={() => play(how('tongs'), now ? cue(now) : false)}>
         {served ? <><E>Here you are!</E> The {who} is happy.</>
           : last ? <>That is <E>{last.en}</E>. The {who} wants <E>{now?.more?.want ?? now?.en}</E>.</>
-            : <>Use the tongs! Put <E>{now?.more?.want ?? now?.en}</E> on the plate.</>}
+            : <><E>Listen</E> to the {who}. Then put the food on the plate with the tongs.</>}
       </Coach>
     </>
   )

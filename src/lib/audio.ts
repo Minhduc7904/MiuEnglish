@@ -94,6 +94,6 @@ export function stop() { token++; cut(); setClip(null); music.duck(false) }
 /** Foxy's how-to-play line for a game (simple English). */
 export const how = (name: string): Clip => `how_${name}`
 export const useClip = () => useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => clip)
-export const isFoxy = (c: string | null) => !!c && /^(how|e|f|y|m|ss|x|q|song|show|fingers|pop|hm|where|touch|robot|paint|wc|mix|train|feed|home|put|puton|isit|go)_/.test(c)
+export const isFoxy = (c: string | null) => !!c && /^(how|e|f|y|m|ss|x|q|song|show|fingers|pop|hm|where|touch|robot|paint|wc|mix|train|feed|home|put|puton|isit|go|jb|mk|bk|cl|sn)_/.test(c)
 
 export { sfx } from './music'

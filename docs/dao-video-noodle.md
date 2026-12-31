@@ -4,7 +4,86 @@ Viết 2026-12-30. **Trạng thái: người dùng đã duyệt và cho làm đ�
 
 Playlist người dùng đưa: <https://www.youtube.com/playlist?list=PL5DjNoB_EgfQIKzY-PhOo_yZJ73rmMzaL> (10 video, kênh Noodle & Pals).
 
-## Tóm tắt
+## Đề xuất 2 (2026-12-31): đảo lớn 12 từ chia 3 phần. **Đã làm cả 5 đảo trong v15 (2026-12-31)**, cách dựng ở [dao-lon.md](dao-lon.md). (bản 5 đảo)
+
+Miu chơi bản v13 xong nói: 4 từ một đảo hơi dễ, trò bán hàng lộ đáp án, muốn phong cách mới, thêm nhân vật, chuyển động mượt; một đảo 12 từ hoặc hơn nhưng chia phần (xem [miu.md](miu.md)). Phần này thay bảng "đảo 4–10" bên dưới. Ba đảo đã phát hành (Fruit Stand, Lunch Time, Here You Are) giữ nguyên làm đảo khởi động.
+
+### Một đảo lớn
+
+- **12–14 từ, 3 phần (3 sao), mỗi phần 4–5 từ mới và lấy từ một video.** Mỗi lần ngồi học Miu chỉ gặp vài từ mới (lời 2026-12-30), nhưng cả đảo dài và khó dần (lời 2026-12-31).
+- Mỗi phần 4 bước: gặp từ mới · trò riêng của phần (chỉ từ mới) · trò trộn từ mới với từ các phần trước · **video của phần đó**.
+- Phần 3 có thêm bước "Thử thách cả đảo": trộn đủ 12 từ.
+- Mỗi phần một cảnh riêng, find và bắn bóng đổi giao diện theo phần.
+
+### Năm đảo lớn (người dùng 2026-12-31: "làm 5 đảo", "đề xuất trước", "có thể thêm từ mới, không cần phải theo video")
+
+Chữ đậm = từ app chưa có. Phần nào có video khớp thì xem video ở cuối phần; phần không có video thì kết bằng một trò lớn.
+
+| Đảo | Phần 1 (★) | Phần 2 (★★) | Phần 3 (★★★) |
+|---|---|---|---|
+| **1. Market Day** | Siêu thị (video 10): milk, bread, **butter, jam** | Vườn quả (video 09): orange, **peach, lemon, strawberry** | Quầy rau: carrot, **tomato, corn, potato** |
+| **2. Sweet Bakery** | Tiệm kẹo (video 03): **cookie, chocolate, candy, lollipop** | Tiệm bánh (video 08): cake, **donut, cupcake, pie** | Vào bếp: **mix, roll, pat, bake** |
+| **3. Clean Hands** | Rửa tay (video 06): **wash, wet, soap, scrub** | Lau khô: **rinse, dry, towel, bubbles** | Buổi sáng: **toothbrush, toothpaste, comb, mirror** |
+| **4. Five Senses** | Video 05: **see, hear, smell, taste** | **touch**, eyes, ears, nose | **tongue**, hands, **loud, quiet** |
+| **5. Who Took The Cookie?** | Video 07: **teacher, doctor, firefighter, pilot** | Video 07: **farmer, chef** + **police officer, nurse** | Xe của họ: **fire truck, plane, tractor, ambulance** |
+
+60 từ, 47 từ mới. Mỗi phần 4 từ mới với Miu trong đảo đó.
+
+### Trò tương tác mới (người dùng 2026-12-31: "sáng tạo thêm các trò tương tác mới")
+
+22 trò, mỗi trò một kiểu chạm tay khác nhau (kéo, chà, giữ, vuốt, xoay, rê). Trò nào cũng nghe trước, không hiện sẵn đáp án. Các trò cũ (sạp hàng, nước ép, gắp thức ăn, bồi bàn nhí, ú òa, đọc chọn) vẫn dùng xen kẽ.
+
+| Đảo | Trò | Miu làm gì | Kiểu chạm |
+|---|---|---|---|
+| Market Day | **Đi chợ theo danh sách** | Đẩy xe qua các kệ, bỏ đúng món vào xe, tờ danh sách tự đánh dấu: "Milk, check!" | kéo xe, kéo món |
+| | **Quầy tính tiền** | Rê từng món qua máy quét, máy kêu "bíp" và đọc tên; nghe khách gọi món nào thì bỏ món đó vào túi | rê qua máy quét |
+| | **Cân trái cây** | Nghe "Three lemons!", bỏ đúng quả, đúng số lên đĩa cân cho cân thăng bằng | kéo, đếm |
+| | **Chồng trái cây** | Xếp quả lên đầu bạn nhỏ theo lời gọi; tháp càng cao càng lắc, tới 10 thì đổ ào | kéo thả chồng cao |
+| | **Vườn rau** | Gieo hạt, giữ tay để tưới, rau mọc; nghe gọi rau nào thì nhổ rau đó lên | giữ, vuốt lên |
+| Sweet Bakery | **Đèn pin tìm kẹo** | Phòng tối, rê ngón tay soi đèn tìm đúng món được gọi | rê đèn |
+| | **Máy gắp kẹo** | Đưa cần gắp sang trái phải, bấm nút thả cần để gắp đúng món | kéo cần, bấm nút |
+| | **Làm bánh** | Xoay tròn để *mix*, vuốt để *roll*, vỗ để *pat*, kéo khay vào lò để *bake* | xoay, vuốt, vỗ |
+| | **Trang trí bánh** | Nghe "Put a strawberry on the cupcake!", bóp kem và đặt đúng món lên bánh rồi mang cho bạn | bóp kem, kéo thả |
+| Clean Hands | **Đuổi vi trùng** | Mở vòi nước, bấm xà phòng, chà cho vi trùng rơi ra, xả sạch | chà qua lại |
+| | **Thổi bong bóng xà phòng** | Giữ tay để thổi bong bóng to dần rồi thả; bong bóng mang hình, chọc đúng cái được gọi | giữ rồi thả |
+| | **Lau gương mờ** | Chà lên gương mờ hơi nước để lộ ra đồ vật, rồi chọn đúng tên | chà để lộ hình |
+| | **Tắm cho thú** | Con vật lấm bùn: xà phòng, chà, xả vòi sen, lau khăn theo đúng lời gọi | chọn đồ, chà |
+| | **Chuẩn bị buổi sáng** | Bạn nhỏ gọi "Toothbrush, please!", đưa đúng đồ rồi giúp bạn đánh răng, chải tóc | kéo, chải |
+| Five Senses | **Hộp bí mật** | Kéo vật tới đúng giác quan: hoa tới mũi, "I smell a flower!" | kéo thả |
+| | **Kính lúp** | Rê kính lúp khắp cảnh để tìm vật được gọi đang trốn | rê kính |
+| | **Tiếng gì thế?** | Nghe tiếng phát ra từ một chỗ trốn, chạm đúng chỗ; rồi chọn *loud* hay *quiet* | nghe, chạm |
+| | **Nếm thử** | Cho bạn nhỏ nếm; mặt bạn nhăn hay cười, Miu xếp món vào đúng khay | kéo, phân loại |
+| Who Took The Cookie? | **Thám tử bánh quy** | Hũ bánh trống: lần theo vụn bánh, nghe "Is it the doctor?" rồi chạm đúng người | chạm, lần dấu |
+| | **Mặc đồng phục** | Nghe "I am a firefighter!", kéo đúng mũ, áo, đồ nghề lên người | kéo mặc đồ |
+| | **Ai giúp được?** | Có đám cháy, bạn bị ốm, bò đói: gọi đúng người tới rồi giúp họ (giữ vòi phun nước, dán băng) | chọn, giữ |
+| | **Đúng xe đúng nơi** | Lái xe cứu hỏa, máy bay, máy kéo, xe cứu thương theo đường tới đúng nơi | kéo lái theo đường |
+
+Mỗi phần dùng 1–2 trò mới cộng 1 trò cũ, nên không phần nào lặp lại phần trước.
+
+### Khó hơn
+
+- Không trò nào hiện sẵn đáp án: chỉ nghe; sai một lần mới hiện hình (đã áp cho sạp hàng, gắp thức ăn, nước ép ở v14).
+- Phần 2 trở đi: gọi 2–3 món một lúc, gọi kèm số lượng ("Three lemons, please!"), nhớ rồi mới làm (như Bồi bàn nhí).
+- Phần 3: đọc chữ không có hình (`readPick`), và trộn cả 12 từ.
+
+### Nhân vật mới và chuyển động
+
+- **8 nhân vật nghề nghiệp** (cô giáo, bác sĩ, lính cứu hỏa, phi công, nông dân, đầu bếp, cảnh sát, y tá): rig người mới, dùng cho đảo 5 và làm khách ở sạp hàng.
+- **4 con vật mới** làm khách và bạn chơi: panda, penguin, koala, hippo (app chưa có).
+- Mỗi khách có cách vào riêng bằng khớp thật: thỏ nhảy, voi bước nặng, ếch bật, chim bay tới.
+- Chuyển tiếp mượt giữa các động tác (đứng → nói → ăn → vui) thay vì đổi tư thế tức thì.
+- Agent không xem được chuyển động qua ảnh tĩnh: sẽ **quay video màn hình từng trò gửi người dùng** trước khi đẩy lên.
+
+### Thứ tự làm đề xuất
+
+Từng đảo một, theo số thứ tự trong bảng. Market Day trước vì dùng lại được nhiều nhất; đảo 5 cần vẽ 8 nhân vật nghề nên làm sau cùng.
+
+### Cần người dùng quyết
+
+1. Danh sách 5 đảo, 60 từ này có đúng ý không; từ nào muốn đổi.
+2. Ba đảo 4 từ đã phát hành: giữ nguyên làm khởi động, hay gộp lại.
+
+## Tóm tắt (đề xuất 1, 2026-12-30)
 
 - **10 đảo, mỗi video một đảo.** Mỗi đảo **3–6 từ**, cả 3 sao dùng chung bộ từ đó.
 - Mỗi đảo **3 phần (3 sao), mỗi phần 3 bước ngắn**. Bước cuối của ★★★ là **xem video thật**.

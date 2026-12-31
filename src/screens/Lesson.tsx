@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CopyMe } from '../activities/CopyMe'
 import { Find } from '../activities/Find'
 import { FreezeDance } from '../activities/FreezeDance'
@@ -49,11 +49,38 @@ import { stop } from '../lib/audio'
 import { music } from '../lib/music'
 import { actions, dueWords, getState } from '../lib/store'
 
+/** the games of the big islands load when they are first played */
+const lazyGame = (load: () => Promise<{ default: (p: StepProps) => React.ReactNode }>) => {
+  const G = lazy(load)
+  return (p: StepProps) => <Suspense fallback={null}><G {...p} /></Suspense>
+}
 const GAMES: Record<ActivityType, (p: StepProps) => React.ReactNode> = {
   learn: Learn, find: Find, copyMe: CopyMe, match: Match, simonSays: SimonSays, rhythm: Rhythm, whatDoing: WhatDoing, freezeDance: FreezeDance, song: Song,
   howMany: HowMany, balloonPop: BalloonPop, connectDots: ConnectDots, follow: Follow, whichMore: WhichMore, howOld: HowOld, whereIs: WhereIs, howFeel: HowFeel, build: Build,
   peekaboo: Peekaboo, paint: Paint, whatColor: WhatColor, mixColor: MixColor, train: Train, feed: Feed, bingo: Bingo, sort: Sort, puzzle: Puzzle, shapeSorter: ShapeSorter, hideSeek: HideSeek, weatherWheel: WeatherWheel, dressUp: DressUp, readPick: ReadPick, yesNo: YesNo, oddOne: OddOne, quickfire: Quickfire,
   flashcards: Flashcards, shop: Shop, tongs: Tongs, juice: Juice, waiter: Waiter, givePresent: GivePresent, cinema: Cinema,
+  shopList: lazyGame(() => import('../activities/big/ShopList')),
+  checkout: lazyGame(() => import('../activities/big/Checkout')),
+  scale: lazyGame(() => import('../activities/big/Scale')),
+  stackHead: lazyGame(() => import('../activities/big/StackHead')),
+  garden: lazyGame(() => import('../activities/big/Garden')),
+  flashlight: lazyGame(() => import('../activities/big/Flashlight')),
+  claw: lazyGame(() => import('../activities/big/Claw')),
+  bakeCake: lazyGame(() => import('../activities/big/BakeCake')),
+  decorate: lazyGame(() => import('../activities/big/Decorate')),
+  germs: lazyGame(() => import('../activities/big/Germs')),
+  blowBubbles: lazyGame(() => import('../activities/big/BlowBubbles')),
+  foggyMirror: lazyGame(() => import('../activities/big/FoggyMirror')),
+  petBath: lazyGame(() => import('../activities/big/PetBath')),
+  morning: lazyGame(() => import('../activities/big/Morning')),
+  mysteryBox: lazyGame(() => import('../activities/big/MysteryBox')),
+  spyglass: lazyGame(() => import('../activities/big/Spyglass')),
+  whatSound: lazyGame(() => import('../activities/big/WhatSound')),
+  tasteTest: lazyGame(() => import('../activities/big/TasteTest')),
+  cookieDetective: lazyGame(() => import('../activities/big/CookieDetective')),
+  uniform: lazyGame(() => import('../activities/big/Uniform')),
+  whoHelps: lazyGame(() => import('../activities/big/WhoHelps')),
+  driveTo: lazyGame(() => import('../activities/big/DriveTo')),
 }
 
 /** One level = one short lesson: its steps come from the content data, then the star. */

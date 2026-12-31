@@ -41,6 +41,30 @@ Phản ánh ghi ở [miu.md](miu.md). Đã làm:
 
 **Chưa kiểm chứng (v13)**: 7 clip giọng mới chưa ai nghe; câu gọi 2 món được ghép từ 2 clip có sẵn nối bằng "And..." ("I want an apple, please! And... I want a banana, please!"), chưa biết nghe có tự nhiên không; chưa thử trên iPhone; chuyển động (khách chạy, máy xay rung) chỉ xem qua ảnh tĩnh.
 
+## Đợt 2026-12-31 (v14): chờ duyệt đề xuất đảo 12 từ
+
+- Miu chơi v13 trên iPhone (ảnh người dùng gửi: sạp nhà hàng hiển thị đúng trong Messenger). Phản ánh mới ở [miu.md](miu.md): 4 từ hơi dễ, sạp hàng lộ đáp án, muốn đảo 12 từ chia phần, thêm nhân vật, chuyển động mượt.
+- **Đã sửa, chưa commit / chưa đẩy**: `shop`, `tongs`, `juice` không hiện hình món nữa (bong bóng và phiếu gọi hiện "?", ô lời thoại hiện "Listen! What do I want?"); đưa nhầm một lần thì hình và chữ mới hiện. Robot chơi lại `fruit-2/3`, `lunch-2/3` không lỗi.
+- **Đề xuất 2** (5 đảo lớn, mỗi đảo 12 từ, 3 phần; từ không bắt buộc theo video) nằm đầu [dao-video-noodle.md](dao-video-noodle.md). **Chưa duyệt thì chưa làm đảo mới.**
+
+## Đợt 2026-12-31 (v15): 5 đảo lớn, làm một mạch
+
+Người dùng: "triển khai từ A->Z chơi thử review xong ổn thì public lên luôn không cần tôi vào cuộc". Làm bằng 6 agent song song, mỗi agent một đảo (file riêng, xem [dao-lon.md](dao-lon.md)).
+
+- **5 đảo 12 từ × 3 phần** (`src/content/big/`): Market Day, Sweet Bakery, Clean Hands, Five Senses, Who Took The Cookie?. 22 trò mới ở `src/activities/big/` (nạp lười). 7 video còn lại đã vào `public/video/`.
+- **Nhân vật mới**: panda, penguin, koala, hippo (`characters/zoo.tsx`), 8 người theo nghề trên rig Biped (`characters/people.tsx`).
+- **Sạp hàng**: 21 loại khách, mỗi con vào bằng dáng đi và tốc độ thật của nó, con chậm xếp hàng sớm; đổi tư thế hòa trộn 0,2 s (`rig/zooBlend.ts`). Khỉ bị bỏ vì rig không có tốc độ.
+- Giọng: `bash tools/audio_locked.sh` (có khóa). Câu thoại riêng của đảo nằm trong `<ĐẢO>_LINES`.
+
+Chưa kiểm chứng / còn yếu:
+- Chưa ai nghe âm thanh nào của 5 đảo. Chuyển động chỉ xem qua ảnh tĩnh và 2 video sạp hàng (`.shots/zoo/video/`).
+- Chưa thử trên iPhone thật / Messenger: kéo, chà, giữ đều mới chạy bằng chuột của robot. Một số trò dùng CSS container query và mask (cần iOS 16+).
+- "loud"/"quiet" phát cùng âm lượng (iOS không cho web chỉnh volume từng clip).
+- Find, BalloonPop, ReadPick dùng chung vẫn hiện chữ của đáp án trong ô lời nhắc (hình thì không lộ).
+- Bước learn của Clean Hands hiện đồ trên nền sân chơi (chưa có SceneId phòng tắm). Hình "dry" dễ nhìn nhầm thành cái giỏ.
+- Các look `skin-cakeshop`, `skin-orchard`, `skin-veg` của find đã viết nhưng chưa bước nào dùng.
+- Thú bốn chân cũ vẫn trượt chân 4–5 đơn vị khi chạy do `×1.15` trong `quadSpeed`.
+
 ## Trạng thái
 
 16 đảo × 3 cấp (48 cấp) đều chơi được: 3 đảo video mới ở đầu bản đồ (xem mục trên) và 13 đảo cũ trong bảng dưới. Thêm hai màn ngoài bản đồ: **Góc chơi** (`screens/Play.tsx`) và **Góc hát** (`screens/Songs.tsx`, 45 bài). **App không còn tiếng Việt** (giọng lẫn chữ) từ v11.

@@ -91,7 +91,7 @@ export function Juice({ items, pool, act, onDone, miss }: StepProps) {
         <div className={`scene-card wide feed-card juice-card ph-${phase}`} style={{ '--juice': grad, '--juice1': c1 } as React.CSSProperties}>
           <div className="juice-stage" data-drop="blender">
             <span className="juice-tiles" aria-hidden />
-            <Guest who={who} action={phase === 'drink' ? 'cheer' : wrong.length && !talk ? 'oops' : talk ? 'talk' : 'idle'} wants={wants} done={inJar} onTap={() => { if (phase === 'ask') speak(...cues(left)) }} />
+            <Guest who={who} action={phase === 'drink' ? 'cheer' : wrong.length && !talk ? 'oops' : talk ? 'talk' : 'idle'} wants={wants} done={inJar} hide={!wrong.length} onTap={() => { if (phase === 'ask') speak(...cues(left)) }} />
             <span className="juice-blender" key={r}>
               <span className="juice-lid" aria-hidden />
               <span className="juice-jar">
@@ -109,7 +109,7 @@ export function Juice({ items, pool, act, onDone, miss }: StepProps) {
             state={(o) => (wrong.includes(o.id) ? 'wrong' : '')} correct={(o) => left.includes(o)} onPick={(o) => { pick(o) }} />
           <button type="button" className="prompt on-stage feed-prompt" onClick={() => { if (phase === 'ask') speak(...cues(left)); else if (phase === 'ready') play(how('juice_go')) }}>
             <span className="say"><Icon name="speaker" size={28} /></span>
-            <span>{phase === 'ask' ? <><b>{names(left)}</b> juice, please!</> : phase === 'ready' ? <b>Press the button!</b> : phase === 'whirl' ? <b>Whirr!</b> : <b>Here is your juice!</b>}</span>
+            <span>{phase === 'ask' ? (!wrong.length ? <>Listen! <b>What juice?</b></> : <><b>{names(left)}</b> juice, please!</>) : phase === 'ready' ? <b>Press the button!</b> : phase === 'whirl' ? <b>Whirr!</b> : <b>Here is your juice!</b>}</span>
           </button>
           <RoundDots n={n} at={r} won={phase === 'drink'} onStage />
         </div>
@@ -119,7 +119,7 @@ export function Juice({ items, pool, act, onDone, miss }: StepProps) {
           : phase === 'whirl' ? <>Whirr, whirr, whirr!</>
             : phase === 'ready' ? <>Now press the <E>big button</E>!</>
               : last ? <>That is <E>{last.en}</E>. The {who} wants <E>{names(left)}</E>.</>
-                : <>The {who} wants <E>{names(left)}</E> juice. Put the fruit in the blender!</>}
+                : <><E>Listen</E> to the {who}. Then put the right fruit in the blender!</>}
       </Coach>
     </>
   )

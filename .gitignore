@@ -29,3 +29,4 @@ flow-*.png
 
 # captions of the song videos (third-party lyrics; see tools/song_cues.mjs)
 tools/captions
+.audio.lock

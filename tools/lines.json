@@ -3570,6 +3570,636 @@
   "rate": "-10%"
  },
  {
+  "file": "w_food_butter",
+  "text": "Butter.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_butter",
+  "text": "I like butter.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_butter",
+  "text": "Find the butter!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "train_food_butter",
+  "text": "Put the butter on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_butter",
+  "text": "I want some butter, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_butter",
+  "text": "Is it butter?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_jam",
+  "text": "Jam.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_jam",
+  "text": "I like jam.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_jam",
+  "text": "Find the jam!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "train_food_jam",
+  "text": "Put the jam on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_jam",
+  "text": "I want some jam, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_jam",
+  "text": "Is it jam?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_peach",
+  "text": "Peach.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_peach",
+  "text": "I like peaches.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_peach",
+  "text": "Find the peach!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "train_food_peach",
+  "text": "Put the peach on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_peach",
+  "text": "I want a peach, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_peach",
+  "text": "Is it a peach?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_lemon",
+  "text": "Lemon.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_lemon",
+  "text": "I like lemons.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_lemon",
+  "text": "Find the lemon!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "train_food_lemon",
+  "text": "Put the lemon on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_lemon",
+  "text": "I want a lemon, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_lemon",
+  "text": "Is it a lemon?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_strawberry",
+  "text": "Strawberry.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_strawberry",
+  "text": "I like strawberries.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_strawberry",
+  "text": "Find the strawberry!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "train_food_strawberry",
+  "text": "Put the strawberry on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_strawberry",
+  "text": "I want a strawberry, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_strawberry",
+  "text": "Is it a strawberry?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_tomato",
+  "text": "Tomato.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_tomato",
+  "text": "I like tomatoes.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_tomato",
+  "text": "Find the tomato!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "train_food_tomato",
+  "text": "Put the tomato on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_tomato",
+  "text": "I want a tomato, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_tomato",
+  "text": "Is it a tomato?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_corn",
+  "text": "Corn.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_corn",
+  "text": "I like corn.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_corn",
+  "text": "Find the corn!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "train_food_corn",
+  "text": "Put the corn on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_corn",
+  "text": "I want some corn, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_corn",
+  "text": "Is it corn?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_potato",
+  "text": "Potato.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_potato",
+  "text": "I like potatoes.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_potato",
+  "text": "Find the potato!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "train_food_potato",
+  "text": "Put the potato on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_potato",
+  "text": "I want a potato, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_potato",
+  "text": "Is it a potato?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_cookie",
+  "text": "Cookie.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_cookie",
+  "text": "I like cookies.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_cookie",
+  "text": "Find the cookie!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "train_food_cookie",
+  "text": "Put the cookie on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_cookie",
+  "text": "I want a cookie, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_cookie",
+  "text": "Is it a cookie?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_chocolate",
+  "text": "Chocolate.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_chocolate",
+  "text": "I like chocolate.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_chocolate",
+  "text": "Find the chocolate!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "train_food_chocolate",
+  "text": "Put the chocolate on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_chocolate",
+  "text": "I want some chocolate, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_chocolate",
+  "text": "Is it chocolate?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_candy",
+  "text": "Candy.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_candy",
+  "text": "I like candy.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_candy",
+  "text": "Find the candy!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "train_food_candy",
+  "text": "Put the candy on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_candy",
+  "text": "I want some candy, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_candy",
+  "text": "Is it candy?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_lollipop",
+  "text": "Lollipop.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_lollipop",
+  "text": "I like lollipops.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_lollipop",
+  "text": "Find the lollipop!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "train_food_lollipop",
+  "text": "Put the lollipop on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_lollipop",
+  "text": "I want a lollipop, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_lollipop",
+  "text": "Is it a lollipop?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_donut",
+  "text": "Donut.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_donut",
+  "text": "I like donuts.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_donut",
+  "text": "Find the donut!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "train_food_donut",
+  "text": "Put the donut on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_donut",
+  "text": "I want a donut, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_donut",
+  "text": "Is it a donut?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_cupcake",
+  "text": "Cupcake.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_cupcake",
+  "text": "I like cupcakes.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_cupcake",
+  "text": "Find the cupcake!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "train_food_cupcake",
+  "text": "Put the cupcake on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_cupcake",
+  "text": "I want a cupcake, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_cupcake",
+  "text": "Is it a cupcake?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_food_pie",
+  "text": "Pie.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_food_pie",
+  "text": "I like pie.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_food_pie",
+  "text": "Find the pie!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "train_food_pie",
+  "text": "Put the pie on the train!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "feed_pie",
+  "text": "I want some pie, please!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "isit_food_pie",
+  "text": "Is it pie?",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
   "file": "w_toy_ball",
   "text": "Ball.",
   "lang": "en",
@@ -6151,6 +6781,2022 @@
   "lang": "en",
   "voice": "foxy",
   "rate": "-10%"
+ },
+ {
+  "file": "w_cook_mix",
+  "text": "Mix.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_cook_mix",
+  "text": "Mix it up.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_cook_mix",
+  "text": "Mix!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_cook_roll",
+  "text": "Roll.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_cook_roll",
+  "text": "Roll it.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_cook_roll",
+  "text": "Roll!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_cook_pat",
+  "text": "Pat.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_cook_pat",
+  "text": "Pat it.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_cook_pat",
+  "text": "Pat!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_cook_bake",
+  "text": "Bake.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_cook_bake",
+  "text": "Bake the cake.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_cook_bake",
+  "text": "Bake!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clean_wash",
+  "text": "Wash.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clean_wash",
+  "text": "Wash your hands.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clean_wash",
+  "text": "Wash your hands!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clean_wet",
+  "text": "Wet.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clean_wet",
+  "text": "My hands are wet.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clean_wet",
+  "text": "Wet your hands!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clean_soap",
+  "text": "Soap.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clean_soap",
+  "text": "This is soap.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clean_soap",
+  "text": "Find the soap!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clean_scrub",
+  "text": "Scrub.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clean_scrub",
+  "text": "Scrub, scrub, scrub.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clean_scrub",
+  "text": "Scrub your hands!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clean_rinse",
+  "text": "Rinse.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clean_rinse",
+  "text": "Rinse your hands.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clean_rinse",
+  "text": "Rinse your hands!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clean_dry",
+  "text": "Dry.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clean_dry",
+  "text": "My hands are dry.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clean_dry",
+  "text": "Dry your hands!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clean_towel",
+  "text": "Towel.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clean_towel",
+  "text": "This is a towel.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clean_towel",
+  "text": "Find the towel!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clean_bubbles",
+  "text": "Bubbles.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clean_bubbles",
+  "text": "I see bubbles.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clean_bubbles",
+  "text": "Find the bubbles!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clean_toothbrush",
+  "text": "Toothbrush.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clean_toothbrush",
+  "text": "This is a toothbrush.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clean_toothbrush",
+  "text": "Find the toothbrush!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clean_toothpaste",
+  "text": "Toothpaste.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clean_toothpaste",
+  "text": "This is toothpaste.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clean_toothpaste",
+  "text": "Find the toothpaste!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clean_comb",
+  "text": "Comb.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clean_comb",
+  "text": "This is a comb.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clean_comb",
+  "text": "Find the comb!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_clean_mirror",
+  "text": "Mirror.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_clean_mirror",
+  "text": "This is a mirror.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_clean_mirror",
+  "text": "Find the mirror!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_sense_see",
+  "text": "See.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_sense_see",
+  "text": "I see with my eyes.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_sense_see",
+  "text": "See!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_sense_hear",
+  "text": "Hear.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_sense_hear",
+  "text": "I hear with my ears.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_sense_hear",
+  "text": "Hear!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_sense_smell",
+  "text": "Smell.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_sense_smell",
+  "text": "I smell with my nose.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_sense_smell",
+  "text": "Smell!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_sense_taste",
+  "text": "Taste.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_sense_taste",
+  "text": "I taste with my tongue.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_sense_taste",
+  "text": "Taste!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_sense_touch",
+  "text": "Touch.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_sense_touch",
+  "text": "I touch with my hands.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_sense_touch",
+  "text": "Touch!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_sense_tongue",
+  "text": "Tongue.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_sense_tongue",
+  "text": "This is my tongue.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_sense_tongue",
+  "text": "Find the tongue!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_sense_loud",
+  "text": "Loud.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_sense_loud",
+  "text": "It is loud.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_sense_loud",
+  "text": "Find loud!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_sense_quiet",
+  "text": "Quiet.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_sense_quiet",
+  "text": "It is quiet.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_sense_quiet",
+  "text": "Find quiet!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_job_teacher",
+  "text": "Teacher.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_job_teacher",
+  "text": "I am a teacher.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_job_teacher",
+  "text": "Find the teacher!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_job_doctor",
+  "text": "Doctor.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_job_doctor",
+  "text": "I am a doctor.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_job_doctor",
+  "text": "Find the doctor!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_job_firefighter",
+  "text": "Firefighter.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_job_firefighter",
+  "text": "I am a firefighter.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_job_firefighter",
+  "text": "Find the firefighter!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_job_pilot",
+  "text": "Pilot.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_job_pilot",
+  "text": "I am a pilot.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_job_pilot",
+  "text": "Find the pilot!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_job_farmer",
+  "text": "Farmer.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_job_farmer",
+  "text": "I am a farmer.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_job_farmer",
+  "text": "Find the farmer!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_job_chef",
+  "text": "Chef.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_job_chef",
+  "text": "I am a chef.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_job_chef",
+  "text": "Find the chef!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_job_police",
+  "text": "Police officer.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_job_police",
+  "text": "I am a police officer.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_job_police",
+  "text": "Find the police officer!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_job_nurse",
+  "text": "Nurse.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_job_nurse",
+  "text": "I am a nurse.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_job_nurse",
+  "text": "Find the nurse!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_ride_firetruck",
+  "text": "Fire truck.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_ride_firetruck",
+  "text": "This is a fire truck.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_ride_firetruck",
+  "text": "Find the fire truck!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_ride_plane",
+  "text": "Plane.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_ride_plane",
+  "text": "This is a plane.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_ride_plane",
+  "text": "Find the plane!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_ride_tractor",
+  "text": "Tractor.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_ride_tractor",
+  "text": "This is a tractor.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_ride_tractor",
+  "text": "Find the tractor!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "w_ride_ambulance",
+  "text": "Ambulance.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-22%"
+ },
+ {
+  "file": "s_ride_ambulance",
+  "text": "This is an ambulance.",
+  "lang": "en",
+  "voice": "teach",
+  "rate": "-15%"
+ },
+ {
+  "file": "f_ride_ambulance",
+  "text": "Find the ambulance!",
+  "lang": "en",
+  "voice": "foxy",
+  "rate": "-10%"
+ },
+ {
+  "file": "how_shoplist",
+  "text": "Let's go shopping! Push the cart to the shelves. Listen, then put the right thing in the cart.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_checkout",
+  "text": "You are the cashier! Drag each thing over the scanner. Beep!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_checkout_bag",
+  "text": "Now listen to your friend. Put the right thing in the bag.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_scale",
+  "text": "Listen! How many? Which fruit? Put them on the scale.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_scale_many",
+  "text": "Too many! Tap one to take it off.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_stack",
+  "text": "Listen! Then put the right thing on your friend's head.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_garden",
+  "text": "This is your garden! Put a seed in each hole.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_garden_water",
+  "text": "Now hold the watering can. Water, water, water!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_garden_pull",
+  "text": "Wow, they grew! Listen, then pull up the right one.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_whoa",
+  "text": "Whoa! They all fall down!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_alldone",
+  "text": "We got everything. Great shopping!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_get_milk",
+  "text": "Milk, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_check_milk",
+  "text": "Milk, check!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_head_milk",
+  "text": "Put the milk on my head!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_get_bread",
+  "text": "Bread, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_check_bread",
+  "text": "Bread, check!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_head_bread",
+  "text": "Put the bread on my head!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_get_butter",
+  "text": "Butter, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_check_butter",
+  "text": "Butter, check!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_head_butter",
+  "text": "Put the butter on my head!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_get_jam",
+  "text": "Jam, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_check_jam",
+  "text": "Jam, check!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_head_jam",
+  "text": "Put the jam on my head!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_get_orange",
+  "text": "Orange, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_check_orange",
+  "text": "Orange, check!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_head_orange",
+  "text": "Put the orange on my head!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_get_peach",
+  "text": "Peach, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_check_peach",
+  "text": "Peach, check!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_head_peach",
+  "text": "Put the peach on my head!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_get_lemon",
+  "text": "Lemon, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_check_lemon",
+  "text": "Lemon, check!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_head_lemon",
+  "text": "Put the lemon on my head!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_get_strawberry",
+  "text": "Strawberry, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_check_strawberry",
+  "text": "Strawberry, check!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_head_strawberry",
+  "text": "Put the strawberry on my head!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_get_carrot",
+  "text": "Carrot, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_check_carrot",
+  "text": "Carrot, check!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_head_carrot",
+  "text": "Put the carrot on my head!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_get_tomato",
+  "text": "Tomato, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_check_tomato",
+  "text": "Tomato, check!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_head_tomato",
+  "text": "Put the tomato on my head!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_get_corn",
+  "text": "Corn, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_check_corn",
+  "text": "Corn, check!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_head_corn",
+  "text": "Put the corn on my head!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_get_potato",
+  "text": "Potato, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_check_potato",
+  "text": "Potato, check!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_head_potato",
+  "text": "Put the potato on my head!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_pl_orange",
+  "text": "Oranges!",
+  "voice": "teach",
+  "rate": "-18%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_pl_peach",
+  "text": "Peaches!",
+  "voice": "teach",
+  "rate": "-18%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_pl_lemon",
+  "text": "Lemons!",
+  "voice": "teach",
+  "rate": "-18%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_pl_strawberry",
+  "text": "Strawberries!",
+  "voice": "teach",
+  "rate": "-18%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_pl_carrot",
+  "text": "Carrots!",
+  "voice": "teach",
+  "rate": "-18%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_pl_tomato",
+  "text": "Tomatoes!",
+  "voice": "teach",
+  "rate": "-18%",
+  "lang": "en"
+ },
+ {
+  "file": "mk_pl_potato",
+  "text": "Potatoes!",
+  "voice": "teach",
+  "rate": "-18%",
+  "lang": "en"
+ },
+ {
+  "file": "how_flashlight",
+  "text": "It is dark in here! Move the light with your finger. Listen, then find the sweet.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_claw",
+  "text": "This is the candy claw! Listen to me. Move the claw, then press the big button.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_decorate",
+  "text": "Let's decorate! Listen, and pick the right one.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_bakeCake",
+  "text": "Let's bake a cake! Listen to me. Then pick the right thing.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_bk_mix",
+  "text": "Stir, stir, stir! Round and round.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_bk_roll",
+  "text": "Roll it! Left and right.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_bk_pat",
+  "text": "Pat, pat, pat! Tap the dough.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_bk_bake",
+  "text": "Now put it in the oven!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "bk_put_cookie",
+  "text": "Put a cookie on top!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "bk_put_candy",
+  "text": "Put a candy on top!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "bk_put_chocolate",
+  "text": "Put some chocolate on top!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "bk_put_lollipop",
+  "text": "Put a lollipop on top!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "bk_put_strawberry",
+  "text": "Put a strawberry on top!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "bk_put_cherry",
+  "text": "Put a cherry on top!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "bk_put_candle",
+  "text": "Put a candle on top!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "bk_w_cherry",
+  "text": "Cherry.",
+  "voice": "teach",
+  "rate": "-22%",
+  "lang": "en"
+ },
+ {
+  "file": "bk_w_candle",
+  "text": "Candle.",
+  "voice": "teach",
+  "rate": "-22%",
+  "lang": "en"
+ },
+ {
+  "file": "bk_cream",
+  "text": "Now squeeze the cream! Press and hold.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "bk_got",
+  "text": "You got it!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "bk_ding",
+  "text": "Ding! The cake is ready!",
+  "voice": "teach",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "bk_pretty",
+  "text": "Wow! It looks yummy!",
+  "voice": "teach",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_germs",
+  "text": "Oh no, germs! Listen to me. Tap the right picture. Then wash the hands!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "cl_do_tap",
+  "text": "Turn on the water!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "cl_do_pump",
+  "text": "Press the soap!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "cl_do_rub",
+  "text": "Now rub the hands! Scrub, scrub, scrub!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "cl_clean",
+  "text": "Nice and clean!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "how_blow",
+  "text": "Let's blow bubbles! Press and hold the wand. Then let go!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_blow_pop",
+  "text": "Now listen! Pop the right bubble.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_foggy",
+  "text": "The mirror is foggy! Rub it with your finger. What is hiding?",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_foggy_pick",
+  "text": "Now tap the right word.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_petbath",
+  "text": "Your friend is muddy! Listen to me. Then pick the right thing.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_petbath_do",
+  "text": "Now rub your friend with it!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "cl_do_hold",
+  "text": "Press and hold for water!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "how_morning",
+  "text": "Good morning! Listen to your friend. Then give your friend the right thing.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_morning_do",
+  "text": "Now help your friend! Rub with your finger.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "cl_do_squeeze",
+  "text": "Press and hold to squeeze!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "cl_ask_toothpaste",
+  "text": "Toothpaste, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "cl_ask_toothbrush",
+  "text": "Toothbrush, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "cl_ask_comb",
+  "text": "Comb, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "cl_ask_mirror",
+  "text": "Mirror, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "cl_ask_towel",
+  "text": "Towel, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "cl_ask_soap",
+  "text": "Soap, please!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_mysterybox",
+  "text": "A mystery box! Listen to me. Then drag the thing to the eyes, the ears, the nose or the tongue.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_mysterybox_hard",
+  "text": "Now listen to one word. Then drag the thing to the right place.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_smell_flower",
+  "text": "I smell a flower!",
+  "voice": "teach",
+  "rate": "-12%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_see_flower",
+  "text": "I see a flower!",
+  "voice": "teach",
+  "rate": "-12%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_hear_bell",
+  "text": "I hear a bell!",
+  "voice": "teach",
+  "rate": "-12%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_see_bell",
+  "text": "I see a bell!",
+  "voice": "teach",
+  "rate": "-12%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_taste_icecream",
+  "text": "I taste ice cream!",
+  "voice": "teach",
+  "rate": "-12%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_see_icecream",
+  "text": "I see ice cream!",
+  "voice": "teach",
+  "rate": "-12%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_hear_drum",
+  "text": "I hear a drum!",
+  "voice": "teach",
+  "rate": "-12%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_see_rainbow",
+  "text": "I see a rainbow!",
+  "voice": "teach",
+  "rate": "-12%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_see_star",
+  "text": "I see a star!",
+  "voice": "teach",
+  "rate": "-12%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_taste_cake",
+  "text": "I taste cake!",
+  "voice": "teach",
+  "rate": "-12%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_smell_cake",
+  "text": "I smell cake!",
+  "voice": "teach",
+  "rate": "-12%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_smell_sock",
+  "text": "I smell a sock!",
+  "voice": "teach",
+  "rate": "-12%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_taste_lemon",
+  "text": "I taste a lemon!",
+  "voice": "teach",
+  "rate": "-12%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_touch_teddy",
+  "text": "I touch a teddy!",
+  "voice": "teach",
+  "rate": "-12%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_touch_feather",
+  "text": "I touch a feather!",
+  "voice": "teach",
+  "rate": "-12%",
+  "lang": "en"
+ },
+ {
+  "file": "how_spyglass",
+  "text": "It is dark! Move the magic glass and look. Find what I say!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_find_eyes",
+  "text": "Find the eyes!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_find_ears",
+  "text": "Find the ears!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_find_nose",
+  "text": "Find the nose!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_find_tongue",
+  "text": "Find the tongue!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_find_hands",
+  "text": "Find the hands!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_whatsound",
+  "text": "Listen! Who makes that sound? Tap the right hiding place.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "q_loudquiet",
+  "text": "Is it loud, or quiet?",
+  "voice": "foxy",
+  "rate": "-12%",
+  "lang": "en"
+ },
+ {
+  "file": "how_tastetest",
+  "text": "Your friend wants to taste. Listen! Then drag the food to the tongue.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "how_tastetest_use",
+  "text": "Now listen, and tap the right place on your friend.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_use_eyes",
+  "text": "Use your eyes!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_use_ears",
+  "text": "Use your ears!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_use_nose",
+  "text": "Use your nose!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_use_tongue",
+  "text": "Use your tongue!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_use_hands",
+  "text": "Use your hands!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_sour",
+  "text": "Ooh! It is sour!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_sweet",
+  "text": "Mmm! It is sweet!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "sn_yum",
+  "text": "Yum, yum!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "how_uniform",
+  "text": "Listen! Who am I? Give me my hat and my tool.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_notmine",
+  "text": "No, that is not mine!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "how_whoHelps",
+  "text": "Somebody needs help! Listen. Then tap the right helper.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_help_teacher",
+  "text": "The children want to learn. Who can help? The teacher!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_do_teacher",
+  "text": "Give the book to the children!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_thanks_teacher",
+  "text": "Thank you, teacher!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_help_doctor",
+  "text": "Teddy is sick. Who can help? The doctor!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_do_doctor",
+  "text": "Listen to Teddy!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_thanks_doctor",
+  "text": "Thank you, doctor!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_help_firefighter",
+  "text": "Oh no, a fire! Who can help? The firefighter!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_do_firefighter",
+  "text": "Hold to spray the water!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_thanks_firefighter",
+  "text": "Thank you, firefighter!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_help_pilot",
+  "text": "The plane cannot fly. Who can help? The pilot!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_do_pilot",
+  "text": "Hold to fly the plane!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_thanks_pilot",
+  "text": "Thank you, pilot!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_help_farmer",
+  "text": "The cow is hungry. Who can help? The farmer!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_do_farmer",
+  "text": "Give the hay to the cow!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_thanks_farmer",
+  "text": "Thank you, farmer!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_help_chef",
+  "text": "My friend is hungry. Who can help? The chef!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_do_chef",
+  "text": "Give the soup to your friend!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_thanks_chef",
+  "text": "Thank you, chef!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_help_police",
+  "text": "The kitten is lost. Who can help? The police officer!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_do_police",
+  "text": "Take the kitten home!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_thanks_police",
+  "text": "Thank you, police officer!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_help_nurse",
+  "text": "Ouch! My knee! Who can help? The nurse!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_do_nurse",
+  "text": "Put the bandage on the knee!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_thanks_nurse",
+  "text": "Thank you, nurse!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "how_cookieDetective",
+  "text": "The cookie jar is empty! Listen. Then tap the person I say.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_whotook",
+  "text": "Who took the cookie from the cookie jar?",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_isit_teacher",
+  "text": "Is it the teacher?",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_isit_doctor",
+  "text": "Is it the doctor?",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_isit_firefighter",
+  "text": "Is it the firefighter?",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_isit_pilot",
+  "text": "Is it the pilot?",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_isit_farmer",
+  "text": "Is it the farmer?",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_isit_chef",
+  "text": "Is it the chef?",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_isit_police",
+  "text": "Is it the police officer?",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_isit_nurse",
+  "text": "Is it the nurse?",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_notme",
+  "text": "Who, me? Not me!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_itwasme",
+  "text": "Yes! It was me! Sorry!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_share",
+  "text": "Cookies for everybody!",
+  "voice": "foxy",
+  "rate": "-8%",
+  "lang": "en"
+ },
+ {
+  "file": "how_driveTo",
+  "text": "Listen! Tap the right one. Then drag it along the road.",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_need_firetruck",
+  "text": "The firefighter needs the fire truck!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_drive_firetruck",
+  "text": "Drive the fire truck to the firefighter!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_need_plane",
+  "text": "The pilot needs the plane!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_drive_plane",
+  "text": "Fly the plane to the pilot!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_need_tractor",
+  "text": "The farmer needs the tractor!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_drive_tractor",
+  "text": "Drive the tractor to the farmer!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_need_ambulance",
+  "text": "The nurse needs the ambulance!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
+ },
+ {
+  "file": "jb_drive_ambulance",
+  "text": "Drive the ambulance to the nurse!",
+  "voice": "foxy",
+  "rate": "-10%",
+  "lang": "en"
  },
  {
   "file": "pal_hello",

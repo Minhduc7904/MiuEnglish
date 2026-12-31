@@ -8,9 +8,10 @@ import { BODY, FEELINGS, bodyIds, feelIds } from './topics/body'
 import { NUMBERS, numIds } from './topics/numbers'
 import { VERB_ITEMS, verbIds, verbs2Ids } from './topics/verbs'
 import { MANNERS, sayIds } from './topics/noodle'
+import { BIG_ISLANDS, BIG_ITEMS } from './big'
 import type { Activity, ActivityType, Island, Item, Level } from './types'
 
-export const ITEMS: Item[] = [...ACTIONS, ...NUMBERS, ...ANIMALS, ...BODY, ...FEELINGS, ...COLORS, ...FOOD, ...TOYS, ...SHAPES, ...PLACES, ...WEATHER, ...CLOTHES, ...VERB_ITEMS, ...MANNERS]
+export const ITEMS: Item[] = [...ACTIONS, ...NUMBERS, ...ANIMALS, ...BODY, ...FEELINGS, ...COLORS, ...FOOD, ...TOYS, ...SHAPES, ...PLACES, ...WEATHER, ...CLOTHES, ...VERB_ITEMS, ...MANNERS, ...BIG_ITEMS]
 const BY_ID = new Map(ITEMS.map((i) => [i.id, i]))
 export const item = (id: string) => BY_ID.get(id)!
 export const hasItem = (id: string) => BY_ID.has(id)
@@ -65,6 +66,7 @@ const NOODLE: Island[] = [
 export const OLD_FIRST = 'move'
 export const ISLANDS: Island[] = [
   ...NOODLE,
+  ...BIG_ISLANDS,
   {
     id: 'move', title: 'Move Your Body', tone: 'coral', host: { k: 'kid', action: 'wave' }, scene: 'playground', music: 'move',
     levels: [

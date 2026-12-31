@@ -14,6 +14,7 @@ import { HIDERS, PLACES, SHAPES, TOYS } from '../src/content/topics/toys'
 import { CLOTHES, WEATHER } from '../src/content/topics/weather'
 import { VERB_ITEMS, verbIng } from '../src/content/topics/verbs'
 import { MANNERS } from '../src/content/topics/noodle'
+import { BIG_ITEMS, BIG_LINES } from '../src/content/big'
 
 type Line = { file: string; text: string; lang: 'en'; voice: 'teach' | 'foxy'; rate?: string }
 const L: Line[] = []
@@ -201,6 +202,13 @@ for (const m of MANNERS) {
   teach(m.clip.w, m.en.replace('.', '!'), '-18%')
   foxy(m.clip.f, `Find: ${m.en.replace('.', '!')}`, '-10%')
 }
+/* ── big islands (content/big), 2026-12-31: their words that are not food, and the lines of their games ── */
+for (const b of BIG_ITEMS) {
+  teach(b.clip.w, `${cap(b.en)}.`, '-22%')
+  if (b.clip.s) teach(b.clip.s, b.sentence!)
+  foxy(b.clip.f, b.prompt, '-10%')
+}
+for (const l of BIG_LINES) L.push({ ...l, lang: 'en' })
 // the friends (customers, guests) talk with Foxy's voice
 foxy('pal_hello', 'Hello!')
 foxy('pal_and', 'And...', '-8%')

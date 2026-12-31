@@ -23,6 +23,7 @@
 .order-ticket.n1 .order-item { width: clamp(52px, 10dvh, 90px); }
 .order-item > svg:first-child { width: 100%; height: 100%; transition: opacity 0.2s; }
 .order-item.now { scale: 1.18; }
+.order-q { display: grid; place-items: center; width: 100%; height: 100%; font: 800 clamp(26px, 5dvh, 46px) / 1 var(--display); color: #ff8a2a; }
 .order-item.done > svg:first-child { opacity: 0.5; }
 .order-tick { position: absolute; inset: 12%; width: 76%; height: 76%; animation: pop 0.3s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; }
 .order-animal { flex: none; width: min(112%, 30dvh); aspect-ratio: 250 / 215; margin: 2px 0 -4%; }

@@ -10,6 +10,13 @@ const ROWS: Row[] = [
   ['cake', 'cake', 'cakes', 'some cake', 'pink'], ['icecream', 'ice cream', 'ice creams', 'some ice cream', 'pink'], ['pizza', 'pizza', 'pizzas', 'some pizza', 'yellow'],
   // Lunch Time island (the video "Are You Hungry? Part 2")
   ['cheese', 'cheese', 'cheese', 'some cheese', 'yellow'],
+  // Market Day island
+  ['butter', 'butter', 'butter', 'some butter', 'yellow'], ['jam', 'jam', 'jam', 'some jam', 'red'],
+  ['peach', 'peach', 'peaches', 'a peach', 'orange'], ['lemon', 'lemon', 'lemons', 'a lemon', 'yellow'], ['strawberry', 'strawberry', 'strawberries', 'a strawberry', 'red'],
+  ['tomato', 'tomato', 'tomatoes', 'a tomato', 'red'], ['corn', 'corn', 'corn', 'some corn', 'yellow'], ['potato', 'potato', 'potatoes', 'a potato', 'brown'],
+  // Sweet Bakery island
+  ['cookie', 'cookie', 'cookies', 'a cookie', 'brown'], ['chocolate', 'chocolate', 'chocolate', 'some chocolate', 'brown'], ['candy', 'candy', 'candy', 'some candy', 'pink'], ['lollipop', 'lollipop', 'lollipops', 'a lollipop', 'red'],
+  ['donut', 'donut', 'donuts', 'a donut', 'pink'], ['cupcake', 'cupcake', 'cupcakes', 'a cupcake', 'pink'], ['pie', 'pie', 'pies', 'some pie', 'brown'],
 ]
 export const FOOD: Item[] = ROWS.map(([id, en, plural, want, color]) => ({
   id: `food_${id}`, topic: 'food', en, scene: 'farm', plural, color: color && `col_${color}`,

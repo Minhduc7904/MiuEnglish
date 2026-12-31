@@ -5,14 +5,15 @@ import { tileTone } from '../characters/props'
 import { edgeOf } from '../content/topics/colors'
 import type { Item } from '../content/types'
 import { play, sfx, how } from '../lib/audio'
-import { E, RoundDots, type StepProps, mark, reward, shuffle, skinOf, useAlive, wait } from './shared'
+import { E, RoundDots, type StepProps, mark, reward, shuffle, popOf, skinOf, useAlive, wait } from './shared'
 
 /* "Pop number seven!" Balloons drift up the sky; the child pops the right one. Numbers ride on the balloon as a
    big digit, every other kind of word (animals, actions, body parts…) as its picture. */
 type Bal = { it: Item; x: number; dur: number; delay: number }
 export function BalloonPop({ items, pool, act, level, onDone, miss }: StepProps) {
   const skin = skinOf(level)
-  const what = skin === 'fruit' ? 'bubble' : skin === 'here' ? 'present' : 'balloon'
+  const pop = popOf(level)
+  const what = pop === 'bubble' ? 'bubble' : pop === 'gift' ? 'present' : 'balloon'
   const rounds = useMemo(() => shuffle(items).slice(0, act.n ?? 6), [items, act.n])
   const [r, setR] = useState(0)
   const [gone, setGone] = useState<string | null>(null)
@@ -30,7 +31,7 @@ export function BalloonPop({ items, pool, act, level, onDone, miss }: StepProps)
 
   useEffect(() => {
     setGone(null); setWrong([])
-    play(r === 0 && how(num ? 'pop' : skin === 'fruit' ? 'pop_bubble' : skin === 'here' ? 'pop_gift' : 'pop_any'), clip)
+    play(r === 0 && how(num ? 'pop' : pop === 'bubble' ? 'pop_bubble' : pop === 'gift' ? 'pop_gift' : 'pop_any'), clip)
   }, [r]) // eslint-disable-line
 
   const tap = async (b: Bal) => {
@@ -64,14 +65,14 @@ export function BalloonPop({ items, pool, act, level, onDone, miss }: StepProps)
                 <button key={b.it.id} type="button" {...mark(b.it.id === it.id)} className={`balloon ${popped ? 'popped' : ''} ${wrong.includes(b.it.id) ? 'wrong' : ''} ${gone && !popped ? 'fade' : ''}`}
                   style={{ left: `${b.x}%`, animationDuration: `${b.dur}s`, animationDelay: `${b.delay}s` }} onClick={() => tap(b)} aria-label={num ? `Balloon number ${b.it.n}` : paint ? `${b.it.en} balloon` : `Balloon ${bi + 1}`}>
                   <svg viewBox="-50 -62 100 170" aria-hidden>
-                    {skin === 'fruit' ? (
+                    {pop === 'bubble' ? (
                       <>
                         <circle r={49} fill="#fff" opacity={0.3} stroke="#fff" strokeWidth={4} />
                         <circle r={49} fill="none" stroke={fill} strokeWidth={3} opacity={0.7} />
                         <path d="M-34 -22 q8 -18 26 -24" fill="none" stroke="#fff" strokeWidth={7} strokeLinecap="round" opacity={0.9} />
                         <circle cx={30} cy={30} r={5} fill="#fff" opacity={0.8} />
                       </>
-                    ) : skin === 'lunch' ? (
+                    ) : pop === 'hotair' ? (
                       <>
                         <path d="M-30 40 L-13 74 M30 40 L13 74" stroke="#8a5a2c" strokeWidth={3} />
                         <ellipse rx={46} ry={52} fill={fill} stroke={line} strokeWidth={5} />
@@ -79,7 +80,7 @@ export function BalloonPop({ items, pool, act, level, onDone, miss }: StepProps)
                         <rect x={-15} y={72} width={30} height={22} rx={5} fill="#d99a5b" stroke="#8a5a2c" strokeWidth={4} />
                         <path d="M-15 82 h30" stroke="#8a5a2c" strokeWidth={3} opacity={0.6} />
                       </>
-                    ) : skin === 'here' ? (
+                    ) : pop === 'gift' ? (
                       <>
                         <path d="M-46 -6 q-30 -26 -34 4 q10 22 34 12z M46 -6 q30 -26 34 4 q-10 22 -34 12z" fill="#fff" stroke={line} strokeWidth={4} strokeLinejoin="round" />
                         <rect x={-46} y={-44} width={92} height={92} rx={14} fill={fill} stroke={line} strokeWidth={5} />

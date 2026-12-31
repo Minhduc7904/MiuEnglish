@@ -61,7 +61,9 @@ export const Stub = ({ name, items, onDone }: StepProps & { name: string }) => (
 )
 /** Each video island dresses the old games (find, balloons) in its own look, so they do not feel the same every time. */
 const SKINS = ['fruit', 'lunch', 'here']
-export const skinOf = (level: Level) => { const id = level.id.replace(/-\d+$/, ''); return SKINS.includes(id) ? id : '' }
+export const skinOf = (level: Level) => { const id = level.id.replace(/-\d+$/, ''); return level.skin?.find ?? (SKINS.includes(id) ? id : '') }
+/** what floats in the balloon game */
+export const popOf = (level: Level) => level.skin?.pop ?? ({ fruit: 'bubble', lunch: 'hotair', here: 'gift' } as Record<string, string>)[level.id.replace(/-\d+$/, '')] ?? 'balloon'
 
 export const RoundDots = ({ n, at, won, onStage }: { n: number; at: number; won?: boolean; onStage?: boolean }) => (
   <div className={`round-dots ${onStage ? 'on-stage' : ''}`} aria-label={`Round ${at + 1} of ${n}`}>

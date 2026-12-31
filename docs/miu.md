@@ -73,6 +73,21 @@ Người dùng trả lời cùng ngày: **"tải video lên app đi không phát
 
 Đã làm cùng ngày (xem HANDOFF, đợt v13). Cách hiểu của agent, chưa được người dùng xác nhận: "một số trò" phải chờ lâu gồm cả Bồi bàn nhí, Tặng quà, find, bắn bóng (đã rút bớt các quãng nghỉ); "mỗi đảo một phong cách" mới áp cho 3 đảo video, 13 đảo cũ chưa đổi.
 
+## Người dùng chuyển lời Miu (2026-12-31, sau khi Miu chơi bản v13 trên iPhone)
+
+Kèm ảnh chụp sạp hàng nhà hàng trên iPhone (Messenger), Miu đang có 1632 sao.
+
+- **"1 đảo có 4 từ hơi dễ."** Muốn **1 đảo 12 từ, hoặc nhiều hơn, nhưng chia ra các phần**.
+- **Trò bán hàng "hiện đáp án luôn rồi, dễ quá"** (bong bóng của khách hiện hình món).
+- "Vẫn phải sáng tạo phong cách mới, **thêm nhiều nhân vật nữa**, **chuyển động mượt mà**."
+- Cách làm: **đề xuất trước**, rồi áp dụng chỉnh sửa **ở các đảo mới**.
+
+Lưu ý cho agent: hai lời phản ánh 2026-12-30 ("hơn 10 từ không học nổi") và 2026-12-31 ("4 từ hơi dễ") không trái nhau nếu hiểu là **mỗi lần học chỉ vài từ mới, nhưng cả đảo có nhiều từ**. Đây là cách hiểu của agent, chờ người dùng xác nhận qua đề xuất ở [dao-video-noodle.md](dao-video-noodle.md).
+
+Người dùng nói thêm cùng ngày, sau khi xem đề xuất 3 đảo: **"làm 5 đảo đi"**, **"đề xuất trước"**, **"có thể thêm từ mới cũng được, không cần phải theo video"**. Sau khi xem đề xuất 5 đảo: **"sáng tạo thêm các trò tương tác mới"**.
+
+Đã sửa ngay (v14, chưa đẩy lên): sạp hàng, gắp thức ăn và nước ép **không hiện hình món nữa**, chỉ nghe; đưa nhầm một lần thì hình mới hiện.
+
 ## Quan sát được (từ ảnh chụp người dùng gửi, không phải lời người dùng)
 
 - App được mở trên **iPhone, màn hình dọc**, trong trình duyệt nhúng của Messenger, tại địa chỉ người dùng tự triển khai `miuenglish.vercel.app`. Vì vậy bố cục điện thoại dọc là bố cục chính cần chăm, không phải tablet.

@@ -17,6 +17,12 @@ const GROUPS = [
   ['toys', /^((w|s|f|train|isit)_(toy|shape|place)_|put_)/],
   ['weather', /^((w|s|f)_(wx|clo)_|puton_)/],
   ['noodle', /^(pal_|shop_|present_|[wf]_say_|juice_|how_(shop|waiter|present|cinema|tongs|juice|pop_bubble|pop_gift)|e_(full|movie)$|q_say$)/],
+  // the big islands (content/big): one pack each, so a pack stays small enough for the offline cache
+  ['market', /^(mk_|how_(shoplist|checkout|scale|stack|garden)|[wsf]_food_(butter|jam|peach|lemon|strawberry|tomato|corn|potato)$|(feed|train_food|isit_food)_(butter|jam|peach|lemon|strawberry|tomato|corn|potato)$)/],
+  ['bakery', /^(bk_|[wsf]_cook_|how_(flashlight|claw|decorate|bakeCake|bk_)|[wsf]_food_(cookie|chocolate|candy|lollipop|donut|cupcake|pie)$|(feed|train_food|isit_food)_(cookie|chocolate|candy|lollipop|donut|cupcake|pie)$)/],
+  ['clean', /^(cl_|[wsf]_clean_|how_(germs|blow|foggy|petbath|morning))/],
+  ['senses', /^(sn_|[wsf]_sense_|q_loudquiet$|how_(mysterybox|spyglass|whatsound|tastetest))/],
+  ['jobs', /^(jb_|[wsf]_(job|ride)_|how_(uniform|whoHelps|cookieDetective|driveTo))/],
   ['core', /./],
 ]
 const names = readdirSync(SRC).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)).sort()

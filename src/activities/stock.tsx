@@ -57,13 +57,13 @@ export function Stock({ items, zones, live, state, correct, onPick, tongs, cls =
 }
 
 /** the friend who orders at the buffet and at the juice bar: an animal with its order in a bubble (done things are ticked) */
-export function Guest({ who, action, wants, done, now, onTap }: { who: AnimalId; action: string; wants: Item[]; done: string[]; now?: string; onTap: () => void }) {
+export function Guest({ who, action, wants, done, now, hide, onTap }: { who: AnimalId; action: string; wants: Item[]; done: string[]; now?: string; /** the order is only heard: things not given yet show as "?" */ hide?: boolean; onTap: () => void }) {
   return (
     <button type="button" className="order-guest" onClick={onTap} aria-label={`The ${who}`}>
       <span className={`order-ticket n${wants.length}`}>
         {wants.map((w) => (
           <span key={w.id} className={`order-item ${done.includes(w.id) ? 'done' : ''} ${now === w.id ? 'now' : ''}`}>
-            <Art art={w.art} still />
+            {hide && !done.includes(w.id) ? <b className="order-q">?</b> : <Art art={w.art} still />}
             {done.includes(w.id) && <svg className="order-tick" viewBox="0 0 40 40" aria-hidden><path d="M7 21 l9 9 l17 -20" fill="none" stroke="#1fae5c" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" /></svg>}
           </span>
         ))}

@@ -8,8 +8,10 @@ import { TOUCH } from './kidParts'
 import { Bird, Duck, Fish, Frog } from './Others'
 import { type QSpec, Quadruped, cat, cow, dog, elephant, lion, pig } from './Quadruped'
 import { MORE, type MoreId } from './more'
+import { PEOPLE, type JobId } from './people'
+import { ZOO, type ZooId } from './zoo'
 
-export type AnimalId = 'cat' | 'dog' | 'bird' | 'fish' | 'duck' | 'cow' | 'pig' | 'lion' | 'monkey' | 'elephant' | 'frog' | 'fox' | 'boy' | 'girl' | MoreId
+export type AnimalId = 'cat' | 'dog' | 'bird' | 'fish' | 'duck' | 'cow' | 'pig' | 'lion' | 'monkey' | 'elephant' | 'frog' | 'fox' | 'boy' | 'girl' | MoreId | ZooId | JobId
 export type SceneId = 'meadow' | 'farm' | 'savanna' | 'jungle' | 'pond' | 'sea' | 'playground'
 
 export type CharDef = {
@@ -46,6 +48,8 @@ export const CHARS: Record<AnimalId, CharDef> = {
   duck: { Art: Duck, animate: duckAnim, speed: duckSpeed, scene: 'pond', move: 'walk' },
   fish: { Art: Fish, animate: fishAnim, speed: fishSpeed, scene: 'sea', move: 'swim' },
   ...MORE,
+  ...ZOO,
+  ...PEOPLE,
 }
 
 /** One shared frame so every character is drawn at the same scale. */
